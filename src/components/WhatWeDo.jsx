@@ -1,78 +1,97 @@
 "use client";
 
+import Link from "next/link";
+
+/* "Creative Works" -> "creative-works", "SEO" -> "seo" */
+const slugify = (text = "") =>
+  String(text)
+    .toLowerCase()
+    .trim()
+    .replace(/&/g, "and")
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+
+/* Use service.slug if your data has one, otherwise build it from the title */
+const getSlug = (service) => service.slug || slugify(service.title);
+
 export default function WhatWeDo({
   services,
   activeServiceId,
   onHoverStart,
   onHoverEnd,
-  onSelectService,
+  onSelectService, // optional: still called on click, if you pass it
 }) {
   return (
-    <aside className="pl-[clamp(10px,3.6vw,64px)] max-[1100px]:col-span-full max-[1100px]:mt-[30px] max-[1100px]:max-w-[560px] max-[1100px]:pl-0">
-      <h2 className="flex items-center gap-[18px] border-b-[1.5px] border-[#555] pb-[22px] text-[clamp(20px,1.5vw,26px)] font-medium text-[#FEED01]">
-        What We Do{" "}
+    <aside className="pl-[clamp(10px,3.6vw,64px)] max-[1100px]:col-span-full max-[1100px]:mt-6 max-[1100px]:max-w-[640px] max-[1100px]:pl-0 sm:max-[1100px]:mt-8">
+      <h2 className="flex items-center gap-3 border-b-[1.5px] border-[#555] pb-4 text-[clamp(20px,1.5vw,26px)] font-medium text-[#FEED01] sm:gap-[18px] sm:pb-[22px]">
+        What We Do
         <svg
           viewBox="0 0 16 16"
           fill="none"
           stroke="currentColor"
           strokeWidth="1.6"
           aria-hidden="true"
-          className="h-4 w-4"
+          className="h-4 w-4 shrink-0"
         >
           <path d="M4 2h5v11" />
           <path d="M5.5 10.5L9 14l3.5-3.5" />
         </svg>
       </h2>
 
-      <ol id="wwd" className="mt-4 list-none">
-        {services.map((service) => (
-          <li
-            key={service.id}
-            data-s={service.id}
-            onMouseEnter={() => onHoverStart(service.id)}
-            onMouseLeave={onHoverEnd}
-          >
-            <a
-              href={`#service-${service.id}`}
-              onClick={(e) => {
-                e.preventDefault();
-                onSelectService(service.id);
-              }}
-              className={`flex items-center gap-4 py-[11px] pr-3 text-[clamp(18px,1.36vw,23.5px)] font-light transition-colors duration-[250ms] hover:text-[#FEED01] ${
-                activeServiceId === service.id ? "text-[#FEED01]" : "text-white"
-              }`}
+      <ol id="wwd" className="m-0 mt-2 list-none p-0 sm:mt-4">
+        {services.map((service) => {
+          const active = activeServiceId === service.id;
+          return (
+            <li
+              key={service.id}
+              data-s={service.id}
+              onMouseEnter={() => onHoverStart?.(service.id)}
+              onMouseLeave={() => onHoverEnd?.()}
             >
-              <span
-                aria-hidden="true"
-                className="h-[7px] w-[7px] flex-none rounded-full bg-[#FEED01]"
-              />
-              {service.title}
-              <span className="ml-auto font-light">{service.number}</span>
-            </a>
-          </li>
-        ))}
+              <Link
+                href={`/Services/${getSlug(service)}`}
+                onClick={() => onSelectService?.(service.id)}
+                aria-current={active ? "true" : undefined}
+                className={`group flex min-h-[48px] items-center gap-3 py-2.5 pr-2 text-[clamp(17px,4.4vw,19px)] font-light no-underline transition-colors duration-[250ms] hover:text-[#FEED01] focus-visible:text-[#FEED01] focus-visible:outline-none sm:gap-4 sm:py-[11px] sm:pr-3 min-[1101px]:text-[clamp(18px,1.36vw,23.5px)] ${
+                  active ? "text-[#FEED01]" : "text-white"
+                }`}
+              >
+                <span
+                  aria-hidden="true"
+                  className={`h-[7px] w-[7px] flex-none rounded-full bg-[#FEED01] transition-transform duration-300 ${
+                    active ? "scale-125" : "group-hover:scale-125"
+                  }`}
+                />
+                <span className="min-w-0 flex-1 truncate">{service.title}</span>
+                <span className="ml-auto shrink-0 text-[0.85em] font-light tabular-nums opacity-80">
+                  {service.number}
+                </span>
+              </Link>
+            </li>
+          );
+        })}
       </ol>
 
-      <a
-        href="#contact"
-        className="group mt-[clamp(28px,3vw,50px)] flex items-center"
+      <Link
+        href="/contact"
+        className="group mt-[clamp(24px,3vw,50px)] flex w-fit items-center no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FEED01]"
       >
-        <span className="grid h-[60px] w-[60px] place-items-center rounded-full bg-[#FEED01] transition-transform duration-300 group-hover:rotate-90">
+        <span className="grid h-[52px] w-[52px] shrink-0 place-items-center rounded-full bg-[#FEED01] transition-transform duration-300 will-change-transform group-hover:rotate-90 sm:h-[56px] sm:w-[56px] min-[1101px]:h-[60px] min-[1101px]:w-[60px]">
           <svg
             viewBox="0 0 22 22"
             fill="none"
             stroke="#000"
             strokeWidth="1.6"
             aria-hidden="true"
-            className="h-[22px] w-[22px]"
+            className="h-5 w-5 sm:h-[22px] sm:w-[22px]"
           >
             <path d="M11 3v16M3 11h16" />
           </svg>
         </span>
-        <span className="flex h-[54px] items-center rounded-full bg-white px-[18px] text-[17px] font-medium text-black">
+        <span className="flex h-[46px] items-center whitespace-nowrap rounded-full bg-white px-4 text-[15px] font-medium text-black sm:h-[50px] sm:px-[18px] sm:text-[16px] min-[1101px]:h-[54px] min-[1101px]:text-[17px]">
           Start your Project
         </span>
-      </a>
+      </Link>
     </aside>
   );
 }

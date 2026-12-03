@@ -1,18 +1,98 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
+import { Outfit, Rethink_Sans, Inter } from "next/font/google";
 
-/* ---------- Page template ----------
-   All content comes from the `data` prop (see src/data/servicesData.js).
-   The design/CSS is identical for every service page.
-*/
+/* ============================================================
+   Service page template  (NO CSS file, NO Tailwind)
+   - All content comes from the `data` prop (src/data/servicesData.js)
+   - Styling = inline style objects + fluid clamp() sizing
+   - Layout switches (columns / stacking) = useViewport() hook
+   ============================================================ */
 
+/* ---------- Fonts (next/font, no @import / no CSS) ---------- */
+const outfit = Outfit({ subsets: ["latin"], weight: ["300", "400", "500", "600", "700"], display: "swap" });
+const rethink = Rethink_Sans({ subsets: ["latin"], weight: ["400", "600", "700"], display: "swap" });
+const inter = Inter({ subsets: ["latin"], weight: ["600", "700"], display: "swap" });
+const F_OUTFIT = outfit.style.fontFamily;
+const F_RETHINK = rethink.style.fontFamily;
+const F_INTER = inter.style.fontFamily;
 
-/* ---------- Icons for the "Why choose us" cards ----------
-   Each card picks its icon from `v.icon` (optional field in servicesData),
-   otherwise it is matched from the card title, so every service gets
-   a related icon without touching the data file. */
+/* ---------- Design tokens ---------- */
+const Y = "#FEED01";
+const Y2 = "#FFE600";
+const CARD = "#111217";
+const LINE = "#242634";
+const MUT = "#A3A3A3";
 
+/* ---------- HERO background IMAGE (same for ALL service pages) ----------
+   Image lives in /public/servicegradient.png. No CSS gradient is used. */
+const HERO_BG_DEFAULT = "/servicegradient.png";
+
+/* ---------- Process section background image ---------- */
+const PROCESS_BG_DEFAULT = "/bg.png";
+const BG_FADE_TOP = 0.92;
+const BG_FADE_MID = 0.7;
+const BG_FADE_BOTTOM = 0.88;
+
+/* ---------- Fluid size helper ---------- */
+const fl = (min, max, lo = 375, hi = 1920) => {
+  const slope = (max - min) / (hi - lo);
+  const base = min - slope * lo;
+  return `clamp(${min}px, ${base.toFixed(3)}px + ${(slope * 100).toFixed(4)}vw, ${max}px)`;
+};
+
+const PAD = fl(16, 80); // page side padding
+const NAV_H = fl(76, 104); // space reserved for the navbar above the hero image
+
+/* ---------- Style building blocks ---------- */
+const BX = { boxSizing: "border-box" };
+const T = { marginTop: 0, marginRight: 0, marginBottom: 0, marginLeft: 0 }; // text reset
+const WRAP = {
+  ...BX,
+  width: "100%",
+  maxWidth: 1728,
+  marginLeft: "auto",
+  marginRight: "auto",
+  paddingLeft: PAD,
+  paddingRight: PAD,
+};
+const BTN_RESET = {
+  font: "inherit",
+  color: "inherit",
+  background: "none",
+  border: 0,
+  padding: 0,
+  margin: 0,
+  cursor: "pointer",
+  textAlign: "left",
+};
+const LINK = { color: "inherit", textDecoration: "none" };
+
+/* ---------- Responsive hook ---------- */
+function useViewport() {
+  const [state, setState] = useState({ w: 1440, ready: false, reduced: false });
+  useEffect(() => {
+    const mq = window.matchMedia("(prefers-reduced-motion: reduce)");
+    const update = () =>
+      setState({ w: window.innerWidth, ready: true, reduced: mq.matches });
+    update();
+    window.addEventListener("resize", update);
+    mq.addEventListener?.("change", update);
+    return () => {
+      window.removeEventListener("resize", update);
+      mq.removeEventListener?.("change", update);
+    };
+  }, []);
+  return state;
+}
+
+function useHover() {
+  const [h, set] = useState(false);
+  return [h, { onMouseEnter: () => set(true), onMouseLeave: () => set(false) }];
+}
+
+/* ---------- Icons for the "Why choose us" cards ---------- */
 const VICONS = {
   compass: (<><circle cx="12" cy="12" r="9" /><path d="M15.5 8.5l-2 5-5 2 2-5z" /></>),
   network: (<><circle cx="6" cy="12" r="2.5" /><circle cx="18" cy="6" r="2.5" /><circle cx="18" cy="18" r="2.5" /><path d="M8.2 10.8l7.6-3.6M8.2 13.2l7.6 3.6" /></>),
@@ -71,408 +151,948 @@ function pickIcon(v, i) {
   return ICON_FALLBACK[i % ICON_FALLBACK.length];
 }
 
-function VIcon({ name, size = 28, color = "#FFE600", sw = 1.8 }) {
+function VIcon({ name, size = 28, color = Y2, sw = 1.8 }) {
   return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={sw} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={sw} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ display: "block" }}>
       {VICONS[name]}
     </svg>
   );
 }
 
+/* right chevron by default, `down` rotates it to point down */
+function Chevron({ size = 16, color = "#000", sw = 2.6, down = false }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke={color}
+      strokeWidth={sw}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      style={{ display: "block", flex: "none", transform: down ? "rotate(90deg)" : "none" }}
+    >
+      <path d="M9 5l7 7-7 7" />
+    </svg>
+  );
+}
+
+function PlusIcon({ size = 20, color = "#000", sw = 2 }) {
+  return (
+    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={sw} strokeLinecap="round" aria-hidden="true" style={{ display: "block", flex: "none" }}>
+      <path d="M12 4v16M4 12h16" />
+    </svg>
+  );
+}
+
+function Em({ children, weight }) {
+  return <em style={{ fontStyle: "normal", color: Y, ...(weight ? { fontWeight: weight } : null) }}>{children}</em>;
+}
+
+/* ---------- Buttons ---------- */
+function LetsBtn({ href, label, size, full, plus = false }) {
+  const [h, hp] = useHover();
+  return (
+    <a href={href} {...hp} style={{ ...LINK, ...(full ? { display: "flex", width: "100%" } : { display: "inline-flex" }), alignItems: "center", gap: plus ? 0 : 8 }}>
+      <span
+        style={{
+          flex: "none",
+          width: size,
+          height: size,
+          borderRadius: "50%",
+          background: Y,
+          display: "grid",
+          placeItems: "center",
+          transform: h ? "scale(1.08) rotate(-45deg)" : "none",
+          transition: "transform .35s cubic-bezier(.2,.8,.2,1)",
+          boxShadow: h ? "0 0 32px -6px rgba(254,237,1,.55)" : "none",
+        }}
+      >
+        {plus ? <PlusIcon size={22} /> : <Chevron size={16} />}
+      </span>
+      <span
+        style={{
+          ...BX,
+          display: "inline-flex",
+          alignItems: "center",
+          justifyContent: "center",
+          ...(full ? { flex: 1, minWidth: 0 } : null),
+          height: size,
+          border: "1px solid #fff",
+          borderRadius: 60,
+          padding: `0 ${fl(18, 26)}`,
+          fontSize: fl(15, 18),
+          fontWeight: 500,
+          lineHeight: 1,
+          whiteSpace: "nowrap",
+          background: h ? "#fff" : "transparent",
+          color: h ? "#000" : "#fff",
+          transition: "background .25s ease, color .25s ease",
+        }}
+      >
+        {label}
+      </span>
+    </a>
+  );
+}
+
+function GhostBtn({ href, children, size, full, down = false }) {
+  const [h, hp] = useHover();
+  return (
+    <a
+      href={href}
+      {...hp}
+      style={{
+        ...LINK,
+        ...BX,
+        display: "inline-flex",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: 10,
+        ...(full ? { display: "flex", width: "100%" } : null),
+        height: size,
+        background: h ? "#181a21" : CARD,
+        border: `1px solid ${h ? Y : LINE}`,
+        color: h ? "#fff" : "#D1D5DB",
+        borderRadius: 60,
+        padding: `0 ${fl(22, 33)}`,
+        fontWeight: 600,
+        fontSize: fl(15, 18),
+        lineHeight: 1,
+        whiteSpace: "nowrap",
+        transition: "all .25s ease",
+      }}
+    >
+      {children}
+      <Chevron size={14} color={Y} sw={2.4} down={down} />
+    </a>
+  );
+}
+
+/* ---------- Marquee card ---------- */
+function MarqueeCard({ title, text, src, phone, offset }) {
+  const [h, hp] = useHover();
+  return (
+    <article
+      {...hp}
+      style={{
+        position: "relative",
+        flex: "none",
+        width: fl(250, 460),
+        aspectRatio: phone ? "4 / 5" : "435 / 320",
+        borderRadius: fl(16, 24),
+        overflow: "hidden",
+        marginTop: offset,
+        border: "1px solid rgba(255,255,255,.08)",
+        background: CARD,
+      }}
+    >
+      {/* eslint-disable-next-line @next/next/no-img-element */}
+      <img
+        src={src}
+        alt={title}
+        loading="lazy"
+        style={{
+          width: "100%",
+          height: "100%",
+          objectFit: "cover",
+          display: "block",
+          transform: h ? "scale(1.06)" : "scale(1)",
+          transition: "transform .7s cubic-bezier(.2,.8,.2,1)",
+        }}
+      />
+      <div style={{ position: "absolute", inset: 0, background: "linear-gradient(0deg, rgba(0,0,0,.85), transparent 62%)" }} />
+      <div style={{ position: "absolute", left: 0, right: 0, bottom: fl(16, 24), textAlign: "center", paddingLeft: fl(16, 40), paddingRight: fl(16, 40) }}>
+        <h3 style={{ ...T, fontSize: fl(18, 24), fontWeight: 600, lineHeight: 1.25, textWrap: "balance" }}>{title}</h3>
+        <p
+          style={{
+            ...T,
+            marginTop: 6,
+            fontSize: fl(13, 16),
+            lineHeight: 1.45,
+            color: "rgba(255,255,255,.82)",
+            display: "-webkit-box",
+            WebkitLineClamp: 2,
+            WebkitBoxOrient: "vertical",
+            overflow: "hidden",
+            textWrap: "pretty",
+          }}
+        >
+          {text}
+        </p>
+      </div>
+    </article>
+  );
+}
+
+/* ---------- "Why choose us" card ---------- */
+function ValueCard({ v, idx, cols, phone }) {
+  const [h, hp] = useHover();
+
+  let place = {};
+  if (cols === 3) {
+    if (v.wide) place = { gridColumn: "2 / span 2", gridRow: 2 };
+    else if (idx === 3) place = { gridColumn: 1, gridRow: 2 };
+  } else if (cols === 2 && v.wide) {
+    place = { gridColumn: "1 / -1" };
+  }
+
+  const bg = v.highlight
+    ? "linear-gradient(147deg,#111217,#161720)"
+    : v.wide
+    ? "linear-gradient(90deg,#111217,#0B0C10 50%,#161720)"
+    : CARD;
+
+  const baseBorder = v.highlight ? "rgba(255,230,0,.3)" : LINE;
+  const iconSize = phone ? 24 : 28;
+
+  return (
+    <div
+      {...hp}
+      style={{
+        ...BX,
+        ...place,
+        background: bg,
+        border: `1px solid ${h ? "rgba(255,230,0,.55)" : baseBorder}`,
+        borderRadius: fl(22, 31),
+        padding: fl(22, 41),
+        minHeight: cols === 1 ? 0 : fl(260, 382),
+        display: "flex",
+        flexDirection: "column",
+        justifyContent: v.center ? "center" : "space-between",
+        alignItems: v.center ? "center" : "stretch",
+        textAlign: v.center ? "center" : "left",
+        gap: cols === 1 ? 24 : 0,
+        transform: h ? "translateY(-4px)" : "none",
+        boxShadow: h ? "0 18px 40px -22px rgba(254,237,1,.35)" : "none",
+        transition: "transform .3s ease, border-color .3s ease, box-shadow .3s ease",
+      }}
+    >
+      {v.center ? (
+        <>
+          <div
+            style={{
+              width: fl(64, 83),
+              height: fl(64, 83),
+              borderRadius: fl(16, 21),
+              background: Y2,
+              boxShadow: "0 0 52px -13px rgba(255,230,0,.5)",
+              marginBottom: 20,
+              display: "grid",
+              placeItems: "center",
+            }}
+          >
+            <VIcon name={pickIcon(v, idx)} size={phone ? 32 : 40} color="#000" sw={1.7} />
+          </div>
+          <h3 style={{ ...T, fontFamily: F_INTER, fontSize: fl(18, 23), fontWeight: 700, lineHeight: 1.35 }}>{v.title}</h3>
+          <p style={{ ...T, marginTop: 14, fontSize: fl(15, 18), lineHeight: 1.6, color: "#9CA3AF" }}>{v.text}</p>
+          <span
+            style={{
+              marginTop: 20,
+              background: "#fff",
+              color: "#000",
+              borderRadius: 999,
+              padding: "5px 15px",
+              fontSize: fl(13, 16),
+            }}
+          >
+            {v.pill}
+          </span>
+        </>
+      ) : (
+        <>
+          <div>
+            <div
+              style={{
+                ...BX,
+                width: fl(50, 62),
+                height: fl(50, 62),
+                borderRadius: 15,
+                background: "rgba(255,230,0,.1)",
+                border: `1px solid ${Y2}`,
+                marginBottom: fl(20, 30),
+                display: "grid",
+                placeItems: "center",
+              }}
+            >
+              <VIcon name={pickIcon(v, idx)} size={iconSize} />
+            </div>
+            <h3 style={{ ...T, fontSize: fl(18, 26), fontWeight: 600, textTransform: "uppercase", lineHeight: 1.35 }}>{v.title}</h3>
+            <p
+              style={{
+                ...T,
+                marginTop: 14,
+                fontSize: fl(15, 18),
+                lineHeight: 1.6,
+                color: v.highlight ? "#D1D5DB" : "#9CA3AF",
+                maxWidth: v.wide ? 867 : "none",
+              }}
+            >
+              {v.text}
+            </p>
+          </div>
+          <div
+            style={{
+              display: "flex",
+              justifyContent: "space-between",
+              alignItems: "center",
+              gap: 12,
+              paddingTop: fl(18, 30),
+              fontFamily: F_INTER,
+              fontSize: fl(12, 15),
+              fontWeight: 600,
+              textTransform: "uppercase",
+              letterSpacing: ".8px",
+              color: v.highlight ? Y2 : "#6B7280",
+            }}
+          >
+            <span>{v.tag}</span>
+            {v.right && <span style={{ color: Y2, fontFamily: F_OUTFIT, fontSize: fl(15, 18) }}>{v.right}</span>}
+          </div>
+        </>
+      )}
+    </div>
+  );
+}
+
+/* ============================================================
+   PAGE
+   ============================================================ */
 export default function ServicePage({ data }) {
   const { hero, services, partners, stats, process, values, cta, faqs } = data;
 
   const [step, setStep] = useState(1);
   const [faq, setFaq] = useState(2);
 
+  const { w, ready, reduced } = useViewport();
+  const phone = w < 640;
+  const stack = w < 1100; // tablet + phone: single column sections
+  const bentoCols = phone ? 1 : w < 1100 ? 2 : 3;
+  const statCols = w < 900 ? 2 : 4;
+
+  /* marquee: Web Animations API (no CSS keyframes) */
+  const trackRef = useRef(null);
+  const animRef = useRef(null);
+  const itemCount = services.items.length;
+  useEffect(() => {
+    const el = trackRef.current;
+    if (!el || !el.animate || reduced) return;
+    const a = el.animate(
+      [{ transform: "translateX(0)" }, { transform: "translateX(-50%)" }],
+      { duration: Math.max(30000, itemCount * 9000), iterations: Infinity, easing: "linear" }
+    );
+    animRef.current = a;
+    return () => a.cancel();
+  }, [reduced, itemCount]);
+
+  const BH = fl(48, 53); // "Let's Connect" button height
+  const BG_H = fl(52, 60); // "Explore Our Works" button height (slightly taller, as in design)
+  const NUM = fl(40, 58); // process step circle
+
+  const processBg = PROCESS_BG_DEFAULT;
+  const heroBg = HERO_BG_DEFAULT; // same image for every service page
+
+  const sectionPill = {
+    ...BX,
+    display: "inline-flex",
+    alignItems: "center",
+    gap: 11,
+    height: 30,
+    padding: "0 16px",
+    borderRadius: 999,
+    background: "rgba(255,255,255,.04)",
+    border: "1px solid rgba(255,255,255,.1)",
+    fontWeight: 600,
+    fontSize: fl(12, 16),
+    textTransform: "uppercase",
+    letterSpacing: "1.2px",
+  };
+
   return (
-    <>
-      <style>{css}</style>
-      <main className="mc">
-        {/* Hero */}
-        <section className="wrap hero">
-          <span className="pill">
-            <b />
-            {hero.pill}
+    <main
+      style={{
+        background: "#000",
+        color: "#fff",
+        fontFamily: F_OUTFIT,
+        overflowX: "hidden",
+        WebkitTextSizeAdjust: "100%",
+        textSizeAdjust: "100%",
+        opacity: ready ? 1 : 0,
+        transition: "opacity .3s ease",
+        paddingTop: NAV_H, // room for the navbar; the hero image starts below it
+      }}
+    >
+      {/* ---------------- Hero (inset container + background IMAGE) ---------------- */}
+      <section
+        style={{
+          ...BX,
+          position: "relative",
+          width: "100%",
+          maxWidth: 1728,
+          marginLeft: "auto",
+          marginRight: "auto",
+          backgroundColor: "#000",
+          backgroundImage: `url(${heroBg})`,
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+          backgroundRepeat: "no-repeat",
+          paddingLeft: PAD,
+          paddingRight: PAD,
+          paddingTop: fl(48, 93),
+          paddingBottom: fl(80, 195), // marquee cards overlap this area
+        }}
+      >
+        {/* LEFT: pill + heading (always 2 lines on desktop: yellow line, white line) */}
+        <span style={sectionPill}>
+          <b style={{ width: 8, height: 8, borderRadius: "50%", background: Y2, display: "block" }} />
+          {hero.pill}
+        </span>
+        <h1
+          style={{
+            ...T,
+            fontFamily: F_RETHINK,
+            fontWeight: 700,
+            fontSize: fl(34, 70),
+            lineHeight: 1.3,
+            letterSpacing: "-0.02em",
+            marginTop: 14,
+            maxWidth: "none",
+          }}
+        >
+          {/* line 1 – yellow (never wraps on desktop; may wrap on tablet/phone) */}
+          <span style={{ display: "block", whiteSpace: stack ? "normal" : "nowrap" }}>
+            <Em>{hero.highlight}</Em>
           </span>
-          <h1>
-            <em>{hero.highlight}</em> {hero.rest}
-          </h1>
-          <div className="hero-row">
-            <p className="hero-p">{hero.text}</p>
-            <div className="hero-btns">
-              <a href="/contact" className="lets">
-                <span className="dot" />
-                <span className="ring">Let’s Connect</span>
-              </a>
-              <a href="/portfolio" className="btn-d">
-                Explore Our Works <i className="arrow" />
-              </a>
-            </div>
-          </div>
-        </section>
+          {/* line 2 – white */}
+          <span style={{ display: "block" }}>{hero.rest}</span>
+        </h1>
 
-        {/* Service marquee */}
-        <section className="marq">
-          <div className="track">
-            {[...services.items, ...services.items].map(([t, d, img], i) => (
-              <article className="mcard" key={i} style={{ marginTop: i % 2 ? 67 : 0 }}>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={`${services.folder}/${img}`} alt={t} loading="lazy" />
-                <div className="shade" />
-                <div className="cap">
-                  <h3>{t}</h3>
-                  <p>{d}</p>
-                </div>
-              </article>
-            ))}
+        {/* RIGHT: paragraph + buttons (right aligned) */}
+        <div
+          style={{
+            marginTop: stack ? fl(24, 40) : fl(40, 64),
+            marginLeft: stack ? 0 : "auto",
+            maxWidth: stack ? 640 : 660,
+            textAlign: stack ? "left" : "right",
+          }}
+        >
+          <p style={{ ...T, color: MUT, fontSize: fl(16, 21), lineHeight: 1.7, fontWeight: 300, textWrap: "pretty" }}>{hero.text}</p>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: phone ? "column" : "row",
+              flexWrap: "wrap",
+              justifyContent: stack ? "flex-start" : "flex-end",
+              alignItems: phone ? "stretch" : "center",
+              gap: phone ? 12 : 16,
+              marginTop: fl(22, 28),
+            }}
+          >
+            <LetsBtn href="/contact" label="Let’s Connect" size={BH} full={phone} plus />
+            <GhostBtn href="/portfolio" size={BG_H} full={phone} down>
+              Explore Our Works
+            </GhostBtn>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Partners / stats */}
-        <section className="wrap partners">
-          <h2>
-            Trusted by our <em>Partners</em>
-          </h2>
-          <p className="sub">{partners}</p>
-          <div className="stats">
-            {stats.map(([n, l]) => (
-              <div key={l} className="stat">
-                <strong>
-                  <em>{n.replace("+", "")}</em>+
+      {/* ---------------- Service marquee (same container, overlaps the hero image) ---------------- */}
+      <section
+        onMouseEnter={() => animRef.current?.pause()}
+        onMouseLeave={() => animRef.current?.play()}
+        style={{
+          ...BX,
+          position: "relative",
+          zIndex: 2,
+          width: "100%",
+          maxWidth: 1728,
+          marginLeft: "auto",
+          marginRight: "auto",
+          marginTop: `calc(${fl(40, 94)} * -1)`,
+          overflow: "hidden", // hard-clipped at the container edges, like the design
+          paddingBottom: 20,
+        }}
+      >
+        <div
+          ref={trackRef}
+          style={{
+            display: "flex",
+            alignItems: "flex-start",
+            gap: fl(16, 48),
+            paddingRight: fl(16, 48),
+            width: "max-content",
+            willChange: "transform",
+          }}
+        >
+          {[...services.items, ...services.items].map(([t, d, img], i) => (
+            <MarqueeCard
+              key={i}
+              title={t}
+              text={d}
+              src={`${services.folder}/${img}`}
+              phone={phone}
+              offset={i % 2 ? fl(24, 67) : 0}
+            />
+          ))}
+        </div>
+      </section>
+
+      {/* ---------------- Partners / stats ---------------- */}
+      <section style={{ ...WRAP, textAlign: "center", paddingTop: fl(64, 100) }}>
+        <h2 style={{ ...T, fontFamily: F_RETHINK, fontSize: fl(29, 70), fontWeight: 400, lineHeight: 1.15, letterSpacing: "-0.02em", textWrap: "balance" }}>
+          Trusted by our <Em weight={700}>Partners</Em>
+        </h2>
+        <p style={{ ...T, marginTop: 10, marginLeft: "auto", marginRight: "auto", maxWidth: 960, color: MUT, fontSize: fl(16, 26), fontWeight: 300, lineHeight: 1.6, textWrap: "pretty" }}>
+          {partners}
+        </p>
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: `repeat(${statCols}, minmax(0,1fr))`,
+            columnGap: fl(20, 40),
+            rowGap: fl(28, 48),
+            marginTop: fl(44, 100),
+            textAlign: "left",
+            alignItems: "start",
+          }}
+        >
+          {stats.map(([n, l], i) => {
+            const bar = statCols === 2 ? true : i % statCols !== 0;
+            return (
+              <div key={l} style={{ position: "relative", paddingLeft: bar ? fl(14, 24) : 0 }}>
+                {bar && (
+                  <span
+                    aria-hidden="true"
+                    style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 1, background: `linear-gradient(180deg,#fff,${Y})` }}
+                  />
+                )}
+                <strong style={{ display: "block", fontSize: fl(36, 70), fontWeight: 600, lineHeight: 1.15 }}>
+                  <Em>{n.replace("+", "")}</Em>+
                 </strong>
-                <span>{l}</span>
+                <span style={{ display: "block", fontSize: fl(14, 32), lineHeight: 1.3, marginTop: 4 }}>{l}</span>
               </div>
-            ))}
-          </div>
-        </section>
+            );
+          })}
+        </div>
+      </section>
 
-        {/* Process */}
-        <section className="process">
-          <div className="wrap">
-            <div className="head dark-text">
-              <span className="eyebrow dark">{process.eyebrow}</span>
-              <h2>
-                {process.before} <em>{process.highlight}</em>
-              </h2>
-              <p>{process.text}</p>
-            </div>
-            <div className="proc-grid">
-              <ol className="steps">
-                {process.steps.map((s, i) => (
-                  <li key={s.title} className={step === i ? "act" : ""}>
-                    <button onClick={() => setStep(i)} aria-expanded={step === i}>
-                      <span className="num">{i + 1}</span>
-                      <span className="st">
-                        <b>{s.title}</b>
-                        {step === i && <small>{s.text}</small>}
+      {/* ---------------- Process (with background image) ---------------- */}
+      <section
+        style={{
+          position: "relative",
+          isolation: "isolate",
+          overflow: "hidden",
+          background: "#fff",
+          color: "#000",
+          marginTop: fl(72, 140),
+          marginLeft: phone ? 0 : fl(8, 24),
+          marginRight: phone ? 0 : fl(8, 24),
+          borderRadius: fl(24, 56),
+          paddingTop: fl(40, 60),
+          paddingBottom: fl(48, 80),
+        }}
+      >
+        {processBg && (
+          <>
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={processBg}
+              alt=""
+              aria-hidden="true"
+              loading="lazy"
+              decoding="async"
+              draggable={false}
+              onError={(e) => {
+                e.currentTarget.style.display = "none";
+              }}
+              style={{
+                position: "absolute",
+                inset: 0,
+                width: "100%",
+                height: "100%",
+                objectFit: "cover",
+                objectPosition: "center",
+                display: "block",
+                zIndex: -2,
+                pointerEvents: "none",
+                userSelect: "none",
+              }}
+            />
+            <div
+              aria-hidden="true"
+              style={{
+                position: "absolute",
+                inset: 0,
+                zIndex: -1,
+                pointerEvents: "none",
+                background: `linear-gradient(180deg, rgba(255,255,255,${BG_FADE_TOP}) 0%, rgba(255,255,255,${BG_FADE_MID}) 45%, rgba(255,255,255,${BG_FADE_BOTTOM}) 100%)`,
+              }}
+            />
+          </>
+        )}
+
+        <div style={WRAP}>
+          <div style={{ textAlign: "center" }}>
+            <span style={{ display: "block", fontSize: fl(13, 18), fontWeight: 600, textTransform: "uppercase", color: "#000", letterSpacing: ".6px" }}>
+              {process.eyebrow}
+            </span>
+            <h2
+              style={{
+                ...T,
+                fontFamily: F_RETHINK,
+                fontSize: fl(34, 76),
+                fontWeight: 400,
+                lineHeight: 1.05,
+                letterSpacing: "-0.02em",
+                maxWidth: 902,
+                marginTop: 8,
+                marginLeft: "auto",
+                marginRight: "auto",
+                textWrap: "balance",
+              }}
+            >
+              {process.before} <Em weight={700}>{process.highlight}</Em>
+            </h2>
+            <p style={{ ...T, color: "#303030", fontSize: fl(16, 22), fontWeight: 300, lineHeight: 1.6, maxWidth: 763, marginTop: fl(16, 28), marginLeft: "auto", marginRight: "auto", textWrap: "pretty" }}>
+              {process.text}
+            </p>
+          </div>
+
+          <div
+            style={{
+              display: "grid",
+              gridTemplateColumns: stack ? "minmax(0,1fr)" : "minmax(0,1fr) minmax(0,752px)",
+              gap: fl(28, 60),
+              marginTop: fl(32, 60),
+              alignItems: "start",
+            }}
+          >
+            <ol style={{ listStyle: "none", margin: 0, padding: 0, maxWidth: stack ? "none" : 656 }}>
+              {process.steps.map((s, i) => {
+                const act = step === i;
+                return (
+                  <li
+                    key={s.title}
+                    style={{
+                      borderBottom: `1px solid ${act ? "transparent" : "#E1E1E1"}`,
+                      ...(act
+                        ? {
+                            background: "linear-gradient(90deg,#1F1D00,#000)",
+                            borderLeft: `3px solid ${Y}`,
+                            borderRadius: "0 24px 24px 0",
+                            marginBottom: -1,
+                          }
+                        : null),
+                    }}
+                  >
+                    <button
+                      onClick={() => setStep(i)}
+                      aria-expanded={act}
+                      style={{
+                        ...BTN_RESET,
+                        ...BX,
+                        width: "100%",
+                        display: "flex",
+                        alignItems: "flex-start",
+                        gap: fl(14, 24),
+                        paddingTop: fl(20, 36),
+                        paddingBottom: fl(20, 36),
+                        paddingLeft: act ? fl(14, 25) : 0,
+                        paddingRight: act ? fl(14, 25) : 0,
+                        color: act ? "#fff" : "#000",
+                      }}
+                    >
+                      <span
+                        style={{
+                          ...BX,
+                          flex: "none",
+                          width: NUM,
+                          height: NUM,
+                          borderRadius: "50%",
+                          border: `1px solid ${Y}`,
+                          display: "grid",
+                          placeItems: "center",
+                          fontFamily: F_RETHINK,
+                          fontSize: fl(18, 26),
+                          background: act ? Y : "transparent",
+                          color: act ? "#000" : "inherit",
+                          transition: "background .3s ease",
+                        }}
+                      >
+                        {i + 1}
+                      </span>
+                      <span style={{ minWidth: 0 }}>
+                        <b
+                          style={{
+                            display: "flex",
+                            alignItems: "center",
+                            minHeight: NUM,
+                            fontSize: fl(20, 36),
+                            fontWeight: act ? 400 : 600,
+                            fontFamily: act ? F_OUTFIT : F_RETHINK,
+                            lineHeight: 1.2,
+                          }}
+                        >
+                          {s.title}
+                        </b>
+                        {act && (
+                          <small style={{ display: "block", fontSize: fl(15, 20), lineHeight: 1.5, color: "rgba(179,179,179,.95)", marginTop: 8, maxWidth: 444, textWrap: "pretty" }}>
+                            {s.text}
+                          </small>
+                        )}
                       </span>
                     </button>
                   </li>
-                ))}
-              </ol>
-              <div className="proc-media">
-                {process.steps.map((s, i) => (
-                  // eslint-disable-next-line @next/next/no-img-element
-                  <img
-                    key={s.title}
-                    src={s.img}
-                    alt={step === i ? s.title : ""}
-                    aria-hidden={step !== i}
-                    className={step === i ? "on" : ""}
-                  />
-                ))}
-              </div>
+                );
+              })}
+            </ol>
+
+            <div
+              style={{
+                position: "relative",
+                width: "100%",
+                aspectRatio: stack ? (phone ? "4 / 3" : "16 / 10") : "752 / 727",
+                borderRadius: fl(20, 29),
+                overflow: "hidden",
+                background: CARD,
+                order: stack ? -1 : 0,
+              }}
+            >
+              {process.steps.map((s, i) => (
+                // eslint-disable-next-line @next/next/no-img-element
+                <img
+                  key={s.title}
+                  src={s.img}
+                  alt={step === i ? s.title : ""}
+                  aria-hidden={step !== i}
+                  style={{
+                    position: "absolute",
+                    inset: 0,
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "cover",
+                    display: "block",
+                    opacity: step === i ? 1 : 0,
+                    transition: reduced ? "none" : "opacity .5s ease",
+                  }}
+                />
+              ))}
             </div>
           </div>
-        </section>
+        </div>
+      </section>
 
-        {/* Why choose us */}
-        <section className="wrap why">
-          <span className="eyebrow y">Our Value</span>
-          <h2>
-            Why <em>Choose</em> Us?
+      {/* ---------------- Why choose us ---------------- */}
+      <section style={{ ...WRAP, paddingTop: fl(56, 100) }}>
+        <span style={{ display: "block", textAlign: "center", fontSize: fl(13, 18), fontWeight: 600, textTransform: "uppercase", color: Y2, letterSpacing: ".6px" }}>
+          Our Value
+        </span>
+        <h2 style={{ ...T, fontFamily: F_RETHINK, textAlign: "center", fontSize: fl(32, 64), fontWeight: 600, lineHeight: 1.1, letterSpacing: "-0.02em", marginTop: 6 }}>
+          Why <Em>Choose</Em> Us?
+        </h2>
+        <p style={{ ...T, textAlign: "center", color: MUT, fontSize: fl(15, 22), fontWeight: 300, lineHeight: 1.6, maxWidth: 718, marginTop: 16, marginLeft: "auto", marginRight: "auto", textWrap: "pretty" }}>
+          {values.intro.before}
+          <b style={{ fontWeight: 700 }}>{values.intro.bold}</b>
+          {values.intro.after}
+        </p>
+        <div
+          style={{
+            display: "grid",
+            gridTemplateColumns: `repeat(${bentoCols}, minmax(0,1fr))`,
+            gap: fl(14, 31),
+            marginTop: fl(32, 60),
+          }}
+        >
+          {values.items.map((v, idx) => (
+            <ValueCard key={v.title} v={v} idx={idx} cols={bentoCols} phone={phone} />
+          ))}
+        </div>
+      </section>
+
+      {/* ---------------- CTA ---------------- */}
+      <section
+        style={{
+          ...WRAP,
+          display: "flex",
+          flexDirection: "column",
+          alignItems: "center",
+          textAlign: "center",
+          paddingTop: fl(64, 110),
+          marginTop: fl(64, 110),
+          borderTop: "1px solid #272726",
+        }}
+      >
+        <span style={{ display: "inline-block", background: Y, color: "#000", borderRadius: 999, padding: "6px 17px", fontSize: fl(13, 16), fontWeight: 500 }}>
+          Change starts here!
+        </span>
+        <h2
+          style={{
+            ...T,
+            fontFamily: F_RETHINK,
+            fontSize: fl(28, 61),
+            lineHeight: 1.1,
+            letterSpacing: "-0.02em",
+            width: "100%",
+            maxWidth: 980,
+            marginTop: 18,
+            marginLeft: "auto",
+            marginRight: "auto",
+            textAlign: "center",
+            textWrap: "balance",
+          }}
+        >
+          {cta.before}
+          <Em>{cta.highlight}</Em>
+          {cta.after}
+        </h2>
+        <p style={{ ...T, color: "#989898", fontSize: fl(15, 20), lineHeight: 1.7, width: "100%", maxWidth: 658, marginTop: fl(18, 30), marginLeft: "auto", marginRight: "auto", textAlign: "center", textWrap: "pretty" }}>
+          {cta.text}
+        </p>
+        <div style={{ display: "flex", flexDirection: phone ? "column" : "row", gap: phone ? 12 : 14, justifyContent: "center", alignItems: phone ? "stretch" : "center", flexWrap: "wrap", marginTop: fl(28, 40), width: "100%", maxWidth: phone ? 420 : "none" }}>
+          <LetsBtn href="/contact" label="Contact Us" size={52} full={phone} />
+          <a
+            href="https://wa.me/917305940914"
+            target="_blank"
+            rel="noreferrer"
+            style={{
+              ...LINK,
+              ...BX,
+              display: phone ? "flex" : "inline-flex",
+              alignItems: "center",
+              justifyContent: "center",
+              gap: 10,
+              height: 52,
+              background: "#fff",
+              color: "#34A853",
+              borderRadius: 60,
+              padding: "0 30px",
+              fontWeight: 600,
+              fontSize: 16,
+              lineHeight: 1,
+              whiteSpace: "nowrap",
+            }}
+          >
+            WhatsApp Us
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#34A853" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M3 21l1.6-4.6A8.5 8.5 0 1112 20.5a8.4 8.4 0 01-4-1z" />
+              <path d="M9 9c0 3 3 6 6 6l1.2-1.4-2-1-1 .6c-.8-.4-1.6-1.2-2-2l.6-1-1-2z" />
+            </svg>
+          </a>
+        </div>
+      </section>
+
+      {/* ---------------- FAQ ---------------- */}
+      <section
+        style={{
+          ...WRAP,
+          display: "grid",
+          gridTemplateColumns: stack ? "minmax(0,1fr)" : "minmax(0,495px) minmax(0,1fr)",
+          gap: fl(28, 42),
+          paddingTop: fl(48, 80),
+          paddingBottom: fl(56, 100),
+          marginTop: fl(64, 100),
+          borderTop: "1px solid #272726",
+          borderBottom: "1px solid #272726",
+        }}
+      >
+        <div style={{ position: stack ? "static" : "sticky", top: 100, alignSelf: "start" }}>
+          <h2 style={{ ...T, fontFamily: F_RETHINK, fontSize: fl(28, 52), lineHeight: 1.25, letterSpacing: "-0.01em" }}>
+            Have Questions?
+            <br />
+            We’re Here To Help
           </h2>
-          <p className="sub c">
-            {values.intro.before}
-            <b>{values.intro.bold}</b>
-            {values.intro.after}
-          </p>
-          <div className="bento">
-            {values.items.map((v, idx) => (
+          <div
+            style={{
+              ...BX,
+              marginTop: fl(24, 40),
+              maxWidth: stack ? 560 : 482,
+              border: `1px solid ${Y}`,
+              borderRadius: fl(24, 35),
+              padding: fl(22, 35),
+              background: "#000",
+            }}
+          >
+            <div style={{ width: 57, height: 57, borderRadius: "50%", background: "#F1F3F9", display: "grid", placeItems: "center", fontSize: 22 }}>👋</div>
+            <h4 style={{ ...T, fontSize: fl(18, 22), fontWeight: 600, marginTop: 24 }}>Still have questions?</h4>
+            <p style={{ ...T, fontSize: 15, lineHeight: 1.65, marginTop: 12, textWrap: "pretty" }}>
+              Whether it's about the program, accommodation, or anything in between — we're happy to help.
+            </p>
+            <a href="/contact" style={{ ...LINK, display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 30, fontSize: 15, fontWeight: 600 }}>
+              Contact Us
+              <span style={{ width: 48, height: 48, borderRadius: "50%", background: Y, display: "grid", placeItems: "center" }}>
+                <Chevron size={16} />
+              </span>
+            </a>
+          </div>
+        </div>
+
+        <div style={{ display: "flex", flexDirection: "column", gap: fl(10, 16), minWidth: 0 }}>
+          {faqs.map((f, i) => {
+            const open = faq === i;
+            return (
               <div
-                key={v.title}
-                className={`vcard ${v.highlight ? "hl" : ""} ${v.wide ? "wide" : ""} ${
-                  v.center ? "ctr" : ""
-                }`}
+                key={f.q}
+                style={{
+                  background: "#fff",
+                  color: "#000",
+                  border: "1px solid rgba(235,235,235,.8)",
+                  borderRadius: fl(16, 21),
+                  overflow: "hidden",
+                  boxShadow: open ? "0 10px 30px -12px rgba(254,237,1,.25)" : "none",
+                  transition: "box-shadow .3s ease",
+                }}
               >
-                {v.center ? (
-                  <>
-                    <div className="bigicon"><VIcon name={pickIcon(v, idx)} size={40} color="#000" sw={1.7} /></div>
-                    <h3 className="inter">{v.title}</h3>
-                    <p>{v.text}</p>
-                    <span className="wpill">{v.pill}</span>
-                  </>
-                ) : (
-                  <>
-                    <div>
-                      <div className="icon"><VIcon name={pickIcon(v, idx)} /></div>
-                      <h3>{v.title}</h3>
-                      <p>{v.text}</p>
-                    </div>
-                    <div className="foot">
-                      <span>{v.tag}</span>
-                      {v.right && <span className="r">{v.right}</span>}
-                    </div>
-                  </>
+                <button
+                  onClick={() => setFaq(open ? -1 : i)}
+                  aria-expanded={open}
+                  style={{
+                    ...BTN_RESET,
+                    ...BX,
+                    width: "100%",
+                    display: "flex",
+                    justifyContent: "space-between",
+                    alignItems: "center",
+                    gap: 20,
+                    paddingTop: fl(16, 26),
+                    paddingBottom: fl(16, 26),
+                    paddingLeft: fl(18, 37),
+                    paddingRight: fl(18, 37),
+                    fontSize: fl(16, 22),
+                    fontWeight: 500,
+                    lineHeight: 1.4,
+                  }}
+                >
+                  <span style={{ minWidth: 0 }}>{f.q}</span>
+                  <i
+                    style={{
+                      flex: "none",
+                      width: fl(34, 42),
+                      height: fl(34, 42),
+                      borderRadius: "50%",
+                      background: "#000",
+                      color: Y,
+                      display: "grid",
+                      placeItems: "center",
+                      fontStyle: "normal",
+                      fontSize: 24,
+                      lineHeight: 1,
+                    }}
+                  >
+                    {open ? "−" : "+"}
+                  </i>
+                </button>
+                {open && (
+                  <div style={{ paddingTop: 6, paddingBottom: fl(20, 37), paddingLeft: fl(18, 37), paddingRight: fl(18, 37) }}>
+                    <p style={{ ...T, color: "#404040", fontSize: fl(15, 19), lineHeight: 1.7, textWrap: "pretty" }}>{f.a}</p>
+                  </div>
                 )}
               </div>
-            ))}
-          </div>
-        </section>
-
-        {/* CTA */}
-        <section className="wrap cta">
-          <span className="chip">Change starts here!</span>
-          <h2>
-            {cta.before}
-            <em>{cta.highlight}</em>
-            {cta.after}
-          </h2>
-          <p>{cta.text}</p>
-          <div className="cta-btns">
-            <a href="/contact" className="lets">
-              <span className="dot" />
-              <span className="ring">Contact Us</span>
-            </a>
-            <a
-              href="https://wa.me/917305940914"
-              target="_blank"
-              rel="noreferrer"
-              className="btn-w"
-            >
-              WhatsApp Us
-              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#34A853" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-                <path d="M3 21l1.6-4.6A8.5 8.5 0 1112 20.5a8.4 8.4 0 01-4-1z" />
-                <path d="M9 9c0 3 3 6 6 6l1.2-1.4-2-1-1 .6c-.8-.4-1.6-1.2-2-2l.6-1-1-2z" />
-              </svg>
-            </a>
-          </div>
-        </section>
-
-        {/* FAQ */}
-        <section className="wrap faq">
-          <div className="faq-l">
-            <h2>
-              Have Questions?
-              <br />
-              We’re Here To Help
-            </h2>
-            <div className="ask">
-              <div className="wave">👋</div>
-              <h4>Still have questions?</h4>
-              <p>
-                Whether it's about the program, accommodation, or anything in between —
-                we're happy to help.
-              </p>
-              <a href="/contact" className="ask-row">
-                Contact Us <i className="go" />
-              </a>
-            </div>
-          </div>
-          <div className="faq-r">
-            {faqs.map((f, i) => {
-              const open = faq === i;
-              return (
-                <div key={f.q} className={`item ${open ? "open" : ""}`}>
-                  <button onClick={() => setFaq(open ? -1 : i)} aria-expanded={open}>
-                    <span>{f.q}</span>
-                    <i className="tg">{open ? "−" : "+"}</i>
-                  </button>
-                  {open && (
-                    <div className="ans">
-                      <p>{f.a}</p>
-                    </div>
-                  )}
-                </div>
-              );
-            })}
-          </div>
-        </section>
-      </main>
-    </>
+            );
+          })}
+        </div>
+      </section>
+    </main>
   );
 }
-
-/* ---------- Styles ---------- */
-
-const css = `
-@import url('https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&family=Rethink+Sans:wght@400;600;700&family=Inter:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;700&display=swap');
-
-.mc{--y:#FEED01;--y2:#FFE600;--card:#111217;--line:#242634;--mut:#A3A3A3;--bh:56px;
-  background:#000;color:#fff;font-family:'Outfit',sans-serif;overflow-x:hidden}
-.mc *{box-sizing:border-box;margin:0;padding:0}
-.mc a{color:inherit;text-decoration:none}
-.mc button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;text-align:left}
-.mc h1,.mc h2{font-family:'Rethink Sans',sans-serif;font-weight:700}
-.mc em{font-style:normal;color:var(--y)}
-.mc h1,.mc h2,.mc h3{text-wrap:balance}
-.mc p,.mc small{text-wrap:pretty}
-.wrap{max-width:1728px;margin:0 auto;padding:0 80px}
-
-/* shared */
-.mc .btn-d{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:var(--bh);background:var(--card);border:1px solid var(--line);color:#D1D5DB;
-  border-radius:60px;padding:0 33px;font-weight:600;font-size:18px;line-height:1;white-space:nowrap}
-.mc .btn-w{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:var(--bh);background:#fff;color:#34A853;border-radius:60px;padding:0 30px;font-weight:600;font-size:16px;line-height:1;white-space:nowrap}
-.arrow{width:10px;height:10px;border-top:2px solid var(--y);border-right:2px solid var(--y);transform:rotate(45deg)}
-.lets{display:inline-flex;align-items:center;gap:8px}
-.lets .dot{flex:none;width:var(--bh);height:var(--bh);border-radius:50%;background:var(--y);position:relative}
-.lets .dot:after{content:"";position:absolute;inset:0;margin:auto;width:10px;height:10px;border-top:2px solid #000;border-right:2px solid #000;transform:rotate(45deg) translate(-2px,2px)}
-.lets .ring{display:inline-flex;align-items:center;height:var(--bh);border:1px solid #fff;border-radius:60px;padding:0 26px;font-size:18px;font-weight:500;line-height:1;white-space:nowrap}
-.eyebrow{display:block;font-size:18px;font-weight:600;text-transform:uppercase}
-.eyebrow.y{color:var(--y2)}
-.eyebrow.dark{color:#000}
-.sub{color:var(--mut);font-size:22px;font-weight:300;line-height:1.6}
-.sub.c{text-align:center;max-width:718px;margin:16px auto 0}
-.sub b{font-weight:700}
-
-/* hero */
-.hero{padding-top:clamp(150px,11vw,200px);position:relative}
-.hero:before{content:"";position:absolute;left:-90px;right:-90px;top:-10px;height:358px;
-  background:linear-gradient(118deg,#2D2E30 0%,#171718 4%,#060606 75%,#000 100%);filter:blur(50px);z-index:0}
-.hero>*{position:relative;z-index:1}
-.pill{display:inline-flex;align-items:center;gap:11px;height:30px;padding:0 16px;border-radius:999px;
-  background:rgba(255,255,255,.04);outline:1px solid rgba(255,255,255,.1);font-weight:600;font-size:16px;text-transform:uppercase;letter-spacing:1.2px}
-.pill b{width:8px;height:8px;border-radius:50%;background:var(--y2)}
-.hero h1{font-size:clamp(40px,4.05vw,70px);line-height:1.15;margin-top:16px;max-width:900px}
-.hero-row{display:grid;grid-template-columns:auto minmax(0,720px);justify-content:space-between;align-items:center;gap:40px;margin-top:48px}
-.hero-p{margin:0;text-align:left;color:var(--mut);font-size:clamp(17px,1.15vw,22px);line-height:1.65}
-.hero-btns{display:flex;gap:16px;flex-wrap:wrap;align-items:center;order:-1}
-
-/* marquee */
-.marq{overflow:hidden;padding:60px 0 20px}
-.track{display:flex;gap:48px;width:max-content;animation:mq 60s linear infinite}
-.mcard{position:relative;width:435px;height:320px;flex:none;border-radius:20px;overflow:hidden}
-.mcard img{width:100%;height:100%;object-fit:cover;display:block}
-.shade{position:absolute;inset:0;background:linear-gradient(0deg,rgba(0,0,0,.8),transparent 60%)}
-.cap{position:absolute;left:0;right:0;bottom:24px;text-align:center;padding:0 40px}
-.cap p{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.cap h3{font-size:24px;font-weight:600}
-.cap p{font-size:16px;margin-top:6px}
-@keyframes mq{to{transform:translateX(-50%)}}
-@media (prefers-reduced-motion:reduce){.track{animation:none}}
-
-/* partners */
-.partners{text-align:center;padding-top:100px}
-.partners h2{font-size:70px;font-weight:400}
-.partners h2 em{font-weight:700}
-.partners .sub{font-size:26px;margin-top:10px}
-.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:40px;margin-top:100px;text-align:left;align-items:start}
-.stat{padding-left:24px;border-left:1px solid;border-image:linear-gradient(180deg,#fff,var(--y)) 1}
-.stat:first-child{border:0;padding-left:0}
-.stat strong{display:block;font-size:70px;font-weight:600;line-height:104px}
-.stat span{font-size:32px}
-
-/* process */
-.process{background:#fff;color:#000;margin-top:140px;padding:60px 0 80px}
-.head{text-align:center}
-.head h2{font-size:76px;font-weight:400;line-height:74px;max-width:902px;margin:8px auto 0}
-.head h2 em{font-weight:700}
-.head p{color:#303030;font-size:22px;font-weight:300;max-width:763px;margin:28px auto 0}
-.proc-grid{display:grid;grid-template-columns:1fr 752px;gap:60px;margin-top:60px;align-items:start}
-.steps{list-style:none;max-width:656px}
-.steps li{border-bottom:1px solid #E1E1E1}
-.steps li button{width:100%;display:flex;align-items:flex-start;gap:24px;padding:36px 0}
-.num{flex:none;width:58px;height:58px;border-radius:50%;border:1px solid var(--y);display:grid;place-items:center;font-family:'Rethink Sans',sans-serif;font-size:26px}
-.st b{display:block;font-size:36px;font-weight:600;font-family:'Rethink Sans',sans-serif;line-height:58px}
-.st small{display:block;font-size:20px;line-height:1.5;color:rgba(179,179,179,.9);margin-top:8px;max-width:444px}
-.steps li.act{background:linear-gradient(90deg,#1F1D00,#000);border-left:3px solid var(--y);border-radius:0 24px 24px 0;border-bottom-color:transparent;margin:0 0 -1px}
-.steps li.act button{padding:36px 25px;color:#fff}
-.steps li.act .st b{font-family:'Outfit',sans-serif;font-weight:400}
-.proc-media{position:relative;width:100%;aspect-ratio:752/727;border-radius:29px;overflow:hidden;background:#111217}
-.proc-media img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;opacity:0;transition:opacity .5s ease}
-.proc-media img.on{opacity:1}
-@media (prefers-reduced-motion:reduce){.proc-media img{transition:none}}
-
-/* why */
-.why{padding-top:60px}
-.why .eyebrow{text-align:center}
-.why h2{text-align:center;font-size:64px;font-weight:600;line-height:62px;margin-top:6px}
-.bento{display:grid;grid-template-columns:repeat(3,1fr);gap:31px;margin-top:60px}
-.vcard{background:var(--card);border:1px solid var(--line);border-radius:31px;padding:41px;min-height:382px;
-  display:flex;flex-direction:column;justify-content:space-between}
-.vcard.hl{background:linear-gradient(147deg,#111217,#161720);border-color:rgba(255,230,0,.3)}
-.vcard.wide{grid-column:2 / span 2;background:linear-gradient(90deg,#111217,#0B0C10 50%,#161720)}
-.vcard:nth-child(4){grid-column:1;grid-row:2}
-.vcard.wide{grid-row:2}
-.vcard.ctr{align-items:center;justify-content:center;text-align:center}
-.icon{width:62px;height:62px;border-radius:15px;background:rgba(255,230,0,.1);border:1px solid var(--y2);margin-bottom:30px;display:grid;place-items:center}
-.vcard h3{font-size:26px;font-weight:600;text-transform:uppercase;line-height:36px}
-.vcard h3.inter{font-family:'Inter',sans-serif;font-size:23px;text-transform:none;font-weight:700}
-.vcard p{margin-top:14px;font-size:18px;line-height:29px;color:#9CA3AF}
-.vcard.hl p{color:#D1D5DB}
-.vcard.wide p{max-width:867px}
-.foot{display:flex;justify-content:space-between;align-items:center;padding-top:30px;font-family:'Inter',sans-serif;font-size:15px;font-weight:600;text-transform:uppercase;letter-spacing:.8px;color:#6B7280}
-.vcard.hl .foot,.foot .r{color:var(--y2)}
-.foot .r{font-family:'Outfit',sans-serif;font-size:18px}
-.bigicon{width:83px;height:83px;border-radius:21px;background:var(--y2);box-shadow:0 0 52px -13px rgba(255,230,0,.5);margin-bottom:20px;display:grid;place-items:center}
-.wpill{margin-top:20px;background:#fff;color:#000;border-radius:999px;padding:5px 15px;font-size:16px}
-
-/* cta: everything centred; heading wide enough for two balanced lines */
-.cta{display:flex;flex-direction:column;align-items:center;text-align:center;padding-top:110px;margin-top:110px;border-top:1px solid #272726}
-.chip{display:inline-block;background:var(--y);color:#000;border-radius:999px;padding:6px 17px;font-size:16px;font-weight:500}
-.cta h2{font-size:61px;line-height:65px;width:100%;max-width:980px;margin:18px auto 0;text-align:center;text-wrap:balance}
-.cta p{color:#989898;font-size:20px;line-height:34px;width:100%;max-width:658px;margin:30px auto 0;text-align:center}
-.cta-btns{display:flex;gap:14px;justify-content:center;align-items:center;flex-wrap:wrap;margin-top:40px;width:100%}
-.cta{--bh:52px}
-.cta .lets .ring{font-size:16px;padding:0 24px}
-
-/* faq */
-.faq{display:grid;grid-template-columns:495px 1fr;gap:42px;padding-top:80px;margin-top:100px;border-top:1px solid #272726;padding-bottom:100px;border-bottom:1px solid #272726}
-.faq h2{font-size:52px;line-height:76px}
-.ask{margin-top:40px;max-width:482px;border:1px solid var(--y);border-radius:35px;padding:35px;background:#000}
-.wave{width:57px;height:57px;border-radius:50%;background:#F1F3F9;display:grid;place-items:center;font-size:22px}
-.ask h4{font-size:22px;font-weight:600;margin-top:24px}
-.ask p{font-size:15px;line-height:25px;margin-top:12px}
-.ask-row{display:flex;justify-content:space-between;align-items:center;margin-top:30px;font-size:15px;font-weight:600}
-.go{width:48px;height:48px;border-radius:50%;background:var(--y);position:relative}
-.go:after{content:"";position:absolute;inset:0;margin:auto;width:9px;height:9px;border-top:2px solid #000;border-right:2px solid #000;transform:rotate(45deg) translate(-2px,2px)}
-.faq-r{display:flex;flex-direction:column;gap:16px}
-.item{background:#fff;color:#000;border:1px solid rgba(235,235,235,.8);border-radius:21px;overflow:hidden}
-.item.open{box-shadow:0 1px 3px rgba(0,0,0,.05)}
-.item button{width:100%;display:flex;justify-content:space-between;align-items:center;gap:20px;padding:26px 37px;font-size:22px;font-weight:500;line-height:1.4}
-.tg{flex:none;width:42px;height:42px;border-radius:50%;background:#000;color:var(--y);display:grid;place-items:center;font-style:normal;font-size:24px}
-.ans{padding:10px 37px 37px}
-.ans p{color:#404040;font-size:19px;line-height:32px}
-
-/* breakpoints */
-@media (max-width:1100px){
-  .wrap{padding:0 32px}
-  .hero h1{max-width:none}
-  .hero-row{grid-template-columns:1fr;align-items:start}
-  .hero-p{margin:0}
-  .hero-btns{order:0}
-  .stats{grid-template-columns:repeat(2,1fr)}
-  .proc-grid,.faq{grid-template-columns:1fr}
-  .head h2{font-size:56px;line-height:58px}
-  .bento{grid-template-columns:1fr 1fr}
-  .vcard.wide,.vcard:nth-child(4){grid-column:auto;grid-row:auto}
-  .vcard.wide{grid-column:1 / -1}
-}
-@media (max-width:640px){
-  .wrap{padding:0 20px}
-  .hero{padding-top:128px}
-  .partners h2{font-size:40px}
-  .partners .sub,.stat span{font-size:18px}
-  .stat strong{font-size:48px;line-height:64px}
-  .head h2,.why h2,.cta h2,.faq h2{font-size:36px;line-height:42px}
-  .head p,.sub,.hero-p{font-size:17px;line-height:28px}
-  .mcard{width:300px;height:230px}
-  .st b{font-size:26px}
-  .bento{grid-template-columns:1fr}
-  .vcard.wide{grid-column:auto}
-  .vcard{padding:28px;min-height:0}
-  .item button{padding:20px;font-size:18px}
-  .ans{padding:6px 20px 24px}
-}
-`;

@@ -7,13 +7,23 @@ export const NAV_LINKS = [
   { label: "Contact us", href: "/Contactus", hasDropdown: false },
 ];
 
-export const CLIENTS = [
-  { name: "Murugappa", src: "/assets/client-1.png" },
-  { name: "Athma Mind Care Hospital", src: "/assets/client-2.png" },
-  { name: "Chettinad Burgundy", src: "/assets/client-3.png" },
-  { name: "Anjani Cement", src: "/assets/client-4.png" },
-  { name: "Chettinad Cement", src: "/assets/client-5.png" },
+/* ---------- Trusted clients: 24 logos ----------
+   Files live in /public/client-logos/1.png ... 24.png
+   Optional: add the real client names below, in the SAME order as the files
+   (1.png first). They are used as the image alt text for accessibility / SEO.
+   Any missing name falls back to "Client N". */
+const CLIENT_NAMES = [
+  // "Murugappa",
+  // "Athma Mind Care Hospital",
+  // "Chettinad Burgundy",
+  // "Anjani Cement",
+  // "Chettinad Cement",
 ];
+
+export const CLIENTS = Array.from({ length: 24 }, (_, i) => ({
+  name: CLIENT_NAMES[i] || `Client ${i + 1}`,
+  src: `/client-logos/${i + 1}.png`,
+}));
 
 export const SERVICES = [
   { 
@@ -281,13 +291,15 @@ export const FAQ_ITEMS = [
 ];
 
 /* ---------- Section 10: Footer ---------- */
+/* Each service now has a label (shown) and an href (where it goes).
+   The href must match your route:  /Services/<slug>  */
 export const FOOTER_SERVICES = [
-  "Branding",
-  "Print & Digital Collateral",
-  "Development",
-  "SEO",
-  "Digital Marketing",
-  "Corporate & professional video",
+  { label: "Branding", href: "/Services/branding" },
+  { label: "Marketing", href: "/Services/marketing" },
+  { label: "Development", href: "/Services/development" },
+  { label: "SEO", href: "/Services/seo" },
+  { label: "Creative Works", href: "/Services/creative-works" },
+  { label: "Advertising", href: "/Services/advertising" },
 ];
 
 export const FOOTER_BUSINESSES = [
@@ -300,7 +312,7 @@ export const FOOTER_BUSINESSES = [
 export const FOOTER_QUICK_LINKS = [
   { label: "Home", href: "/" },
   { label: "About", href: "/Aboutus" },
-  { label: "Services", href: "/#services" },
-  { label: "Portfolio", href: "/#works" },
+  
+  { label: "Portfolio", href: "/Portfolio" },
   { label: "Contact Us", href: "/Contactus" },
 ];

@@ -35,49 +35,33 @@ function ProjectVisual({ project, large }) {
   );
 }
 
+/* Title + subtitle under the image (tag boxes removed). */
 function ProjectMeta({ project, large }) {
   return (
-    <div className="mt-[clamp(10px,1vw,16px)] flex items-start justify-between gap-3 px-[clamp(6px,0.9vw,14px)]">
-      <div className="min-w-0">
-        <h3
-          className={`font-medium uppercase leading-tight text-[#FEED01] transition-opacity duration-200 group-hover/card:opacity-80 ${
-            large
-              ? "text-[clamp(13px,1.05vw,18px)]"
-              : "text-[clamp(12px,0.95vw,16px)]"
-          }`}
-        >
-          {project.title}
-        </h3>
-        <p
-          className={`mt-[clamp(6px,0.6vw,10px)] font-light leading-snug text-white ${
-            large
-              ? "text-[clamp(10px,0.75vw,13px)]"
-              : "text-[clamp(9px,0.65vw,11px)]"
-          }`}
-        >
-          {project.subtitle}
-        </p>
-      </div>
-
-      <div
-        className={`flex shrink-0 flex-wrap justify-end gap-[clamp(4px,0.4vw,7px)] ${
-          large ? "max-w-[44%]" : "max-w-[46%]"
-        } max-[720px]:max-w-[55%]`}
+    <div className="mt-[clamp(10px,1vw,16px)] px-[clamp(6px,0.9vw,14px)]">
+      <h3
+        className={`font-medium uppercase leading-tight text-[#FEED01] transition-opacity duration-200 group-hover/card:opacity-80 ${
+          large
+            ? "text-[clamp(13px,1.05vw,18px)]"
+            : "text-[clamp(12px,0.95vw,16px)]"
+        }`}
       >
-        {project.tags.map((tag) => (
-          <span
-            key={tag}
-            className="inline-flex items-center whitespace-nowrap rounded-[4px] bg-[#F0F0F0] px-[clamp(6px,0.6vw,11px)] py-[clamp(2px,0.25vw,5px)] text-[clamp(8px,0.62vw,12px)] font-medium text-black"
-          >
-            {tag}
-          </span>
-        ))}
-      </div>
+        {project.title}
+      </h3>
+      <p
+        className={`mt-[clamp(6px,0.6vw,10px)] font-light leading-snug text-white ${
+          large
+            ? "text-[clamp(10px,0.75vw,13px)]"
+            : "text-[clamp(9px,0.65vw,11px)]"
+        }`}
+      >
+        {project.subtitle}
+      </p>
     </div>
   );
 }
 
-/* One clickable card: the image, title, subtitle and tags all open the project page. */
+/* One clickable card: the image, title and subtitle all open the project page. */
 function ProjectCard({ project, large }) {
   return (
     <article>
@@ -107,7 +91,7 @@ export default function RecentWorksSection() {
 
         <a
           href="#contact"
-          className="group mt-[clamp(10px,1vw,18px)] inline-flex items-center ]"
+          className="group mt-[clamp(10px,1vw,18px)] inline-flex items-center"
         >
           <span className="grid h-[clamp(26px,2.4vw,42px)] w-[clamp(26px,2.4vw,42px)] place-items-center rounded-full bg-[#FEED01] transition-transform duration-300 group-hover:rotate-90">
             <svg

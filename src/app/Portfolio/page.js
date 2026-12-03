@@ -1,6 +1,6 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { Outfit, Rethink_Sans } from "next/font/google";
@@ -9,18 +9,10 @@ import { PROJECTS } from "@/data/portfolioData";
 const outfit = Outfit({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--f-outfit" });
 const rethink = Rethink_Sans({ subsets: ["latin"], weight: ["400", "500", "700"], variable: "--f-rethink" });
 
-const PER_PAGE = 9; // 3 columns x 3 rows, same as the design
+const PER_PAGE = 9; // 3 columns x 3 rows on laptop/desktop
 const PORTFOLIO_PDF = "/Mindcarve-Portfolio.pdf"; // put the file in /public
 
-// Filter tabs. "match" is the tag a project must have; null shows everything.
-const TABS = [
-  { label: "All work", match: null },
-  { label: "Websites", match: "Website Design" },
-  { label: "SEO", match: "SEO" },
-  { label: "Printing", match: "Printing" },
-  { label: "Branding", match: "Branding" },
-];
-
+/* ---------- Icons ---------- */
 function Arrow({ size = 24, color = "#000", sw = 2 }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={sw} strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
@@ -59,30 +51,27 @@ function pageList(current, total) {
   return out;
 }
 
-/* ---------- shared Tailwind class strings ---------- */
-const WRAP = "mx-auto max-w-[1728px] px-20 max-[1100px]:px-8 max-[640px]:px-4";
+/* ============================================================
+   Responsive system (mobile-first Tailwind, fluid clamp() sizes)
+   ------------------------------------------------------------
+   Phones        < 640   : 1 column, 16 / 11 images, stacked buttons
+   Tablets       640-1023: 2 columns, 411 / 307 images
+   Laptops       1024-1439: 3 columns
+   Desktops      1440+   : 3 columns, wider gutters, max 1760px
+   (clamp() values use `_` for spaces so Tailwind v3 and v4 both parse them)
+   ============================================================ */
+const WRAP = "mx-auto w-full max-w-[1680px] px-4 sm:px-6 md:px-10 lg:px-12 min-[1440px]:px-16 min-[1700px]:px-20";
 const Y = "text-[#FEED01]";
 const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[#FEED01]";
-const CIRCLE = "flex shrink-0 items-center justify-center rounded-full bg-[#FEED01]";
-const BTN = "inline-flex items-center justify-center gap-[10px] whitespace-nowrap rounded-full border font-medium no-underline";
-const BTN_OUTLINE = `${BTN} border-white bg-transparent text-white`;
+const CIRCLE = "flex shrink-0 items-center justify-center rounded-full bg-[#FEED01] transition-transform duration-300";
+const BTN = "inline-flex items-center justify-center gap-[10px] whitespace-nowrap rounded-full border font-medium no-underline transition-colors duration-200";
+const BTN_OUTLINE = `${BTN} border-white/80 bg-transparent text-white hover:border-white hover:bg-white hover:text-black`;
 
 export default function PortfolioPage() {
-  const [tab, setTab] = useState(0);
   const [page, setPage] = useState(1);
 
-  const filtered = useMemo(() => {
-    const match = TABS[tab].match;
-    return match ? PROJECTS.filter((p) => p.tags.includes(match)) : PROJECTS;
-  }, [tab]);
-
-  const totalPages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
-  const visible = filtered.slice((page - 1) * PER_PAGE, page * PER_PAGE);
-
-  const changeTab = (i) => {
-    setTab(i);
-    setPage(1);
-  };
+  const totalPages = Math.max(1, Math.ceil(PROJECTS.length / PER_PAGE));
+  const visible = PROJECTS.slice((page - 1) * PER_PAGE, page * PER_PAGE);
 
   const goTo = (p) => {
     setPage(p);
@@ -90,106 +79,99 @@ export default function PortfolioPage() {
   };
 
   return (
-    <main className={`${outfit.variable} ${rethink.variable} overflow-x-hidden bg-black font-[family-name:var(--f-outfit)] text-white`}>
-      {/* HERO + FILTERS */}
-      <section className="pt-[clamp(150px,11vw,200px)] max-[640px]:pt-32">
-        <div className={WRAP}>
-          <span className="inline-flex items-center gap-[10px] rounded-full bg-white/[.04] px-4 py-[5px] text-[18px] font-semibold uppercase leading-[21.6px] tracking-[.07em] outline outline-[1.35px] -outline-offset-[1.35px] outline-white/10">
-            <i className="h-2 w-2 rounded-full bg-[#FFE600]" />Our Works
+    <main className={`${outfit.variable} ${rethink.variable} overflow-x-hidden bg-black font-[family-name:var(--f-outfit)] text-white antialiased [-webkit-text-size-adjust:100%]`}>
+      {/* HERO */}
+      <section className="relative pt-[clamp(112px,11vw,200px)]">
+        {/* soft glow behind the hero */}
+        <div aria-hidden="true" className="pointer-events-none absolute -top-10 left-1/2 h-[clamp(220px,30vw,420px)] w-[min(1100px,100%)] -translate-x-1/2 rounded-full bg-[#FEED01]/[.07] blur-[100px]" />
+
+        <div className={`${WRAP} relative`}>
+          <span className="inline-flex items-center gap-[10px] rounded-full bg-white/[.04] px-4 py-[5px] text-[clamp(12px,11px_+_.3vw,16px)] font-semibold uppercase leading-[1.5] tracking-[.07em] outline outline-1 -outline-offset-1 outline-white/10 backdrop-blur">
+            <i className="h-2 w-2 rounded-full bg-[#FFE600]" />
+            Our Works
           </span>
-          <h1 className="mt-6 max-w-[960px] font-[family-name:var(--f-rethink)] text-[70px] font-normal leading-[1.15] max-[1100px]:text-[54px] max-[640px]:text-[36px]">
+
+          <h1 className="mt-5 max-w-[960px] font-[family-name:var(--f-rethink)] text-[clamp(2.1rem,1.2rem_+_3.4vw,4.4rem)] font-normal leading-[1.12] tracking-[-0.02em] [text-wrap:balance] sm:mt-6">
             Ideas Made Visible. Take a Look at <b className={`font-bold ${Y}`}>Our Projects.</b>
           </h1>
 
-          <div className="mt-11 flex flex-wrap gap-12 max-[640px]:mt-8 max-[640px]:gap-6" role="tablist" aria-label="Filter projects">
-            {TABS.map((t, i) => (
-              <button
-                key={t.label}
-                type="button"
-                role="tab"
-                aria-selected={tab === i}
-                onClick={() => changeTab(i)}
-                className={`cursor-pointer border-0 border-b-[3.35px] bg-transparent pb-[7px] text-[23.5px] leading-[35px] transition-colors duration-200 hover:text-white max-[640px]:text-[18px] max-[640px]:leading-7 ${FOCUS} focus-visible:outline-offset-4 ${
-                  tab === i ? "border-[#FEED01] font-semibold text-white" : "border-transparent font-medium text-[#A3A3A3]"
-                }`}
-              >
-                {t.label}
-              </button>
-            ))}
-          </div>
-
-          {/* GRID */}
+          {/* GRID: 1 col phone, 2 col tablet, 3 col laptop/desktop */}
           <div
             id="work-grid"
-            className="mt-14 grid scroll-mt-[120px] grid-cols-3 gap-x-[42px] gap-y-[60px] max-[1100px]:grid-cols-2 max-[640px]:mt-9 max-[640px]:grid-cols-1 max-[640px]:gap-11"
+            className="mt-10 grid scroll-mt-[100px] grid-cols-1 gap-x-6 gap-y-10 sm:mt-12 sm:grid-cols-2 sm:gap-x-6 sm:gap-y-12 lg:mt-14 lg:grid-cols-3 lg:gap-x-8 lg:gap-y-14 min-[1440px]:gap-x-[42px] min-[1440px]:gap-y-[60px]"
           >
             {visible.length === 0 && (
-              <p className="col-span-full py-[60px] text-center text-[20px] text-[#A3A3A3]">No projects in this category yet.</p>
+              <p className="col-span-full py-[60px] text-center text-[clamp(16px,1.2vw,20px)] text-[#A3A3A3]">No projects yet.</p>
             )}
             {visible.map((p) => (
-  <article key={p.id} className="group">
-    <Link
-      href={`/Portfolio/${p.id}`}
-      aria-label={`View ${p.title}`}
-      className={`block rounded-[21px] no-underline ${FOCUS}`}
-    >
-      <div
-        className={`relative overflow-hidden rounded-[21px] px-[31.8px] py-[28.6px] outline outline-[1.33px] -outline-offset-[1.33px] outline-white/5 max-[640px]:p-5 ${
-          p.featured
-            ? "bg-[linear-gradient(179deg,#FEED01,#000)]"
-            : "bg-[linear-gradient(151deg,#1B1C20,#0A0A0C)]"
-        }`}
-      >
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img
-          className="block aspect-[411/307] w-full rounded-xl object-cover transition-transform duration-300 group-hover:scale-[1.03]"
-          src={p.image}
-          alt={p.title}
-          loading="lazy"
-        />
-        <span className="absolute left-[22.5px] top-[22.5px] rounded-full bg-black/60 px-[15.9px] py-[5.3px] text-[13.25px] font-bold uppercase leading-[19.9px] tracking-[.05em] text-[#D4D4D4] outline outline-[1.33px] -outline-offset-[1.33px] outline-white/10 backdrop-blur-[16px]">
-          {p.badge}
-        </span>
-      </div>
-    </Link>
+              <article key={p.id} className="group min-w-0">
+                <Link
+                  href={`/Portfolio/${p.id}`}
+                  aria-label={`View ${p.title}`}
+                  className={`block rounded-[clamp(16px,1.5vw,21px)] no-underline ${FOCUS}`}
+                >
+                  <div
+                    className={`relative overflow-hidden rounded-[clamp(16px,1.5vw,21px)] p-3 outline outline-1 -outline-offset-1 outline-white/5 transition-all duration-300 sm:p-4 lg:p-[clamp(16px,1.7vw,30px)] group-hover:-translate-y-1 group-hover:outline-[#FEED01]/40 ${
+                      p.featured
+                        ? "bg-[linear-gradient(179deg,#FEED01,#000)]"
+                        : "bg-[linear-gradient(151deg,#1B1C20,#0A0A0C)]"
+                    }`}
+                  >
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img
+                      className="block aspect-[16/11] w-full rounded-[10px] object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] sm:aspect-[411/307] sm:rounded-xl"
+                      src={p.image}
+                      alt={p.title}
+                      loading="lazy"
+                    />
+                    <span className="absolute left-5 top-5 rounded-full bg-black/60 px-3 py-1 text-[11px] font-bold uppercase leading-[1.5] tracking-[.05em] text-[#D4D4D4] outline outline-1 -outline-offset-1 outline-white/10 backdrop-blur-[16px] sm:left-7 sm:top-7 sm:px-[14px] sm:text-[12px] lg:left-[clamp(24px,2vw,34px)] lg:top-[clamp(24px,2vw,34px)] lg:text-[13px]">
+                      {p.badge}
+                    </span>
+                  </div>
+                </Link>
 
-    <h2 className="mb-1 mt-[21px] text-[24px] font-bold leading-[37px]">
-      <Link href={`/Portfolio/${p.id}`} className="text-white no-underline">
-        {p.title}
-      </Link>
-    </h2>
-    <p className="mb-6 text-[18px] leading-[30px] text-[#A3A3A3]">{p.text}</p>
+                <h2 className="mb-1 mt-4 text-[clamp(1.25rem,1.1rem_+_.45vw,1.5rem)] font-bold leading-[1.3] sm:mt-5">
+                  <Link href={`/Portfolio/${p.id}`} className="text-white no-underline transition-colors hover:text-[#FEED01]">
+                    {p.title}
+                  </Link>
+                </h2>
+                <p className="mb-5 text-[clamp(15px,14px_+_.25vw,18px)] leading-[1.65] text-[#A3A3A3] [text-wrap:pretty] sm:mb-6">{p.text}</p>
 
-    <div className="flex items-center gap-2">
-      <Link href={`/Portfolio/${p.id}`} aria-hidden="true" tabIndex={-1} className={`${CIRCLE} h-[45px] w-[45px]`}>
-        <Arrow size={20} />
-      </Link>
-      <Link href={`/Portfolio/${p.id}`} className={`${BTN_OUTLINE} h-[45px] px-[21.5px] text-[14.8px]`}>
-        Explore Our Work
-      </Link>
-    </div>
-  </article>
-))}
+                <div className="flex items-center gap-2">
+                  <Link href={`/Portfolio/${p.id}`} aria-hidden="true" tabIndex={-1} className={`${CIRCLE} h-11 w-11 group-hover:rotate-[-45deg] sm:h-[45px] sm:w-[45px]`}>
+                    <Arrow size={20} />
+                  </Link>
+                  <Link href={`/Portfolio/${p.id}`} className={`${BTN_OUTLINE} h-11 px-5 text-[14.5px] sm:h-[45px] sm:px-[21px] sm:text-[15px]`}>
+                    Explore Our Work
+                  </Link>
+                </div>
+              </article>
+            ))}
           </div>
 
           {/* PAGINATION */}
           {totalPages > 1 && (
             <nav
-              className="mt-16 flex items-center justify-between gap-4 border-t-[1.32px] border-white/[.12] pt-[42px] max-[640px]:mt-11 max-[640px]:pt-7"
+              className="mt-12 flex items-center justify-between gap-3 border-t border-white/[.12] pt-7 sm:mt-14 sm:pt-9 lg:mt-16 lg:pt-[42px]"
               aria-label="Pagination"
             >
               <button
                 type="button"
                 disabled={page === 1}
                 onClick={() => goTo(page - 1)}
-                className={`flex cursor-pointer items-center gap-[10px] border-0 bg-transparent p-0 text-[18px] leading-[26px] text-[#E5E5E5] disabled:cursor-not-allowed disabled:opacity-30 ${FOCUS}`}
+                className={`flex cursor-pointer items-center gap-[10px] border-0 bg-transparent p-0 text-[17px] leading-[26px] text-[#E5E5E5] transition-opacity disabled:cursor-not-allowed disabled:opacity-30 sm:text-[18px] ${FOCUS}`}
               >
-                <i className="flex h-[37px] w-[37px] items-center justify-center rounded-full bg-[#171717] outline outline-[1.32px] -outline-offset-[1.32px] outline-[#404040]">
-                  <Arrow size={18} color="#fff" sw={1.8} />
+                <i className="flex h-10 w-10 items-center justify-center rounded-full bg-[#171717] outline outline-1 -outline-offset-1 outline-[#404040] sm:h-[37px] sm:w-[37px]">
+                  <span className="rotate-180"><Arrow size={18} color="#fff" sw={1.8} /></span>
                 </i>
-                <span className="max-[640px]:hidden">Previous</span>
+                <span className="hidden sm:inline">Previous</span>
               </button>
-              <div className="flex items-center gap-[10px] max-[640px]:gap-1">
+
+              {/* phones: compact "1 / 5"  |  tablets and up: numbered pages */}
+              <p className="text-[15px] font-medium tabular-nums text-[#E5E5E5] sm:hidden" aria-live="polite">
+                <span className={Y}>{page}</span> <span className="text-[#525252]">/</span> {totalPages}
+              </p>
+              <div className="hidden items-center gap-[6px] sm:flex lg:gap-[10px]">
                 {pageList(page, totalPages).map((p) =>
                   typeof p === "string" ? (
                     <span className="px-[5px] text-[18px] text-[#525252]" key={p}>…</span>
@@ -199,8 +181,8 @@ export default function PortfolioPage() {
                       type="button"
                       aria-current={p === page ? "page" : undefined}
                       onClick={() => goTo(p)}
-                      className={`h-[37px] w-[37px] cursor-pointer rounded-full border-0 text-[16px] font-medium leading-none ${FOCUS} ${
-                        p === page ? "bg-[#FEED01] text-black" : "bg-transparent text-white"
+                      className={`h-[37px] w-[37px] cursor-pointer rounded-full border-0 text-[16px] font-medium leading-none transition-colors ${FOCUS} ${
+                        p === page ? "bg-[#FEED01] text-black" : "bg-transparent text-white hover:bg-white/10"
                       }`}
                     >
                       {p}
@@ -208,14 +190,15 @@ export default function PortfolioPage() {
                   )
                 )}
               </div>
+
               <button
                 type="button"
                 disabled={page === totalPages}
                 onClick={() => goTo(page + 1)}
-                className={`flex cursor-pointer items-center gap-[10px] border-0 bg-transparent p-0 text-[18px] leading-[26px] text-[#E5E5E5] disabled:cursor-not-allowed disabled:opacity-30 ${FOCUS}`}
+                className={`flex cursor-pointer items-center gap-[10px] border-0 bg-transparent p-0 text-[17px] leading-[26px] text-[#E5E5E5] transition-opacity disabled:cursor-not-allowed disabled:opacity-30 sm:text-[18px] ${FOCUS}`}
               >
-                <span className="max-[640px]:hidden">Next</span>
-                <i className="flex h-[37px] w-[37px] items-center justify-center rounded-full bg-[#171717] outline outline-[1.32px] -outline-offset-[1.32px] outline-[#404040]">
+                <span className="hidden sm:inline">Next</span>
+                <i className="flex h-10 w-10 items-center justify-center rounded-full bg-[#171717] outline outline-1 -outline-offset-1 outline-[#404040] sm:h-[37px] sm:w-[37px]">
                   <Arrow size={18} color="#fff" sw={1.8} />
                 </i>
               </button>
@@ -223,22 +206,22 @@ export default function PortfolioPage() {
           )}
 
           {/* PORTFOLIO DOWNLOAD BANNER */}
-          <div className="mt-20 max-[640px]:mt-14">
-            <div className="relative flex items-center justify-between gap-8 overflow-hidden rounded-[35px] bg-[linear-gradient(90deg,#14141C,#1A1A24_50%,#121218)] p-[69px] shadow-[0_36px_72px_-17px_rgba(0,0,0,.25)] outline outline-[1.44px] -outline-offset-[1.44px] outline-[#FFE600]/30 after:pointer-events-none after:absolute after:-right-[30px] after:-top-[102px] after:h-[461px] after:w-[461px] after:rounded-full after:bg-[#FFE600]/15 after:blur-[92px] after:content-[''] [&>*]:relative [&>*]:z-[1] max-[1100px]:flex-col max-[1100px]:items-start max-[1100px]:p-11 max-[640px]:px-5 max-[640px]:py-7">
-              <div>
-                <h2 className="text-[52px] font-bold leading-[57.6px] max-[1100px]:text-[42px] max-[1100px]:leading-[48px] max-[640px]:text-[32px] max-[640px]:leading-[38px]">
+          <div className="mt-14 sm:mt-16 lg:mt-20">
+            <div className="relative flex flex-col items-start gap-6 overflow-hidden rounded-[clamp(24px,2.4vw,35px)] bg-[linear-gradient(90deg,#14141C,#1A1A24_50%,#121218)] p-6 shadow-[0_36px_72px_-17px_rgba(0,0,0,.25)] outline outline-1 -outline-offset-1 outline-[#FFE600]/30 after:pointer-events-none after:absolute after:-right-[30px] after:-top-[102px] after:h-[clamp(240px,27vw,461px)] after:w-[clamp(240px,27vw,461px)] after:rounded-full after:bg-[#FFE600]/15 after:blur-[92px] after:content-[''] sm:p-9 lg:flex-row lg:items-center lg:justify-between lg:gap-8 lg:p-[clamp(44px,4vw,69px)] [&>*]:relative [&>*]:z-[1]">
+              <div className="min-w-0">
+                <h2 className="text-[clamp(1.75rem,1rem_+_2.4vw,3.25rem)] font-bold leading-[1.12] tracking-[-0.01em] [text-wrap:balance]">
                   Want to see <span className={Y}>our Portfolio?</span>
                 </h2>
-                <p className="mt-[11px] max-w-[830px] text-[24px] leading-[34.6px] text-[#D1D5DB] max-[640px]:text-[18px] max-[640px]:leading-7">
+                <p className="mt-3 max-w-[830px] text-[clamp(16px,15px_+_.5vw,24px)] leading-[1.55] text-[#D1D5DB] [text-wrap:pretty]">
                   Explore our latest works and real project success stories.
                 </p>
               </div>
-              <div className="flex items-center gap-2">
-                <span className={`${CIRCLE} h-16 w-16 max-[640px]:h-[52px] max-[640px]:w-[52px]`}><Download /></span>
+              <div className="flex w-full items-center gap-2 lg:w-auto">
+                <span className={`${CIRCLE} h-[52px] w-[52px] lg:h-16 lg:w-16`}><Download /></span>
                 <a
                   href={PORTFOLIO_PDF}
                   download
-                  className={`${BTN} h-16 border-white bg-white px-[31px] text-[21.5px] text-black max-[640px]:h-[52px] max-[640px]:px-[22px] max-[640px]:text-[17px]`}
+                  className={`${BTN} h-[52px] min-w-0 flex-1 border-white bg-white px-5 text-[17px] text-black hover:bg-[#FEED01] hover:border-[#FEED01] lg:h-16 lg:flex-none lg:px-[31px] lg:text-[clamp(18px,1.25vw,21.5px)]`}
                 >
                   Download Portfolio
                 </a>
@@ -249,15 +232,15 @@ export default function PortfolioPage() {
       </section>
 
       {/* CTA BANNER (uses /public/cta-bg.png) */}
-      <section className="mx-auto max-w-[1728px] px-[clamp(20px,4.6vw,80px)]">
-        <div className="mt-[100px] border-t-[1.32px] border-[#272726] pt-[clamp(24px,3.2vw,60px)] pb-[clamp(24px,3.2vw,60px)] max-[640px]:mt-16">
+      <section className="mx-auto max-w-[1760px] px-4 sm:px-6 md:px-10 lg:px-12 min-[1440px]:px-16 min-[1700px]:px-20">
+        <div className="mt-16 border-t border-[#272726] py-6 sm:mt-20 lg:mt-[100px] lg:py-[clamp(24px,3.2vw,60px)]">
           {/* Panel with the background image */}
-          <div className="relative flex min-h-[clamp(460px,42vw,720px)] items-center justify-center overflow-hidden bg-black px-6 py-[clamp(56px,6vw,100px)]">
+          <div className="relative flex min-h-[clamp(460px,42vw,720px)] items-center justify-center overflow-hidden rounded-[clamp(24px,3vw,48px)] bg-black px-5 py-[clamp(56px,6vw,100px)] sm:px-6">
             <Image
               src="/cta-bg.png"
               alt=""
               fill
-              sizes="(max-width: 1728px) 100vw, 1568px"
+              sizes="(max-width: 1760px) 100vw, 1568px"
               className="object-cover"
               aria-hidden="true"
               priority={false}
@@ -265,28 +248,28 @@ export default function PortfolioPage() {
 
             {/* Content */}
             <div className="relative z-10 flex flex-col items-center text-center">
-              <span className="inline-flex items-center justify-center rounded-full bg-[#FEED01] px-[18px] py-[6px] text-[16px] font-medium text-black">
+              <span className="inline-flex items-center justify-center rounded-full bg-[#FEED01] px-[18px] py-[6px] text-[14px] font-medium text-black sm:text-[16px]">
                 Change starts here!
               </span>
 
-              <h2 className="mt-6 max-w-[700px] font-[family-name:var(--f-rethink)] text-[clamp(34px,3.55vw,61px)] font-bold leading-[1.18] text-white">
+              <h2 className="mt-5 max-w-[700px] font-[family-name:var(--f-rethink)] text-[clamp(2rem,1.3rem_+_2.4vw,3.8rem)] font-bold leading-[1.15] tracking-[-0.02em] text-white [text-wrap:balance] sm:mt-6">
                 Let&apos;s <span className={Y}>Create Something</span> Great
               </h2>
 
-              <p className="mt-7 max-w-[667px] text-[clamp(16px,1.18vw,20px)] font-normal leading-[1.7] text-[#989898]">
+              <p className="mt-5 max-w-[667px] text-[clamp(15px,14px_+_.4vw,20px)] font-normal leading-[1.7] text-[#989898] [text-wrap:pretty] sm:mt-7">
                 Have an idea in mind? Let&apos;s turn it into creative designs, meaningful brand experiences and work that makes your business stand out.
               </p>
 
-              <div className="mt-12 flex flex-wrap items-center justify-center gap-4">
-                <div className="flex items-center gap-2">
+              <div className="mt-8 flex w-full max-w-[420px] flex-col gap-3 sm:mt-12 sm:w-auto sm:max-w-none sm:flex-row sm:items-center sm:justify-center sm:gap-4">
+                <div className="flex w-full items-center gap-2 sm:w-auto">
                   <span className={`${CIRCLE} h-[52px] w-[52px]`}><Arrow size={21} /></span>
-                  <Link href="/Contactus" className={`${BTN_OUTLINE} h-[52px] px-6 text-[16px]`}>Contact Us</Link>
+                  <Link href="/Contactus" className={`${BTN_OUTLINE} h-[52px] flex-1 px-6 text-[16px] sm:flex-none`}>Contact Us</Link>
                 </div>
                 <a
                   href="https://wa.me/917305940914"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`${BTN} h-[52px] border-[#242634] bg-white px-[30px] text-[15px] font-semibold text-[#34A853]`}
+                  className={`${BTN} h-[52px] w-full border-[#242634] bg-white px-[30px] text-[15px] font-semibold text-[#34A853] hover:bg-[#f2f2f2] sm:w-auto`}
                 >
                   WhatsApp Us
                   <Whatsapp />

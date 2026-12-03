@@ -105,7 +105,7 @@ export const SERVICES_DATA = {
         ["Discover & Analyse", "We explore your business, audience and market to understand what makes your brand unique.", "Discover.png"],
         ["Define & Strategise", "We establish your brand positioning, personality and creative direction to build a meaningful foundation.", "Strategize.png"],
         ["Design & Develop", "We bring your identity to life through distinctive visuals, thoughtful design and consistent brand communication.", "Design.png"],
-        ["Refine & Deliver", "We bring every element together, fine-tune the details and prepare your brand for consistent use across platforms.", "Launch-Grow.png"],
+        ["Refine & Deliver", "We bring every element together, fine-tune the details and prepare your brand for consistent use across platforms.", "Launch-grow.png"],
       ]),
     },
     values: values(
@@ -133,32 +133,28 @@ export const SERVICES_DATA = {
       text: "From the way your brand speaks to the way people experience it, let's create work that gives people something worth noticing.",
     },
     faqImage: FAQ_IMAGE,
-   faqs: [
-  {
-    q: "What is branding? Is it just a logo?",
-    a: "No. A logo is one part. Branding is how customers recognise, remember, and trust your business, from colours and messaging to packaging and signboards. MindCarve has 15 years of experience building it.",
-    cta: { label: "See our services →", href: "/services" },
-  },
-  {
-    q: "Do I really need branding for my business?",
-    a: "Yes, if you want customers to choose you over the competition for reasons other than price.",
-    cta: { label: "See how we help →", href: "/services" },
-  },
-  {
-    q: "What's the difference between a logo designer and a branding agency in Chennai?",
-    a: "A designer creates a logo. A branding agency works out what makes you different, then builds your logo, colours, and messaging around it.",
-  },
-  {
-    q: "How much does branding cost in Chennai?",
-    a: "It depends on scope, from a core identity to a full rollout across packaging, print, and digital. Tell us about your business and we'll send a clear quote.",
-    cta: { label: "Get a quote →", href: "/contact" },
-  },
-  {
-    q: "Can you rebrand my existing business without losing customers?",
-    a: "Yes. We keep what people already recognise and update the rest so you stay familiar while looking sharper.",
-    cta: { label: "Learn about rebranding →", href: "/services" },
-  },
-],
+    faqs: [
+      {
+        q: "What branding services does MindCarve offer?",
+        a: "We offer brand strategy, visual identity, brand communication and creative collateral to help businesses build a consistent brand presence.",
+      },
+      {
+        q: "Why is branding important for a business?",
+        a: "Branding helps businesses communicate their identity, build customer recognition and create a lasting impression in the market.",
+      },
+      {
+        q: "How do you develop a unique brand identity?",
+        a: "We understand your business, audience and values before developing a creative direction that reflects your brand's personality.",
+      },
+      {
+        q: "Can you redesign an existing brand?",
+        a: "Yes. We refine existing brand identities through updated visuals, communication and creative direction while preserving important brand elements.",
+      },
+      {
+        q: "How long does the branding process take?",
+        a: "The timeline depends on the project scope, creative requirements and feedback process. We establish a clear schedule before starting the work.",
+      },
+    ],
   },
 
   /* ===================== 5. DEVELOPMENT ===================== */
@@ -230,12 +226,12 @@ export const SERVICES_DATA = {
     },
     faqImage: FAQ_IMAGE,
     faqs: [
-  { q: "What software development services does MindCarve offer?", a: "We develop business websites, custom software, e-commerce platforms and mobile applications based on individual business requirements." },
-  { q: "Can you build a website based on my business needs?", a: "Yes. We understand your goals, audience and required features before planning and developing a website around your business." },
-  { q: "Do you develop custom software solutions?", a: "Yes. We develop customised software solutions around your business requirements, helping simplify complex workflows, address operational challenges, improve efficiency and support your day-to-day business processes." },
-  { q: "Can you develop an e-commerce website for my business?", a: "Yes. We build online stores with organised product displays, intuitive navigation and essential shopping features for a smooth buying experience." },
-  { q: "Do you provide support after development and launch?", a: "Yes. We provide ongoing support to address technical issues, maintain functionality and accommodate changing business requirements." },
-],
+      { q: "What software development services does MindCarve offer?", a: "We develop business websites, custom software, e-commerce platforms and mobile applications based on individual business requirements." },
+      { q: "Can you build a website based on my business needs?", a: "Yes. We understand your goals, audience and required features before planning and developing a website around your business." },
+      { q: "Do you develop custom software solutions?", a: "Yes. We develop customised software solutions around your business requirements, helping simplify complex workflows, address operational challenges, improve efficiency and support your day-to-day business processes." },
+      { q: "Can you develop an e-commerce website for my business?", a: "Yes. We build online stores with organised product displays, intuitive navigation and essential shopping features for a smooth buying experience." },
+      { q: "Do you provide support after development and launch?", a: "Yes. We provide ongoing support to address technical issues, maintain functionality and accommodate changing business requirements." },
+    ],
   },
 
   /* ===================== 3. SEO ===================== */
@@ -285,7 +281,6 @@ export const SERVICES_DATA = {
         ["Measure & Grow", "We track performance, monitor progress and identify new opportunities to improve visibility and support business growth.", "Seo-4.png"],
       ]),
     },
-    // Extra SEO-only block (use it in the component if you need it)
     spotlight: {
       lead: "Strong SEO goes beyond search rankings. It connects your business with people actively looking for what you offer.",
       title: "Turning Searches Into Opportunities",
@@ -298,13 +293,13 @@ export const SERVICES_DATA = {
         after: ", we bring technical knowledge, creative thinking and search insights together to develop practical strategies around your business priorities.",
       },
       [
-        ["Search Strategy", "As an SEO agency in Chennai, we align business objectives with relevant search demand and what your audience wants to find."],
+        ["Search Strategy", "As an SEO agency in Chennai, we align business objectives with search demand and audience intent across traditional and AI-powered search."],
         ["SEO Expertise", "As an experienced SEO company in Chennai, we combine strategy, content and technical expertise to improve search performance."],
-        ["Content That Performs", "We create relevant, useful content that addresses audience questions and builds your website's topical relevance."],
+        ["Content That Performs", "We create relevant, useful content that answers audience questions and strengthens visibility across search engines and AI platforms."],
       ],
       [
         "Strategic Creative Integration",
-        "Where strategy, research, content and optimisation come together to strengthen your online visibility and drive meaningful growth.",
+        "We bring SEO, AEO, GEO, research and content together to strengthen online visibility and drive meaningful growth.",
         "Chennai SEO Agency • Global Reach",
       ]
     ),
@@ -316,15 +311,15 @@ export const SERVICES_DATA = {
     },
     faqImage: FAQ_IMAGE,
     faqs: [
-  { q: "How can SEO help my business grow?", a: "SEO helps your website reach relevant audiences, improve organic visibility and attract potential customers actively searching for your services." },
-  { q: "How long does SEO take to show results?", a: "SEO is a long-term process. Results depend on your website's current condition, competition, industry and the consistency of optimisation efforts." },
-  { q: "What does an SEO strategy include?", a: "A comprehensive strategy may include keyword research, technical SEO, on-page optimisation, content development and performance monitoring." },
-  { q: "Why is technical SEO important for a website?", a: "Technical SEO helps search engines crawl, understand and index your website while improving its overall accessibility and performance." },
-  { q: "How do you measure SEO performance?", a: "We evaluate organic traffic, keyword visibility, search impressions, clicks, user engagement and conversions to understand progress and identify improvements." },
-],
+      { q: "How can SEO help my business grow?", a: "SEO helps your website reach relevant audiences, improve organic visibility and attract potential customers actively searching for your services." },
+      { q: "How long does SEO take to show results?", a: "SEO is a long-term process. Results depend on your website's current condition, competition, industry and the consistency of optimisation efforts." },
+      { q: "What does an SEO strategy include?", a: "A comprehensive strategy may include keyword research, technical SEO, on-page optimisation, content development and performance monitoring." },
+      { q: "Why is technical SEO important for a website?", a: "Technical SEO helps search engines crawl, understand and index your website while improving its overall accessibility and performance." },
+      { q: "How do you measure SEO performance?", a: "We evaluate organic traffic, keyword visibility, search impressions, clicks, user engagement and conversions to understand progress and identify improvements." },
+    ],
   },
 
-   /* ===================== 2. MARKETING ===================== */
+  /* ===================== 2. MARKETING ===================== */
   marketing: {
     label: "Marketing",
     meta: {
@@ -362,29 +357,11 @@ export const SERVICES_DATA = {
       before: "From a Thought to Something That",
       highlight: "Works",
       text: "Every good campaign has a story behind it. We listen, question, explore and challenge ideas until we find an approach that feels right for your brand.",
-      // FIX: Removed the duplicate "/Services/Marketing/" path. 
-      // The `steps` helper already adds the folder path ("/Marketing").
       steps: steps("/Services/Marketing", [
-        [
-          "Discover", 
-          "We get under the skin of your business, understand your audience and uncover the little things that make your brand different.", 
-          "Marketing-1.png" // Just the filename!
-        ],
-        [
-          "Strategise", 
-          "We give those discoveries a direction, shaping the message, choosing the right platforms and finding the best way to put your brand out there.", 
-          "Marketing-2.png" 
-        ],
-        [
-          "Create", 
-          "Ideas take shape through words, visuals, campaigns and experiences that give people something interesting to look at and connect with.",
-          "Marketing-3.png" // FIX: Added a filename so the helper doesn't break
-        ],
-        [
-          "Launch & Grow", 
-          "We take the work out into the world, bring the ideas to life and keep looking for new ways to move your brand forward.", 
-          "Marketing-4.png" 
-        ],
+        ["Discover", "We get under the skin of your business, understand your audience and uncover the little things that make your brand different.", "Marketing-1.png"],
+        ["Strategise", "We give those discoveries a direction, shaping the message, choosing the right platforms and finding the best way to put your brand out there.", "Marketing-2.png"],
+        ["Create", "Ideas take shape through words, visuals, campaigns and experiences that give people something interesting to look at and connect with.", "Marketing-3.png"],
+        ["Launch & Grow", "We take the work out into the world, bring the ideas to life and keep looking for new ways to move your brand forward.", "Marketing-4.png"],
       ]),
     },
     values: values(
@@ -394,11 +371,11 @@ export const SERVICES_DATA = {
         after: ", we find the interesting side of every business and turn it into ideas worth sharing.",
       },
       [
-        ["Marketing Strategy", "We look beyond what your business sells. We find what makes it worth choosing and build a marketing direction around that difference."],
-        ["Creative Advertising", "A good idea deserves a great expression. We create campaigns that combine clever thinking, striking visuals and words that leave an impression."],
-        ["Digital Marketing", "The online world is crowded. We help your brand find its voice through relevant content, search visibility and digital campaigns that reach the people who matter. Our approach to digital marketing in Chennai puts creative thinking at the heart of every move."],
-        ["Brand Communication", "From a headline to a campaign, every word says something about your brand. We shape communication that sounds like you and feels familiar wherever people find you."],
-        ["Integrated Marketing", "Print, digital, advertising or creative campaigns, we bring every piece together so your brand tells one story, wherever it shows up."],
+        ["Marketing Strategy", "We look beyond what your business sells. We uncover what sets you apart and turn that difference into a marketing direction your audience can connect with."],
+        ["Creative Advertising", "Every great campaign starts with an idea. We combine fresh thinking, striking visuals and compelling words with social media marketing in Chennai to create advertising that stays remembered."],
+        ["Digital Marketing", "The online world is crowded. We help your brand stand out through meaningful content, search visibility, social media marketing and digital campaigns that connect with the right audience. Our approach to digital marketing Chennai brings strategy and creativity together."],
+        ["Brand Communication", "Every word shapes how people see your brand. From a headline to a campaign, we create communication that reflects your personality and builds recognition wherever people find you."],
+        ["Integrated Marketing", "Print, digital, advertising, social media or creative campaigns, we bring every channel together to give your brand a consistent voice and a connected presence wherever it meets its audience."],
       ],
       [
         "Strategic Creative Integration",
@@ -489,12 +466,12 @@ export const SERVICES_DATA = {
     },
     faqImage: FAQ_IMAGE,
     faqs: [
-  { q: "What creative services does MindCarve offer?", a: "At MindCarve, we offer creative concepts, graphic design, brochure designing, print materials, flyer designs and promotional creatives that help businesses communicate their ideas effectively." },
-  { q: "Why should businesses work with a traditional marketing agency?", a: "A traditional marketing agency helps businesses connect with audiences through print advertisements, brochures, flyers and other physical promotional materials that create visibility beyond digital platforms." },
-  { q: "How does brochure designing help promote a business?", a: "A well-designed brochure presents your business, services and offerings in an engaging format, making it easier for potential customers to understand what you bring to the table." },
-  { q: "Does MindCarve provide flyers printing in Chennai?", a: "Yes. We handle creative flyer design and printing, bringing together engaging layouts, clear messaging and professional print execution for business promotions." },
-  { q: "How can offline marketing help a brand reach its audience?", a: "Offline marketing creates direct opportunities to connect with people through printed materials, promotional campaigns and physical brand experiences, helping businesses build recognition beyond online channels." },
-],
+      { q: "What creative services does MindCarve offer?", a: "At MindCarve, we offer creative concepts, graphic design, brochure designing, print materials, flyer designs and promotional creatives that help businesses communicate their ideas effectively." },
+      { q: "Why should businesses work with a traditional marketing agency?", a: "A traditional marketing agency helps businesses connect with audiences through print advertisements, brochures, flyers and other physical promotional materials that create visibility beyond digital platforms." },
+      { q: "How does brochure designing help promote a business?", a: "A well-designed brochure presents your business, services and offerings in an engaging format, making it easier for potential customers to understand what you bring to the table." },
+      { q: "Does MindCarve provide flyers printing in Chennai?", a: "Yes. We handle creative flyer design and printing, bringing together engaging layouts, clear messaging and professional print execution for business promotions." },
+      { q: "How can offline marketing help a brand reach its audience?", a: "Offline marketing creates direct opportunities to connect with people through printed materials, promotional campaigns and physical brand experiences, helping businesses build recognition beyond online channels." },
+    ],
   },
 
   /* ===================== 6. ADVERTISING ===================== */
@@ -563,13 +540,13 @@ export const SERVICES_DATA = {
       text: "Let's create advertising that captures attention, connects with the right audience and turns your brand message into meaningful impact. Get in touch and let's make it happen.",
     },
     faqImage: FAQ_IMAGE,
-  faqs: [
-  { q: "What services does an advertising agency offer?", a: "An advertising agency creates campaigns across digital advertising, print media, outdoor promotions, ATL, BTL and integrated marketing, helping businesses reach audiences and build stronger brand recognition." },
-  { q: "What is the difference between online and offline advertising?", a: "Online advertising uses digital platforms like Google and social media to reach targeted audiences, while offline advertising uses television, radio, newspapers and print promotions to build brand awareness." },
-  { q: "What are ATL, BTL and TTL advertising?", a: "ATL advertising reaches wider audiences through mass media, BTL focuses on targeted promotions and direct engagement, while TTL combines both approaches for a more integrated campaign." },
-  { q: "Can online and traditional advertising work together?", a: "Combining online and traditional advertising helps brands connect with audiences across multiple channels, strengthen brand visibility and maintain consistent communication through digital and offline campaigns." },
-  { q: "How do I choose the right advertising strategy?", a: "The right advertising strategy depends on your business goals, target audience and campaign objectives, helping you choose suitable channels to maximise reach, engagement and brand impact." },
-],
+    faqs: [
+      { q: "What services does an advertising agency offer?", a: "An advertising agency creates campaigns across digital advertising, print media, outdoor promotions, ATL, BTL and integrated marketing, helping businesses reach audiences and build stronger brand recognition." },
+      { q: "What is the difference between online and offline advertising?", a: "Online advertising uses digital platforms like Google and social media to reach targeted audiences, while offline advertising uses television, radio, newspapers and print promotions to build brand awareness." },
+      { q: "What are ATL, BTL and TTL advertising?", a: "ATL advertising reaches wider audiences through mass media, BTL focuses on targeted promotions and direct engagement, while TTL combines both approaches for a more integrated campaign." },
+      { q: "Can online and traditional advertising work together?", a: "Combining online and traditional advertising helps brands connect with audiences across multiple channels, strengthen brand visibility and maintain consistent communication through digital and offline campaigns." },
+      { q: "How do I choose the right advertising strategy?", a: "The right advertising strategy depends on your business goals, target audience and campaign objectives, helping you choose suitable channels to maximise reach, engagement and brand impact." },
+    ],
   },
 };
 

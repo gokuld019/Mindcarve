@@ -1,6 +1,7 @@
 'use client';
 import { useState } from 'react';
 import Image from 'next/image';
+import Link from 'next/link';
 import { Outfit, Rethink_Sans, Plus_Jakarta_Sans, Righteous } from 'next/font/google';
 
 const outfit = Outfit({ subsets: ['latin'], weight: ['300', '400', '500', '600', '700'] });
@@ -165,8 +166,8 @@ const SERVICE_ICONS = {
 
 function ServiceIcon({ name }) {
   return (
-    <span className="flex h-[86px] w-[86px] items-center justify-center max-[620px]:h-14 max-[620px]:w-14">
-      <svg width="44" height="44" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="max-[620px]:h-9 max-[620px]:w-9">
+    <span className="flex h-14 w-14 items-center justify-center sm:h-[72px] sm:w-[72px] xl:h-[86px] xl:w-[86px]">
+      <svg width="44" height="44" viewBox="0 0 24 24" fill="none" aria-hidden="true" className="h-9 w-9 sm:h-11 sm:w-11">
         {SERVICE_ICONS[name]}
       </svg>
     </span>
@@ -179,17 +180,17 @@ function ServiceIcon({ name }) {
 function LogoRow({ row, dir = 'l', duration = 40 }) {
   const track = buildTrack(row);
   return (
-    <div className="overflow-hidden py-3 motion-reduce:overflow-x-auto">
+    <div className="overflow-hidden py-2 sm:py-3 motion-reduce:overflow-x-auto">
       <div
-        className="flex w-max hover:[animation-play-state:paused] motion-reduce:animate-none"
+        className="flex w-max transform-gpu will-change-transform hover:[animation-play-state:paused] motion-reduce:animate-none"
         style={{ animation: `${dir === 'l' ? 'mq' : 'mqr'} ${duration}s linear infinite` }}
       >
         {track.map(({ src, name }, i) => (
           <div
             key={`${src}-${i}`}
-            className="group relative mr-[clamp(20px,2.4vw,44px)] isolate h-[clamp(96px,9vw,150px)] w-[clamp(220px,21vw,360px)] shrink-0 transition-transform duration-300 ease-out hover:scale-[1.06]"
+            className="group relative mr-[clamp(14px,2.4vw,44px)] isolate h-[clamp(64px,20vw,150px)] w-[clamp(150px,46vw,360px)] shrink-0 transition-transform duration-300 ease-out hover:scale-[1.06]"
           >
-            <Image src={src} alt={name} fill sizes="360px" className="object-contain" />
+            <Image src={src} alt={name} fill sizes="(max-width: 640px) 46vw, 360px" className="object-contain" />
             <span
               aria-hidden="true"
               className="pointer-events-none absolute inset-0 bg-[#FEED01] opacity-0 mix-blend-multiply transition-opacity duration-300 group-hover:opacity-100"
@@ -222,7 +223,7 @@ const TEAM = [
   { name: 'Subashree', role: 'HR & SM Manager', image: '/team/suba.png' },
   { name: 'Vijaya Lakshmi', role: 'Junior SEO Analyst', image: '/team/viji.png' },
   { name: 'Sujitha', role: 'Visualizer', image: '/team/suji.png' },
-  { name: 'Anurag Immanuel', role: 'Brand Manager', image: '/team/Anurag.png' },
+  
   { name: 'Harish', role: 'Junior Developer', image: '/team/Harry.png' },
   { name: 'Vasanth', role: 'Senior Developer', image: '/team/vasanth.jpg' },
   { name: 'Gokul', role: 'Senior Developer', image: '/team/Gokul.jpg' },
@@ -237,11 +238,11 @@ const TEAM = [
 const FAQS = [
   [
     'What services does Mindcarve offer?',
-    'Mindcarve is a creative and digital agency based in Chennai. We handle branding, design, websites, SEO, advertising and custom software, so you can work with one team instead of many.',
+    'Mindcarve brings six services under one roof: creative works, branding, SEO, development, marketing, and advertising, all built to help your business stand out and grow.',
   ],
   [
     'Do I have to take all the services together?',
-    'Not at all. Pick one service or combine several. We build a plan around what you need now and grow it with you.',
+    'Not at all. Pick one service or mix several. Mindcarve builds a plan around what your business needs right now and grows it as you do.',
   ],
   [
     'Can Mindcarve help my business get noticed online?',
@@ -249,74 +250,77 @@ const FAQS = [
   ],
   [
     'Can Mindcarve take care of my project from idea to launch?',
-    'Yes. Our design, development, and marketing teams work together from the start, so you deal with one team from the first idea to the final launch.',
+    "Yes. Mindcarve's creative, branding, development, and marketing teams work together, so your idea is shaped, built, and launched without you juggling different vendors.",
   ],
   [
     'How will Mindcarve bring me customers?',
-    'Through marketing and ads that reach the right people, plus SEO that keeps helping customers find you over time.',
+    'Through marketing and advertising that reach the right audience, plus SEO that keeps bringing people in long after a campaign ends.',
   ],
 ];
 
 /* ---------- shared Tailwind class strings ---------- */
-const W = 'mx-auto max-w-[1728px] px-[clamp(20px,4.6vw,80px)]';
+const W = 'mx-auto max-w-[1728px] px-[clamp(16px,4.6vw,80px)]';
 const Y = 'text-[#FEED01]';
-const SEC = 'py-[clamp(56px,7vw,120px)]';
+const SEC = 'py-[clamp(48px,7vw,80px)]';
 const RULE = 'border-t-[1.3px] border-[#272726]';
 const HFONT = 'font-[family-name:var(--font-rethink)] font-normal';
-const HF = `${HFONT} leading-[1.1]`;
-const H = `${HF} text-[clamp(34px,4.05vw,70px)]`;
-const H2 = `${HF} text-[clamp(32px,3.5vw,60px)]`;
-const HBIG = `${HF} text-[clamp(38px,4.4vw,76px)]`;
-const SUB = 'font-light text-[clamp(16px,1.5vw,26px)]';
+const HF = `${HFONT} leading-[1.12] tracking-[-0.01em]`;
+const H = `${HF} text-[clamp(30px,4.05vw,70px)]`;
+const H2 = `${HF} text-[clamp(30px,3.5vw,60px)]`;
+const HBIG = `${HF} text-[clamp(34px,4.4vw,76px)]`;
+const SUB = 'font-light text-[clamp(16px,1.5vw,26px)] leading-[1.5]';
 const BODY = 'text-[clamp(16px,1.2vw,21px)] leading-[1.6]';
-const DOT = 'flex items-center justify-center rounded-full bg-[#FEED01] text-black text-[20px]';
+const FOCUS =
+  'focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FEED01]';
+const PILL =
+  'inline-flex items-center gap-3 rounded-full bg-white/[.04] px-4 py-[5px] text-[13px] font-semibold uppercase tracking-[0.1em] ring-[1.35px] ring-inset ring-white/10 sm:text-[15px] xl:text-[18px]';
 
 export default function Page() {
   const [open, setOpen] = useState(2);
 
   return (
     <main
-      className={`${outfit.className} ${rethink.variable} ${jakarta.variable} ${righteous.variable} overflow-x-hidden bg-black pt-[100px] text-white max-[720px]:pt-[76px]`}
+      className={`${outfit.className} ${rethink.variable} ${jakarta.variable} ${righteous.variable} overflow-x-hidden bg-black pt-[64px] text-white sm:pt-[72px] lg:pt-[84px] 2xl:pt-[96px]`}
     >
       {/* marquee keyframes (only piece that can't be expressed as a utility) */}
-      <style>{`@keyframes mq{to{transform:translateX(-50%)}}@keyframes mqr{from{transform:translateX(-50%)}to{transform:translateX(0)}}`}</style>
+      <style>{`@keyframes mq{to{transform:translate3d(-50%,0,0)}}@keyframes mqr{from{transform:translate3d(-50%,0,0)}to{transform:translate3d(0,0,0)}}`}</style>
 
       {/* HERO */}
-      <section className="relative overflow-hidden pt-[67px] pb-20 after:absolute after:inset-0 after:z-0 after:bg-[linear-gradient(180deg,rgba(0,0,0,.2),#000_95%)] after:content-['']">
-        {/* GRID BACKGROUND: faint 2px lines, ~65px cells, behind the whole hero */}
+      <section className="relative isolate overflow-hidden pb-[clamp(48px,6vw,80px)] pt-[clamp(36px,4.6vw,67px)] after:absolute after:inset-0 after:z-0 after:bg-[linear-gradient(180deg,rgba(0,0,0,.2),#000_95%)] after:content-['']">
+        {/* GRID BACKGROUND: faint lines, smaller cells on phones */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-1/2 z-[1] w-full max-w-[1728px] -translate-x-1/2 bg-[linear-gradient(rgba(255,255,255,.07)_2px,transparent_2px),linear-gradient(90deg,rgba(255,255,255,.07)_2px,transparent_2px)] bg-[size:65px_67px] max-[720px]:bg-[size:48px_50px]"
+          className="pointer-events-none absolute inset-y-0 left-1/2 z-[1] w-full max-w-[1728px] -translate-x-1/2 bg-[linear-gradient(rgba(255,255,255,.07)_2px,transparent_2px),linear-gradient(90deg,rgba(255,255,255,.07)_2px,transparent_2px)] bg-[size:44px_46px] sm:bg-[size:56px_58px] lg:bg-[size:65px_67px]"
         />
 
         <div className={`${W} relative z-[2]`}>
-          <span className="inline-flex items-center gap-3 rounded-full bg-white/[.04] px-4 py-[5px] text-[18px] font-semibold ring-[1.35px] ring-inset ring-white/10">
+          <span className={PILL}>
             <i className="h-2 w-2 rounded-full bg-[#FFE600]" />ABOUT US
           </span>
-          <h1 className={`${H} mt-7 max-w-[971px]`}>
+          <h1 className={`${H} mt-5 max-w-[971px] sm:mt-7`}>
             Good <b className={Y}>Creative work</b> begins with a Different Perspective
           </h1>
-          <p className="mt-7 max-w-[756px] text-[clamp(17px,1.3vw,22px)] leading-[1.7] text-[#B3B3B3]">
+          <p className="mt-5 max-w-[756px] text-[clamp(16px,1.3vw,22px)] leading-[1.7] text-[#B3B3B3] sm:mt-7">
             Mind Carve brings a fresh way of thinking to how businesses present themselves, communicate their ideas and shape the way people see them.
           </p>
         </div>
 
-        {/* STATS: thin fading dividers, none before the first item */}
-        <div className={`${W} relative z-[2] mt-[clamp(48px,8vw,140px)]`}>
-          <div className="grid grid-cols-4 gap-6 min-[1100px]:px-20 max-[820px]:grid-cols-2 max-[820px]:gap-y-9">
+        {/* STATS: 2x2 on phones and tablets, 4 in a row from 1024px */}
+        <div className={`${W} relative z-[2] mt-[clamp(40px,8vw,140px)]`}>
+          <div className="grid grid-cols-2 gap-x-4 gap-y-8 sm:gap-x-6 lg:grid-cols-4 lg:px-[clamp(0px,4vw,80px)]">
             {STATS.map(([n, l], i) => (
               <div
                 key={l}
                 className={`relative ${
                   i === 0
                     ? 'pl-0'
-                    : "pl-[clamp(24px,5vw,89px)] before:absolute before:left-0 before:top-1/2 before:h-[110px] before:w-px before:-translate-y-1/2 before:bg-[linear-gradient(180deg,transparent,rgba(255,255,255,.3)_50%,transparent)] before:content-[''] max-[820px]:[&:nth-child(odd)]:pl-0 max-[820px]:[&:nth-child(odd)]:before:hidden"
+                    : "pl-5 before:absolute before:left-0 before:top-1/2 before:h-[72px] before:w-px before:-translate-y-1/2 before:bg-[linear-gradient(180deg,transparent,rgba(255,255,255,.3)_50%,transparent)] before:content-[''] sm:pl-[clamp(24px,5vw,89px)] lg:before:h-[110px] max-lg:[&:nth-child(odd)]:pl-0 max-lg:[&:nth-child(odd)]:before:hidden"
                 }`}
               >
-                <div className="text-[clamp(40px,3.6vw,62px)] font-semibold leading-[1.4]">
+                <div className="text-[clamp(38px,3.6vw,62px)] font-semibold leading-[1.3] tabular-nums">
                   <span className="text-[#FFE600]">{n}</span>+
                 </div>
-                <div className="text-[clamp(17px,1.6vw,28px)]">{l}</div>
+                <div className="text-[clamp(15px,1.6vw,28px)] leading-snug text-white/90">{l}</div>
               </div>
             ))}
           </div>
@@ -325,43 +329,70 @@ export default function Page() {
 
       {/* NEXT CHAPTER */}
       <section
-        className="bg-white bg-cover bg-center pt-[clamp(56px,6vw,100px)] pb-[clamp(120px,17vw,300px)] text-black"
+        className="bg-white bg-cover bg-center pb-[clamp(110px,17vw,300px)] pt-[clamp(48px,6vw,100px)] text-black"
         style={{ backgroundImage: CONTOUR_BG }}
       >
         <div className={W}>
-          <h2 className={`${HFONT} text-center text-[clamp(38px,4.4vw,76px)] leading-[1.25]`}>
+          <h2 className={`${HFONT} text-center text-[clamp(32px,4.4vw,76px)] leading-[1.2] tracking-[-0.01em]`}>
             Your <b className={Y}>Next Chapter</b> Needs Its{' '}
             <br className="max-[640px]:hidden" />
             Own Language
           </h2>
         </div>
       </section>
-      <section className="relative z-[2] -mt-[clamp(120px,17vw,300px)] pt-[clamp(24px,3vw,48px)] pb-[clamp(56px,7vw,100px)]">
+      <section className="relative z-[2] -mt-[clamp(110px,17vw,300px)] pb-[clamp(48px,7vw,20px)] pt-[clamp(24px,3vw,48px)]">
         <div className={W}>
-          <div className="relative mx-auto aspect-[1382/669] min-h-[320px] max-w-[1382px] overflow-hidden rounded-3xl">
+          {/* ratio: 4:5 on phones, 16:9 on tablets, 1382:669 from laptops up */}
+          <div className="relative mx-auto aspect-[4/5] max-w-[1382px] overflow-hidden rounded-[clamp(18px,2vw,32px)] ring-1 ring-inset ring-white/10 sm:aspect-[16/9] lg:aspect-[1382/669]">
             <Image
               className="h-full w-full object-cover"
-              src="/Family.png"
+              src="/McFamily.png"
               alt=""
               fill
               sizes="(max-width: 1728px) 100vw, 1382px"
               style={{ objectFit: 'cover' }}
             />
-            <div className="absolute inset-0 z-[1] bg-[linear-gradient(0deg,rgba(0,0,0,.8),transparent_50%)]" />
-            <div className="absolute bottom-[clamp(16px,3vw,48px)] left-[clamp(16px,3vw,48px)] z-[2] flex flex-col items-start gap-4">
-              <div className="flex items-center gap-5 rounded-[22px] bg-[rgba(10,10,12,.9)] p-[21px] ring-[1.35px] ring-inset ring-white/15 backdrop-blur-[16px]">
-                <span className="block h-14 w-14 shrink-0 rounded-2xl bg-[#FFE600]/15 ring-[1.35px] ring-inset ring-[#FFE600]/30" />
+            <div className="absolute inset-0 z-[1] bg-[linear-gradient(0deg,rgba(0,0,0,.85),transparent_55%)]" />
+
+            {/* Bottom row: card on the LEFT, pills on the RIGHT (stacked on phones) */}
+            <div className="absolute inset-x-[clamp(12px,3vw,48px)] bottom-[clamp(12px,3vw,48px)] z-[2] flex flex-col items-start gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
+              {/* LEFT: brain icon + Creative Minds / Passionate People */}
+              <div className="flex items-center gap-3 rounded-[18px] bg-[rgba(10,10,12,.9)] p-3 ring-[1.35px] ring-inset ring-white/15 backdrop-blur-[16px] sm:gap-5 sm:rounded-[22px] sm:p-[21px]">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FFE600]/15 ring-[1.35px] ring-inset ring-[#FFE600]/30 sm:h-14 sm:w-14 sm:rounded-2xl">
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="none"
+                    stroke="#fff"
+                    strokeWidth="1.6"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
+                    aria-hidden="true"
+                    className="h-5 w-5 sm:h-7 sm:w-7"
+                  >
+                    <path d="M12 5a3 3 0 1 0-5.997.125 4 4 0 0 0-2.526 5.77 4 4 0 0 0 .556 6.588A4 4 0 1 0 12 18Z" />
+                    <path d="M12 5a3 3 0 1 1 5.997.125 4 4 0 0 1 2.526 5.77 4 4 0 0 1-.556 6.588A4 4 0 1 1 12 18Z" />
+                    <path d="M15 13a4.5 4.5 0 0 1-3-4 4.5 4.5 0 0 1-3 4" />
+                    <path d="M17.599 6.5a3 3 0 0 0 .399-1.375" />
+                    <path d="M6.003 5.125A3 3 0 0 0 6.401 6.5" />
+                    <path d="M3.477 10.896a4 4 0 0 1 .585-.396" />
+                    <path d="M19.938 10.5a4 4 0 0 1 .585.396" />
+                    <path d="M6 18a4 4 0 0 1-1.967-.516" />
+                    <path d="M19.967 17.484A4 4 0 0 1 18 18" />
+                  </svg>
+                </span>
                 <div>
-                  <strong className="block text-[18px] font-bold">Creative Minds</strong>
-                  <em className="text-[16px] font-medium not-italic text-[#FFE600]">Passionate People</em>
+                  <strong className="block text-[15px] font-bold sm:text-[18px]">Creative Minds</strong>
+                  <em className="text-[13px] font-medium not-italic text-[#FFE600] sm:text-[16px]">Passionate People</em>
                 </div>
               </div>
-              <div className="flex flex-wrap gap-3">
-                <span className="flex items-center gap-[11px] rounded-[11px] bg-[#101012] px-4 py-2 text-[16px] ring-[1.35px] ring-inset ring-white/5">
-                  <i className="h-[9px] w-[9px] bg-[#FFE600]" />Strategic Brand Building
+
+              {/* RIGHT: Strategic Brand Building + Technology & High Impact Design */}
+              <div className="flex flex-wrap gap-2 sm:justify-end sm:gap-3">
+                <span className="flex items-center gap-2 rounded-[11px] bg-[#101012] px-3 py-2 text-[13px] ring-[1.35px] ring-inset ring-white/5 sm:gap-[11px] sm:px-4 sm:text-[16px]">
+                  <i className="h-[9px] w-[9px] shrink-0 bg-[#FFE600]" />Strategic Brand Building
                 </span>
-                <span className="flex items-center gap-[11px] rounded-[11px] bg-[#101012] px-4 py-2 text-[16px] ring-[1.35px] ring-inset ring-white/5">
-                  <i className="h-[9px] w-[9px] bg-[#FFE600]" />Technology &amp; High Impact Design
+                <span className="flex items-center gap-2 rounded-[11px] bg-[#101012] px-3 py-2 text-[13px] ring-[1.35px] ring-inset ring-white/5 sm:gap-[11px] sm:px-4 sm:text-[16px]">
+                  <i className="h-[9px] w-[9px] shrink-0 bg-[#FFE600]" />Technology &amp; High Impact Design
                 </span>
               </div>
             </div>
@@ -375,44 +406,46 @@ export default function Page() {
           <h2 className={H}>
             Trusted by our <b className={Y}>Partners</b>
           </h2>
-          <p className={`${SUB} mt-4 text-[#A3A3A3]`}>Collaborating with brands to create lasting impressions</p>
+          <p className={`${SUB} mx-auto mt-4 max-w-[32ch] text-[#A3A3A3] sm:max-w-none`}>
+            Collaborating with brands to create lasting impressions
+          </p>
         </div>
-        <div className="mx-auto mt-[clamp(32px,4vw,64px)] flex max-w-[1728px] flex-col gap-[clamp(8px,1vw,16px)] [-webkit-mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)] [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
+        <div className="mx-auto mt-[clamp(28px,4vw,64px)] flex max-w-[1728px] flex-col gap-[clamp(4px,1vw,16px)] [-webkit-mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)] [mask-image:linear-gradient(90deg,transparent,#000_8%,#000_92%,transparent)]">
           <LogoRow row={ROW_A} dir="l" duration={45} />
           <LogoRow row={ROW_B} dir="r" duration={50} />
         </div>
       </section>
 
       {/* WHO WE ARE */}
-      <section className={`${SEC} ${RULE}`}>
+      {/* <section className={`${SEC} ${RULE}`}>
         <div className={W}>
           <h2 className={H2}>
             Who <b className={Y}>We Are</b> and Why <b className={Y}>We Exist</b>
           </h2>
-          <p className={`${SUB} mt-6 max-w-[710px] text-[#7A7A7A]`}>
+          <p className={`${SUB} mt-5 max-w-[710px] text-[#7A7A7A] sm:mt-6`}>
             Somewhere beyond the obvious, Aaruth Rajendra discovered a thought worth exploring. In 2011, that thought became the beginning of MindCarve.
           </p>
-          <div className="mt-[clamp(32px,4vw,64px)] grid grid-cols-3 gap-[clamp(16px,2vw,40px)] max-[1000px]:grid-cols-2 max-[620px]:grid-cols-1">
+          <div className="mt-[clamp(28px,4vw,64px)] grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-[clamp(16px,2vw,40px)]">
             {SERVICES.map(([t, d, ic], i) => (
               <div
                 key={t}
-                className={`min-h-[368px] rounded-3xl border bg-[rgba(18,19,24,.2)] px-[clamp(24px,2.7vw,47px)] py-12 transition-colors duration-200 hover:border-[#FEED01]/50 max-[620px]:min-h-0 max-[620px]:px-6 max-[620px]:py-8 ${
-                  i === 1 ? 'border-[#FEED01]/50' : 'border-transparent'
+                className={`rounded-[clamp(20px,2vw,24px)] border bg-[rgba(18,19,24,.35)] px-6 py-7 transition-[border-color,transform] duration-300 hover:-translate-y-1 hover:border-[#FEED01]/50 sm:min-h-[300px] sm:px-[clamp(24px,2.7vw,47px)] sm:py-10 xl:min-h-[368px] xl:py-12 ${
+                  i === 1 ? 'border-[#FEED01]/50' : 'border-white/[.06]'
                 }`}
               >
                 <ServiceIcon name={ic} />
-                <h3 className="mt-10 text-[32px] font-semibold max-[620px]:mt-4">{t}</h3>
-                <p className="mt-5 text-[clamp(18px,1.6vw,27px)] leading-[1.43] text-[#9CA3AF]">{d}</p>
+                <h3 className="mt-5 text-[clamp(24px,2.4vw,32px)] font-semibold sm:mt-8 xl:mt-10">{t}</h3>
+                <p className="mt-3 text-[clamp(16px,1.6vw,27px)] leading-[1.45] text-[#9CA3AF] sm:mt-5">{d}</p>
               </div>
             ))}
           </div>
         </div>
-      </section>
+      </section> */}
 
       {/* PROCESS */}
       <section className={`${SEC} ${RULE}`}>
         <div className={W}>
-          <div className="flex items-end justify-between gap-10 max-[900px]:flex-col max-[900px]:items-start max-[900px]:gap-6">
+          <div className="flex flex-col items-start gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
             <h2 className={`${H} max-w-[805px]`}>
               A <b className={Y}>Process Built</b> Around Your Business, Not Our Portfolio
             </h2>
@@ -420,27 +453,39 @@ export default function Page() {
               We understand your business before shaping ideas into action. Every decision reflects your goals, vision and direction.
             </p>
           </div>
-          <div className="mt-[60px] grid min-h-[420px] grid-cols-4 items-end gap-[clamp(20px,2.4vw,40px)] max-[900px]:min-h-0 max-[900px]:grid-cols-2 max-[900px]:items-start max-[560px]:grid-cols-1">
+          {/* steps: 1 column phones, 2 columns tablets, staggered 4 columns from 1024px */}
+          <div className="mt-[clamp(32px,4vw,60px)] grid grid-cols-1 gap-x-[clamp(20px,2.4vw,40px)] gap-y-8 sm:grid-cols-2 lg:min-h-[420px] lg:grid-cols-4 lg:items-end">
             {STEPS.map(([t, c, d, o], i) => (
-              <div key={t} className="relative pb-[var(--o)] max-[900px]:pb-0" style={{ '--o': o + 'px' }}>
+              <div
+                key={t}
+                className="relative max-lg:rounded-2xl max-lg:border max-lg:border-white/[.08] max-lg:bg-white/[.02] max-lg:p-5 lg:pb-[var(--o)] lg:pr-[clamp(0px,1.6vw,36px)]"
+                style={{ '--o': o + 'px', '--po': (i > 0 ? STEPS[i - 1][3] : 0) + 'px' }}
+              >
+                {/* divider: same height on every step, sits in the gap just left of this column.
+                    Its bottom = previous step's offset, so the lines climb up like the steps.
+                    Gradient fades to transparent at both ends for the sharp tapered tips.
+                    The column's right padding keeps the previous column's text away from the line. */}
                 {i > 0 && (
-                  <span className="absolute -left-[22px] bottom-0 h-[calc(var(--o)_+_150px)] w-px bg-[linear-gradient(180deg,#fff,#FEED01)] max-[900px]:hidden" />
+                  <span
+                    aria-hidden="true"
+                    className="pointer-events-none absolute left-[calc(clamp(20px,2.4vw,40px)*-1)] bottom-[calc(var(--po)-14px)] hidden h-[clamp(200px,15vw,290px)] w-px bg-[linear-gradient(180deg,rgba(255,255,255,0)_0%,rgba(255,255,255,.65)_35%,rgba(254,237,1,.6)_75%,rgba(254,237,1,0)_100%)] lg:block"
+                  />
                 )}
                 <h3
-                  className="font-[family-name:var(--font-jakarta)] text-[clamp(26px,2.4vw,41px)] font-bold leading-[1.15]"
+                  className="font-[family-name:var(--font-jakarta)] text-[clamp(24px,2.4vw,41px)] font-bold leading-[1.15]"
                   style={{ color: c }}
                 >
                   {t}
                 </h3>
-                <p className="mt-[22px] text-[clamp(16px,1.1vw,19px)] leading-[1.6]">{d}</p>
+                <p className="mt-3 text-[clamp(16px,1.1vw,19px)] leading-[1.6] text-white/90 lg:mt-[22px]">{d}</p>
               </div>
             ))}
           </div>
-          <div className="mt-12 flex justify-center gap-[14px] overflow-hidden [-webkit-mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)] [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)]">
+          <div className="mt-[clamp(32px,4vw,48px)] flex justify-center gap-2.5 overflow-hidden [-webkit-mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)] [mask-image:linear-gradient(90deg,transparent,#000_10%,#000_90%,transparent)] sm:gap-[14px]">
             {Array.from({ length: 24 }, (_, i) => (
               <i
                 key={i}
-                className="block h-[108px] w-[61px] shrink-0 rounded-full bg-[linear-gradient(180deg,#FEFAC0,#FCF69F_55%,#FEED01)] opacity-[.85] shadow-[0_5px_19px_rgba(169,144,246,.25)]"
+                className="block h-[72px] w-[40px] shrink-0 rounded-full bg-[linear-gradient(180deg,#FEFAC0,#FCF69F_55%,#FEED01)] opacity-[.85] shadow-[0_5px_19px_rgba(169,144,246,.25)] sm:h-[96px] sm:w-[54px] xl:h-[108px] xl:w-[61px]"
               />
             ))}
           </div>
@@ -453,41 +498,42 @@ export default function Page() {
         style={{ backgroundImage: CONTOUR_BG }}
       >
         <div className={`${W} text-center`}>
-          <div className="mb-6 text-[16px] font-semibold">MEET OUR LEADERSHIP</div>
-          <h2 className={H}>
-            The{' '}
-            <b className="bg-[linear-gradient(90deg,#FFE600,#F0B90B)] bg-clip-text text-transparent">People Behind</b>{' '}
-            the{' '}
-            <br className="max-[640px]:hidden" />
-            Work
-          </h2>
-          <div className="mt-[clamp(32px,4vw,64px)] grid min-h-[735px] grid-cols-2 overflow-hidden rounded-3xl bg-black text-left text-white max-[900px]:min-h-0 max-[900px]:grid-cols-1">
-            <div className="flex flex-col justify-center gap-[clamp(32px,4vw,76px)] px-[clamp(24px,7.5vw,118px)] py-[clamp(28px,7.5vw,134px)]">
+          <div className="mb-4 text-[13px] font-semibold tracking-[0.08em] sm:mb-6 sm:text-[16px]">MEET OUR LEADERSHIP</div>
+         <h2 className={H}>
+  Master{' '}
+  <b className="bg-[linear-gradient(90deg,#FFE600,#F0B90B)] bg-clip-text text-transparent">Mind</b>{' '}
+  Beyond{' '}
+  <br className="max-[640px]:hidden" />
+  Mind Carve
+</h2>
+          <div className="mt-[clamp(28px,4vw,64px)] grid grid-cols-1 overflow-hidden rounded-[clamp(20px,2vw,24px)] bg-black text-left text-white lg:min-h-[735px] lg:grid-cols-2">
+            <div className="flex flex-col justify-center gap-[clamp(28px,4vw,76px)] px-[clamp(20px,7.5vw,118px)] py-[clamp(28px,7.5vw,134px)]">
               <div>
-                <div className="mb-7 flex items-center gap-[15px] text-[15px] font-semibold">
+                <div className="mb-5 flex items-center gap-[15px] text-[13px] font-semibold sm:mb-7 sm:text-[15px]">
                   <i className="h-5 w-[7px] bg-[#FFE600]" />A NOTE FROM OUR FOUNDER
                 </div>
-                <blockquote className="m-0 text-[clamp(24px,2.3vw,33px)] font-medium leading-[1.5]">
+                <blockquote className="m-0 text-[clamp(22px,2.3vw,33px)] font-medium leading-[1.45]">
                   “Marketing today isn’t about visibility. It’s about relevance.”
                 </blockquote>
-                <p className="mt-7 max-w-[627px] text-[clamp(17px,1.5vw,22px)] leading-[1.55] text-[#A8A8A6]">
+                <p className="mt-5 max-w-[627px] text-[clamp(16px,1.5vw,22px)] leading-[1.6] text-[#A8A8A6] sm:mt-7">
                   At Mind Carve, we combine strategy, creativity and innovation to build brands that connect with people and drive measurable growth. Our success is measured by the businesses we help grow.
                 </p>
               </div>
               <div>
-                <div className="font-[family-name:var(--font-righteous)] text-[clamp(28px,2.6vw,40px)]">Aaruth Rajendra</div>
-                <div className="mt-1.5 text-[clamp(14px,1.2vw,19px)] font-bold tracking-[1px] text-[#FFE600]">
+                <div className="font-[family-name:var(--font-righteous)] text-[clamp(26px,2.6vw,40px)]">Aaruth Rajendra</div>
+                <div className="mt-1.5 text-[clamp(13px,1.2vw,19px)] font-bold tracking-[1px] text-[#FFE600]">
                   FOUNDER &amp; MANAGING DIRECTOR
                 </div>
               </div>
             </div>
-            <div className="relative min-h-[420px] bg-black before:absolute before:inset-y-0 before:left-0 before:z-[1] before:w-[72px] before:bg-[linear-gradient(90deg,#000,transparent)] before:content-[''] max-[900px]:h-[420px] max-[900px]:before:hidden">
+            {/* ratio: 4:5 on phones, 16:10 on tablets, fills the row from 1024px */}
+            <div className="relative aspect-[4/5] bg-black before:absolute before:inset-y-0 before:left-0 before:z-[1] before:hidden before:w-[72px] before:bg-[linear-gradient(90deg,#000,transparent)] before:content-[''] sm:aspect-[16/10] lg:aspect-auto lg:min-h-[420px] lg:before:block">
               <Image
                 className="object-cover"
                 src="/Founder/Aaruth.png"
                 alt="Aaruth Rajendra"
                 fill
-                sizes="(max-width: 900px) 100vw, 50vw"
+                sizes="(max-width: 1024px) 100vw, 50vw"
                 style={{ objectFit: 'cover' }}
               />
             </div>
@@ -507,15 +553,15 @@ export default function Page() {
         </div>
 
         {/* Gallery: white contour cards, people anchored to the bottom edge, name + role below */}
-        <div className="mx-auto mt-[clamp(40px,5vw,72px)] max-w-[1728px] overflow-hidden motion-reduce:overflow-x-auto">
-          <div className="flex w-max animate-[mq_60s_linear_infinite] hover:[animation-play-state:paused] motion-reduce:animate-none">
+        <div className="mx-auto mt-[clamp(32px,5vw,72px)] max-w-[1728px] overflow-hidden motion-reduce:overflow-x-auto">
+          <div className="flex w-max transform-gpu animate-[mq_60s_linear_infinite] will-change-transform hover:[animation-play-state:paused] motion-reduce:animate-none">
             {[...TEAM, ...TEAM].map(({ name, role, image }, i) => (
               <div
                 key={`${name}-${i}`}
-                className="mr-[clamp(14px,1.45vw,24px)] w-[min(399px,78vw)] shrink-0 text-center"
+                className="mr-[clamp(12px,1.45vw,24px)] w-[clamp(220px,68vw,399px)] shrink-0 text-center"
               >
                 <div
-                  className="relative aspect-[324/298] overflow-hidden rounded-[clamp(20px,2.2vw,30px)] bg-white bg-cover bg-center"
+                  className="relative aspect-[324/298] overflow-hidden rounded-[clamp(18px,2.2vw,30px)] bg-white bg-cover bg-center"
                   style={{ backgroundImage: CONTOUR_BG }}
                 >
                   {/* photo box: fills the whole card, so only the photo's own small headroom shows; flush with the bottom edge */}
@@ -524,15 +570,15 @@ export default function Page() {
                       src={image}
                       alt={name}
                       fill
-                      sizes="(max-width: 520px) 78vw, 399px"
+                      sizes="(max-width: 520px) 68vw, 399px"
                       className="object-contain object-bottom"
                     />
                   </div>
                 </div>
-                <div className="mt-[clamp(12px,1.3vw,20px)] text-[clamp(18px,1.7vw,24px)] font-medium leading-tight text-white">
+                <div className="mt-[clamp(10px,1.3vw,20px)] text-[clamp(17px,1.7vw,24px)] font-medium leading-tight text-white">
                   {name}
                 </div>
-                <div className="mt-1.5 text-[clamp(16px,1.7vw,24px)] leading-tight text-[#77776F]">{role}</div>
+                <div className="mt-1.5 text-[clamp(14px,1.5vw,22px)] leading-tight text-[#8a8a82]">{role}</div>
               </div>
             ))}
           </div>
@@ -541,42 +587,57 @@ export default function Page() {
 
       {/* CTA BANNER (uses /public/cta-bg.png) */}
       <section id="about-contact" className={W}>
-        <div className="border-t-[1.32px] border-[#272726] pt-[clamp(24px,3.2vw,60px)] pb-[clamp(24px,3.2vw,60px)]">
+        <div className="border-t-[1.32px] border-[#272726] pb-[clamp(24px,3.2vw,60px)] pt-[clamp(24px,3.2vw,60px)]">
           {/* Panel with the background image */}
-          <div className="relative flex min-h-[clamp(460px,42vw,720px)] items-center justify-center overflow-hidden bg-black px-6 py-[clamp(56px,6vw,100px)]">
+          <div className="relative isolate flex min-h-[clamp(420px,110vw,520px)] items-center justify-center overflow-hidden rounded-[clamp(20px,2.4vw,40px)] bg-black px-5 py-[clamp(48px,6vw,100px)] outline outline-1 -outline-offset-1 outline-white/[.08] sm:min-h-[clamp(440px,56vw,540px)] sm:px-8 lg:min-h-[clamp(460px,42vw,640px)] 2xl:min-h-[clamp(560px,38vw,720px)]">
             <Image
               src="/cta-bg.png"
               alt=""
               fill
               sizes="(max-width: 1728px) 100vw, 1568px"
-              className="object-cover"
+              className="object-cover object-center"
               aria-hidden="true"
               priority={false}
             />
 
+            {/* Dark overlay keeps text readable on any image and any screen */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/55 via-black/35 to-black/60"
+            />
+
+            {/* Soft brand glow */}
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[clamp(240px,45vw,520px)] w-[clamp(240px,45vw,520px)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FEED01]/[.07] blur-[100px]"
+            />
+
             {/* Content */}
-            <div className="relative z-10 flex flex-col items-center text-center">
+            <div className="relative z-10 flex w-full flex-col items-center text-center">
               {/* Yellow pill eyebrow */}
-              <span className="inline-flex items-center justify-center rounded-full bg-[#FEED01] px-[18px] py-[6px] text-[16px] font-medium text-black">
+              <span className="inline-flex items-center justify-center rounded-full bg-[#FEED01] px-4 py-1.5 text-[13px] font-medium text-black sm:px-[18px] sm:text-[15px] xl:text-[16px]">
                 Change starts here!
               </span>
 
               {/* Big Headline */}
-              <h2 className="mt-6 max-w-[748px] font-[family-name:var(--font-rethink)] text-[clamp(34px,3.55vw,61px)] font-bold leading-[1.08] text-white">
+              <h2 className="mt-5 max-w-[748px] font-[family-name:var(--font-rethink)] text-[clamp(30px,8.6vw,40px)] font-bold leading-[1.1] tracking-[-0.01em] text-white sm:mt-6 sm:text-[clamp(36px,5.4vw,48px)] lg:text-[clamp(40px,3.8vw,56px)] 2xl:text-[clamp(52px,3.4vw,61px)]">
                 Let&apos;s Make <span className="text-[#FEED01]">Your Brand</span>{' '}
                 Hard To Ignore
               </h2>
 
               {/* Subcopy */}
-              <p className="mt-7 max-w-[658px] text-[clamp(16px,1.18vw,20px)] font-normal leading-[1.7] text-[#989898]">
+              <p className="mt-5 max-w-[34ch] text-[clamp(15px,4.2vw,17px)] font-normal leading-[1.65] text-[#B5B5B5] sm:mt-6 sm:max-w-[56ch] sm:text-[clamp(16px,2vw,18px)] 2xl:max-w-[658px] 2xl:text-[20px]">
                 From the way your brand speaks to the way people experience it,
                 let&apos;s create work that gives people something worth noticing.
               </p>
 
-              {/* Action Buttons */}
-              <div className="mt-12 flex flex-wrap items-center justify-center gap-4">
-                <a href="/Contactus" className="group inline-flex items-center gap-1">
-                  <span className="grid h-[46px] w-[46px] place-items-center rounded-full bg-[#FEED01] transition-transform duration-300 group-hover:rotate-90">
+              {/* Action Buttons: stacked on phones, side by side from 640px */}
+              <div className="mt-8 flex w-full flex-col items-center gap-3 sm:mt-10 sm:w-auto sm:flex-row sm:justify-center sm:gap-4 xl:mt-12">
+                <Link
+                  href="/Contactus"
+                  className={`group inline-flex w-full max-w-[340px] items-center justify-center gap-1 no-underline sm:w-auto sm:max-w-none ${FOCUS}`}
+                >
+                  <span className="grid h-[48px] w-[48px] shrink-0 place-items-center rounded-full bg-[#FEED01] transition-transform duration-300 will-change-transform group-hover:rotate-90 xl:h-[50px] xl:w-[50px]">
                     <svg
                       viewBox="0 0 22 22"
                       fill="none"
@@ -588,16 +649,16 @@ export default function Page() {
                       <path d="M11 3v16M3 11h16" />
                     </svg>
                   </span>
-                  <span className="inline-flex h-[46px] items-center rounded-full border border-white bg-black px-6 text-[16px] font-medium text-white transition-colors duration-200 group-hover:bg-white group-hover:text-black">
+                  <span className="inline-flex h-[48px] flex-1 items-center justify-center whitespace-nowrap rounded-full border border-white bg-black px-6 text-[15px] font-medium text-white transition-colors duration-200 group-hover:bg-white group-hover:text-black sm:flex-none xl:h-[50px] xl:text-[16px]">
                     Start your Free Project
                   </span>
-                </a>
+                </Link>
 
                 <a
                   href="https://wa.me/917305940914"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex h-[54px] items-center justify-center gap-2.5 rounded-full bg-white px-[30px] text-[15.5px] font-semibold text-[#34A853] transition-transform duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(52,168,83,0.22)]"
+                  className={`inline-flex h-[52px] w-full max-w-[340px] items-center justify-center gap-2.5 whitespace-nowrap rounded-full bg-white px-[30px] text-[15px] font-semibold text-[#34A853] no-underline transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(52,168,83,0.22)] sm:w-auto sm:max-w-none xl:h-[54px] xl:text-[15.5px] ${FOCUS}`}
                 >
                   <svg
                     viewBox="0 0 24 24"
@@ -616,41 +677,48 @@ export default function Page() {
       </section>
 
       {/* FAQ */}
-      <section className={`${RULE} ${W} pt-[clamp(28px,3.5vw,60px)] pb-[clamp(28px,3.4vw,60px)]`}>
-        <div className="grid grid-cols-[minmax(0,0.47fr)_minmax(0,1fr)] items-stretch gap-[clamp(20px,3.1vw,54px)] max-[1000px]:grid-cols-1 max-[1000px]:gap-10">
+      <section className={`${RULE} ${W} pb-[clamp(28px,3.4vw,60px)] pt-[clamp(28px,3.5vw,60px)]`}>
+        {/* stacked below 1024px, 2 columns from 1024px */}
+        <div className="grid grid-cols-1 gap-8 sm:gap-10 lg:grid-cols-[minmax(0,0.47fr)_minmax(0,1fr)] lg:items-stretch lg:gap-[clamp(28px,3.1vw,54px)]">
           {/* Left: heading + "Still have questions?" card */}
-          <div className="flex flex-col justify-between gap-12">
-            <h2 className="font-[family-name:var(--font-rethink)] text-[clamp(32px,3vw,52px)] font-bold leading-[1.45]">
+          <div className="flex flex-col justify-between gap-8 lg:gap-12">
+            <h2 className="font-[family-name:var(--font-rethink)] text-[clamp(28px,7.4vw,36px)] font-bold leading-[1.25] tracking-[-0.01em] sm:text-[clamp(32px,4.6vw,44px)] lg:text-[clamp(30px,3vw,52px)] lg:leading-[1.35]">
               Have Questions?
               <br />
-              We’re Here To Help
+              <span className={Y}>We’re Here To Help</span>
             </h2>
 
-            <div className="flex w-full max-w-[485px] flex-col rounded-[clamp(18px,2.4vw,35px)] bg-black px-[clamp(18px,2vw,32px)] pb-[clamp(18px,1.9vw,30px)] pt-[clamp(16px,1.8vw,28px)] ring-[1.1px] ring-inset ring-[#FEED01]">
-              <span className="flex h-[clamp(34px,3.4vw,52px)] w-[clamp(34px,3.4vw,52px)] items-center justify-center rounded-full bg-[#F1F3F9] text-[clamp(14px,1.3vw,20px)] shadow-[inset_0_2px_3px_rgba(0,0,0,0.1)]">
+            <div className="relative flex w-full max-w-[485px] flex-col overflow-hidden rounded-[clamp(20px,2.4vw,35px)] bg-gradient-to-br from-[#16160a] to-black p-5 ring-[1.1px] ring-inset ring-[#FEED01]/80 sm:p-6 lg:p-[clamp(20px,1.9vw,32px)]">
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute -right-10 -top-10 h-40 w-40 rounded-full bg-[#FEED01]/10 blur-[60px]"
+              />
+              <span className="relative flex h-11 w-11 items-center justify-center rounded-full bg-[#F1F3F9] text-[20px] shadow-[inset_0_2px_3px_rgba(0,0,0,0.1)] sm:h-12 sm:w-12 xl:h-[52px] xl:w-[52px]">
                 👋
               </span>
-              <h4 className="mt-[clamp(14px,1.5vw,24px)] text-[clamp(15px,1.25vw,21px)] font-semibold leading-[1.4]">
+              <h4 className="relative mt-4 text-[clamp(18px,5vw,20px)] font-semibold leading-[1.4] xl:text-[clamp(18px,1.25vw,21px)]">
                 Still have questions?
               </h4>
-              <p className="mt-[clamp(6px,0.7vw,12px)] text-[clamp(11px,0.93vw,15px)] leading-[1.65] text-white/90">
+              <p className="relative mt-2 text-[14px] leading-[1.65] text-white/80 sm:text-[15px]">
                 Whether it&apos;s about the program, accommodation, or anything in between — we&apos;re happy to help.
               </p>
               <a
                 href="#about-contact"
-                className="group mt-[clamp(20px,2.6vw,42px)] flex items-center justify-between"
+                className={`group relative mt-6 flex min-h-[48px] items-center justify-between no-underline sm:mt-7 lg:mt-[clamp(22px,2.6vw,42px)] ${FOCUS}`}
               >
-                <span className="text-[clamp(11px,0.93vw,15px)] font-semibold transition-colors group-hover:text-[#FEED01]">
+                <span className="text-[15px] font-semibold transition-colors group-hover:text-[#FEED01]">
                   Contact Us
                 </span>
-                <span className="grid h-[clamp(30px,2.9vw,46px)] w-[clamp(30px,2.9vw,46px)] place-items-center rounded-full bg-[#FEED01] text-black transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5">
+                <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#FEED01] text-black transition-transform duration-300 will-change-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5 xl:h-[46px] xl:w-[46px]">
                   <svg
                     viewBox="0 0 18 18"
                     fill="none"
                     stroke="currentColor"
                     strokeWidth="1.9"
+                    strokeLinecap="round"
+                    strokeLinejoin="round"
                     aria-hidden="true"
-                    className="h-[40%] w-[40%]"
+                    className="h-[18px] w-[18px]"
                   >
                     <path d="M5 13L13 5M6.5 5H13v6.5" />
                   </svg>
@@ -660,42 +728,69 @@ export default function Page() {
           </div>
 
           {/* Right: numbered accordion, text-only answers */}
-          <div className="flex flex-col gap-[clamp(8px,1vw,16px)]">
+          <div className="flex flex-col gap-2.5 sm:gap-3 xl:gap-[clamp(10px,0.9vw,16px)]">
             {FAQS.map(([q, a], i) => {
               const isOpen = open === i;
+              const panelId = `about-faq-panel-${i}`;
+              const buttonId = `about-faq-button-${i}`;
               return (
-                <div key={q} className="overflow-hidden rounded-[clamp(14px,1.5vw,22px)] bg-white text-black">
-                  <button
-                    type="button"
-                    onClick={() => setOpen(isOpen ? -1 : i)}
-                    aria-expanded={isOpen}
-                    className="flex w-full cursor-pointer items-center justify-between gap-5 px-[clamp(18px,2.6vw,42px)] py-[clamp(16px,1.9vw,30px)] text-left"
-                  >
-                    <span className="text-[clamp(14px,1.35vw,22px)] font-medium leading-[1.45]">
-                      <span className="mr-[0.5em]">{i + 1}.</span>
-                      {q}
-                    </span>
-                    <span className="flex h-[clamp(26px,2.5vw,42px)] w-[clamp(26px,2.5vw,42px)] shrink-0 items-center justify-center rounded-full bg-black text-[#FEED01]">
-                      <svg
-                        viewBox="0 0 20 20"
-                        fill="none"
-                        stroke="currentColor"
-                        strokeWidth="2.2"
-                        aria-hidden="true"
-                        className="h-[45%] w-[45%]"
+                <div
+                  key={q}
+                  className={`overflow-hidden rounded-[clamp(16px,1.5vw,22px)] text-black transition-[background-color,box-shadow] duration-300 ${
+                    isOpen
+                      ? 'bg-white shadow-[0_12px_40px_rgba(254,237,1,0.08)]'
+                      : 'bg-white/95 hover:bg-white'
+                  }`}
+                >
+                  <h3 className="m-0">
+                    <button
+                      id={buttonId}
+                      type="button"
+                      onClick={() => setOpen(isOpen ? -1 : i)}
+                      aria-expanded={isOpen}
+                      aria-controls={panelId}
+                      className={`flex min-h-[64px] w-full cursor-pointer items-center justify-between gap-4 border-0 bg-transparent px-4 py-4 text-left sm:gap-5 sm:px-6 sm:py-5 lg:px-[clamp(20px,2.4vw,42px)] lg:py-[clamp(18px,1.9vw,30px)] ${FOCUS} focus-visible:-outline-offset-4`}
+                    >
+                      <span className="flex min-w-0 items-baseline gap-3 text-[clamp(15px,4.2vw,17px)] font-medium leading-[1.45] sm:text-[clamp(15px,2.1vw,18px)] lg:text-[clamp(15px,1.3vw,21px)]">
+                        <span aria-hidden="true" className="shrink-0 text-[0.85em] font-semibold tabular-nums text-black/40">
+                          {String(i + 1).padStart(2, '0')}
+                        </span>
+                        <span>{q}</span>
+                      </span>
+                      <span
+                        className={`flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-black text-[#FEED01] transition-transform duration-300 sm:h-10 sm:w-10 xl:h-[42px] xl:w-[42px] ${
+                          isOpen ? 'rotate-180' : 'rotate-0'
+                        }`}
                       >
-                        {isOpen ? <path d="M4 10h12" /> : <path d="M10 4v12M4 10h12" />}
-                      </svg>
-                    </span>
-                  </button>
+                        <svg
+                          viewBox="0 0 20 20"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth="2.2"
+                          strokeLinecap="round"
+                          aria-hidden="true"
+                          className="h-[45%] w-[45%]"
+                        >
+                          {isOpen ? <path d="M4 10h12" /> : <path d="M10 4v12M4 10h12" />}
+                        </svg>
+                      </span>
+                    </button>
+                  </h3>
 
                   <div
-                    className={`grid transition-[grid-template-rows] duration-300 ease-out ${
+                    id={panelId}
+                    role="region"
+                    aria-labelledby={buttonId}
+                    className={`grid transition-[grid-template-rows] duration-300 ease-out motion-reduce:transition-none ${
                       isOpen ? 'grid-rows-[1fr]' : 'grid-rows-[0fr]'
                     }`}
                   >
                     <div className="min-h-0 overflow-hidden">
-                      <p className="px-[clamp(18px,2.6vw,42px)] pb-[clamp(22px,4vw,64px)] text-[clamp(13px,1.15vw,19px)] leading-[1.7] text-[#555]">
+                      <p
+                        className={`m-0 px-4 pb-5 text-[14.5px] leading-[1.7] text-[#555] transition-opacity duration-300 sm:px-6 sm:pb-6 sm:text-[15px] lg:px-[clamp(20px,2.4vw,42px)] lg:pb-[clamp(22px,2.4vw,40px)] lg:text-[clamp(14px,1.05vw,17px)] ${
+                          isOpen ? 'opacity-100' : 'opacity-0'
+                        }`}
+                      >
                         {a}
                       </p>
                     </div>

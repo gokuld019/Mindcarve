@@ -5,6 +5,13 @@ import {
   FOOTER_SERVICES,
 } from "@/data/landingData";
 
+/* Social media links */
+const SOCIAL_LINKS = {
+  linkedin: "https://www.linkedin.com/company/mind-carve/",
+  instagram: "https://www.instagram.com/mindcarvecommunication/",
+  facebook: "https://www.facebook.com/mindcarvecommunication",
+};
+
 /* Giant yellow wordmark (your SVG) */
 function Wordmark() {
   return (
@@ -29,58 +36,85 @@ function Wordmark() {
   );
 }
 
+const FOCUS =
+  "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FEED01]";
+
+const SOCIAL =
+  "grid h-11 w-11 place-items-center rounded-full border border-white/25 text-white transition-[color,border-color,background-color,transform] duration-200 hover:-translate-y-0.5 hover:border-[#FEED01] hover:text-[#FEED01] sm:h-[42px] sm:w-[42px] xl:h-[40px] xl:w-[40px]";
+
+const COL_TITLE =
+  "text-[13px] font-bold uppercase tracking-[0.08em] text-[#FEED01] sm:text-[14px] xl:text-[14.7px]";
+
+const LINK =
+  "inline-flex min-h-[36px] items-center text-[15.5px] font-normal text-white/90 no-underline transition-colors duration-200 hover:text-[#FEED01] sm:text-[16px] xl:min-h-0 xl:text-[17px]";
+
 export default function Footer() {
   return (
     <footer
       id="contact"
-      className="relative overflow-hidden bg-black pt-[clamp(32px,3.5vw,56px)] text-white"
+      className="relative isolate overflow-hidden bg-black pt-[clamp(32px,3.5vw,56px)] text-white"
     >
-      <div className="mx-auto max-w-[1728px] px-[clamp(20px,4.6vw,80px)]">
-        {/* Headline + logo row, with the line running along its bottom edge */}
-        <div className="relative flex flex-wrap items-end justify-between gap-6">
+      {/* soft brand glow (static, no scroll cost) */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute -left-24 top-1/3 -z-10 h-[clamp(240px,40vw,520px)] w-[clamp(240px,40vw,520px)] rounded-full bg-[#FEED01]/[.05] blur-[110px]"
+      />
+
+      <div className="mx-auto max-w-[1728px] px-[clamp(16px,4.6vw,80px)]">
+        {/* Headline + logo row: headline on ONE line, logo straight (vertically centered) with it.
+            Phones: headline on one line, logo directly under it.
+            From 640px: headline and logo side by side on the same line. */}
+        <div className="relative flex flex-col items-start gap-4 pb-5 sm:flex-row sm:items-center sm:justify-between sm:gap-5 sm:pb-6">
           <span
             aria-hidden="true"
             className="absolute inset-x-0 bottom-0 h-px bg-[#272726]"
           />
 
-          <h2 className="relative z-10 max-w-[850px] bg-black pr-5 text-[clamp(28px,3vw,51.5px)] font-medium leading-[1.26] text-white">
-            One team. Complete Digital Expertise.
+          <h2 className="min-w-0 whitespace-nowrap text-[length:5.2vw] font-medium leading-[1.2] tracking-[-0.01em] text-white sm:text-[length:min(3.8vw,40px)] xl:text-[length:clamp(36px,3vw,51.5px)] xl:leading-[1.26]">
+            One team. <span className="text-[#FEED01]">Complete</span> Digital
+            Expertise.
           </h2>
 
           <Link
             href="/"
             aria-label="mindcarve home"
-            className="relative z-10 shrink-0 pb-[3px]"
+            className={`shrink-0 ${FOCUS}`}
           >
+            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/assets/logo.png"
               alt="mindcarve"
-              className="block h-[45px] w-auto max-w-none max-[720px]:h-[34px]"
+              className="block h-[30px] w-auto max-w-none sm:h-[36px] lg:h-[40px] 2xl:h-[46px]"
             />
           </Link>
         </div>
 
-        {/* 5-column main grid */}
-        <div className="mt-[clamp(48px,5.5vw,92px)] grid grid-cols-[1.55fr_0.9fr_0.7fr_0.7fr_1.35fr] items-start gap-[clamp(28px,2.8vw,48px)] max-[1180px]:grid-cols-2 max-[640px]:grid-cols-1">
+        {/* Main grid
+            phones: 2 columns (summary and contact box full width)
+            tablets and small laptops: 3 columns
+            xl and up: original 5-column layout */}
+        <div className="mt-[clamp(36px,5.5vw,92px)] grid grid-cols-2 items-start gap-x-6 gap-y-9 sm:grid-cols-3 sm:gap-x-8 sm:gap-y-10 xl:grid-cols-[1.55fr_0.9fr_0.7fr_0.7fr_1.35fr] xl:gap-x-[clamp(28px,2.8vw,48px)]">
           {/* Column 1: summary, socials, Google rating */}
-          <div className="flex flex-col gap-8 pr-4 max-[1180px]:col-span-full max-[1180px]:pr-0">
-            <p className="max-w-[420px] text-[18px] font-normal leading-[1.62] text-white/95">
+          <div className="col-span-full flex flex-col gap-7 xl:col-span-1 xl:gap-8 xl:pr-4">
+            <p className="max-w-[46ch] text-[15.5px] font-normal leading-[1.65] text-white/90 sm:text-[17px] xl:max-w-[420px] xl:text-[18px] xl:leading-[1.62]">
               Mind Carve is a creative digital agency helping businesses build
               strong brands, powerful websites and result-driven digital growth.
             </p>
 
             {/* Social icons + back-to-top */}
-            <div className="flex flex-wrap items-center gap-3">
+            <div className="flex flex-wrap items-center gap-2.5 sm:gap-3">
               {/* LinkedIn */}
               <a
-                href="#"
+                href={SOCIAL_LINKS.linkedin}
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label="LinkedIn"
-                className="grid h-[39px] w-[39px] place-items-center rounded-full border border-[#E4E4E7] text-white transition-colors hover:border-[#FEED01] hover:text-[#FEED01]"
+                className={`${SOCIAL} ${FOCUS}`}
               >
                 <svg
                   viewBox="0 0 24 24"
                   fill="currentColor"
-                  className="h-[16px] w-[16px]"
+                  className="h-4 w-4"
                   aria-hidden="true"
                 >
                   <path d="M6.94 8.5H3.56V19.5H6.94V8.5ZM5.25 3.5A2 2 0 105.25 7.5 2 2 0 005.25 3.5ZM20.44 13.02C20.44 9.88 18.76 8.22 16.22 8.22 14.37 8.22 13.48 9.25 13.02 9.97V8.5H9.65C9.7 9.48 9.65 19.5 9.65 19.5H13.02V13.36C13.02 13.02 13.05 12.69 13.15 12.45 13.42 11.78 14.03 11.09 15.07 11.09 16.41 11.09 17.06 12.11 17.06 13.6V19.5H20.44V13.02Z" />
@@ -89,9 +123,11 @@ export default function Footer() {
 
               {/* Instagram */}
               <a
-                href="#"
+                href={SOCIAL_LINKS.instagram}
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label="Instagram"
-                className="grid h-[39px] w-[39px] place-items-center rounded-full border border-[#E4E4E7] text-white transition-colors hover:border-[#FEED01] hover:text-[#FEED01]"
+                className={`${SOCIAL} ${FOCUS}`}
               >
                 <svg
                   viewBox="0 0 24 24"
@@ -109,33 +145,19 @@ export default function Footer() {
 
               {/* Facebook */}
               <a
-                href="#"
+                href={SOCIAL_LINKS.facebook}
+                target="_blank"
+                rel="noopener noreferrer"
                 aria-label="Facebook"
-                className="grid h-[39px] w-[39px] place-items-center rounded-full border border-[#E4E4E7] text-white transition-colors hover:border-[#FEED01] hover:text-[#FEED01]"
+                className={`${SOCIAL} ${FOCUS}`}
               >
                 <svg
                   viewBox="0 0 24 24"
                   fill="currentColor"
-                  className="h-[16px] w-[16px]"
+                  className="h-4 w-4"
                   aria-hidden="true"
                 >
                   <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5z" />
-                </svg>
-              </a>
-
-              {/* YouTube */}
-              <a
-                href="#"
-                aria-label="YouTube"
-                className="grid h-[39px] w-[39px] place-items-center rounded-full border border-[#E4E4E7] text-white transition-colors hover:border-[#FEED01] hover:text-[#FEED01]"
-              >
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="currentColor"
-                  className="h-[17px] w-[17px]"
-                  aria-hidden="true"
-                >
-                  <path d="M23.5 6.2a3 3 0 00-2.1-2.1C19.5 3.6 12 3.6 12 3.6s-7.5 0-9.4.5A3 3 0 00.5 6.2 31.4 31.4 0 000 12a31.4 31.4 0 00.5 5.8 3 3 0 002.1 2.1c1.9.5 9.4.5 9.4.5s7.5 0 9.4-.5a3 3 0 002.1-2.1A31.4 31.4 0 0024 12a31.4 31.4 0 00-.5-5.8zM9.6 15.6V8.4L15.8 12l-6.2 3.6z" />
                 </svg>
               </a>
 
@@ -143,13 +165,15 @@ export default function Footer() {
               <a
                 href="#top"
                 aria-label="Back to top"
-                className="ml-1 grid h-[44px] w-[44px] place-items-center rounded-full bg-[#FEED01] text-black shadow-sm transition-transform duration-200 hover:-translate-y-0.5"
+                className={`ml-1 grid h-12 w-12 place-items-center rounded-full bg-[#FEED01] text-black shadow-sm transition-transform duration-200 will-change-transform hover:-translate-y-0.5 xl:h-[44px] xl:w-[44px] ${FOCUS}`}
               >
                 <svg
                   viewBox="0 0 24 24"
                   fill="none"
                   stroke="currentColor"
                   strokeWidth="2.2"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
                   className="h-5 w-5"
                   aria-hidden="true"
                 >
@@ -159,8 +183,8 @@ export default function Footer() {
             </div>
 
             {/* Google 5.0 rating badge */}
-            <div className="mt-[clamp(12px,2vw,28px)] flex items-center gap-3.5">
-              <div className="grid h-[47px] w-[47px] place-items-center rounded-[13px] border border-[#E4E4E7]/80 bg-white shadow-sm">
+            <div className="flex items-center gap-3.5 xl:mt-[clamp(0px,1vw,16px)]">
+              <div className="grid h-[47px] w-[47px] shrink-0 place-items-center rounded-[13px] border border-[#E4E4E7]/80 bg-white shadow-sm">
                 <svg viewBox="0 0 24 24" className="h-6 w-6" aria-hidden="true">
                   <path
                     fill="#4285F4"
@@ -202,107 +226,92 @@ export default function Footer() {
                     ))}
                   </span>
                 </div>
-                <span className="text-[13px] font-medium text-[#71717A]">
+                <span className="text-[13px] font-medium text-[#8B8B94]">
                   Rated 5.0 by our clients
                 </span>
               </div>
             </div>
           </div>
 
-          {/* Column 2: Our Services */}
-          <div className="flex flex-col gap-3.5">
-            <h3 className="text-[14.7px] font-bold uppercase tracking-[0.05em] text-[#FEED01]">
-              Our Services
-            </h3>
-            <ul className="flex flex-col gap-3 text-[17px] font-normal text-white">
+          {/* Column 2: Our Services (each item links to /Services/<slug>) */}
+          <nav aria-label="Our services" className="flex flex-col gap-3 sm:gap-3.5">
+            <h3 className={COL_TITLE}>Our Services</h3>
+            <ul className="m-0 flex list-none flex-col gap-0.5 p-0 xl:gap-3">
               {FOOTER_SERVICES.map((item) => (
-                <li key={item}>
-                  <Link
-                    href="/#services"
-                    className="transition-colors hover:text-[#FEED01]"
-                  >
-                    {item}
+                <li key={item.href}>
+                  <Link href={item.href} className={LINK}>
+                    {item.label}
                   </Link>
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
           {/* Column 3: Businesses */}
-          <div className="flex flex-col gap-3.5">
-            <h3 className="text-[14.7px] font-bold uppercase tracking-[0.05em] text-[#FEED01]">
-              Businesses
-            </h3>
-            <ul className="flex flex-col gap-3 text-[17px] font-normal text-white">
+          <nav aria-label="Businesses" className="flex flex-col gap-3 sm:gap-3.5">
+            <h3 className={COL_TITLE}>Businesses</h3>
+            <ul className="m-0 flex list-none flex-col gap-0.5 p-0 xl:gap-3">
               {FOOTER_BUSINESSES.map((item) => (
                 <li key={item}>
-                  <a
-                    href="#"
-                    className="transition-colors hover:text-[#FEED01]"
-                  >
+                  <a href="#" className={LINK}>
                     {item}
                   </a>
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
           {/* Column 4: Quick Links */}
-          <div className="flex flex-col gap-3.5">
-            <h3 className="text-[14.7px] font-bold uppercase tracking-[0.05em] text-[#FEED01]">
-              Quick Links
-            </h3>
-            <ul className="flex flex-col gap-3 text-[17px] font-normal text-white">
+          <nav aria-label="Quick links" className="flex flex-col gap-3 sm:gap-3.5">
+            <h3 className={COL_TITLE}>Quick Links</h3>
+            <ul className="m-0 flex list-none flex-col gap-0.5 p-0 xl:gap-3">
               {FOOTER_QUICK_LINKS.map((link) => (
                 <li key={link.label}>
-                  <Link
-                    href={link.href}
-                    className="transition-colors hover:text-[#FEED01]"
-                  >
+                  <Link href={link.href} className={LINK}>
                     {link.label}
                   </Link>
                 </li>
               ))}
             </ul>
-          </div>
+          </nav>
 
           {/* Column 5: Get In Touch box */}
-          <div className="rounded-[15px] border border-[#D9D9D9]/50 p-6">
-            <h3 className="text-[22px] font-semibold text-[#FEED01]">
+          <div className="relative col-span-full overflow-hidden rounded-[clamp(16px,1.3vw,20px)] border border-[#D9D9D9]/40 bg-gradient-to-br from-white/[.05] to-transparent p-5 sm:p-6 xl:col-span-1">
+            <h3 className="text-[20px] font-semibold text-[#FEED01] sm:text-[22px]">
               Get In Touch
             </h3>
 
-            <ul className="mt-5 flex flex-col gap-4 text-[16px] text-white">
-              <li className="flex items-start gap-3">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="#FEED01"
-                  className="mt-1 h-[18px] w-[18px] shrink-0"
-                  aria-hidden="true"
-                >
-                  <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01l-2.21 2.2z" />
-                </svg>
+            <ul className="m-0 mt-4 flex list-none flex-col gap-3 p-0 text-[15.5px] text-white sm:mt-5 sm:gap-4 sm:text-[16px]">
+              <li>
                 <a
                   href="tel:+917305940914"
-                  className="transition-colors hover:text-[#FEED01]"
+                  className={`flex min-h-[44px] items-center gap-3 no-underline transition-colors hover:text-[#FEED01] ${FOCUS}`}
                 >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="#FEED01"
+                    className="h-[18px] w-[18px] shrink-0"
+                    aria-hidden="true"
+                  >
+                    <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01l-2.21 2.2z" />
+                  </svg>
                   +91 7 305 940 914
                 </a>
               </li>
 
-              <li className="flex items-start gap-3">
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="#FEED01"
-                  className="mt-1 h-[18px] w-[18px] shrink-0"
-                  aria-hidden="true"
-                >
-                  <path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
-                </svg>
+              <li>
                 <a
                   href="mailto:info@mindcarve.in"
-                  className="transition-colors hover:text-[#FEED01]"
+                  className={`flex min-h-[44px] items-center gap-3 break-all no-underline transition-colors hover:text-[#FEED01] ${FOCUS}`}
                 >
+                  <svg
+                    viewBox="0 0 24 24"
+                    fill="#FEED01"
+                    className="h-[18px] w-[18px] shrink-0"
+                    aria-hidden="true"
+                  >
+                    <path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
+                  </svg>
                   info@mindcarve.in
                 </a>
               </li>
@@ -316,8 +325,8 @@ export default function Footer() {
                 >
                   <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z" />
                 </svg>
-                <span className="text-[14.7px] leading-[1.6] text-white/90">
-                  308, 3rd Floor, Kaveri Complex, Sterling Road,Nungambakkam,
+                <span className="text-[14.5px] leading-[1.6] text-white/85 sm:text-[14.7px]">
+                  308, 3rd Floor, Kaveri Complex, Sterling Road, Nungambakkam,
                   Chennai - 600034.
                 </span>
               </li>
@@ -326,25 +335,33 @@ export default function Footer() {
         </div>
 
         {/* Copyright bar */}
-        <div className="font-jakarta mt-[clamp(48px,5.5vw,84px)] flex flex-wrap items-center justify-between gap-4 border-t border-[#696969] py-7 text-[14.7px] text-white">
+        <div className="font-jakarta mt-[clamp(40px,5.5vw,84px)] flex flex-col items-center gap-3 border-t border-[#696969]/70 py-6 text-center text-[13px] text-white/90 sm:flex-row sm:flex-wrap sm:justify-between sm:gap-4 sm:py-7 sm:text-left sm:text-[14px] xl:text-[14.7px]">
           <span>© Copyright 2026 Mind Carve. All Rights Reserved.</span>
 
           <div className="flex items-center gap-3.5 font-medium">
-            <a href="#" className="transition-colors hover:text-[#FEED01]">
+            <a
+              href="#"
+              className={`inline-flex min-h-[32px] items-center transition-colors hover:text-[#FEED01] ${FOCUS}`}
+            >
               Terms &amp; Conditions
             </a>
-            <span className="text-[#FEED01]">|</span>
-            <a href="#" className="transition-colors hover:text-[#FEED01]">
+            <span aria-hidden="true" className="text-[#FEED01]">
+              |
+            </span>
+            <a
+              href="#"
+              className={`inline-flex min-h-[32px] items-center transition-colors hover:text-[#FEED01] ${FOCUS}`}
+            >
               Privacy Policy
             </a>
           </div>
         </div>
       </div>
 
-      {/* Giant edge-to-edge yellow wordmark (SVG) */}
+      {/* Giant edge-to-edge yellow wordmark (SVG, ratio 1728:317 at every width) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none mt-[clamp(32px,4.6vw,80px)] select-none overflow-hidden leading-none"
+        className="pointer-events-none mt-[clamp(24px,4.6vw,80px)] select-none overflow-hidden pb-[env(safe-area-inset-bottom)] leading-none"
       >
         <Wordmark />
       </div>

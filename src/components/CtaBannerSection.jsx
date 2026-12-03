@@ -1,44 +1,63 @@
 import Image from "next/image";
+import Link from "next/link";
+
+const FOCUS =
+  "focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FEED01]";
 
 export default function CtaBannerSection() {
   return (
-    <section className="mx-auto max-w-[1728px] px-[clamp(20px,4.6vw,80px)]">
-      <div className="border-t-[1.32px] border-[#272726] pt-[clamp(24px,3.2vw,60px)] pb-[clamp(24px,3.2vw,60px)]">
+    <section className="mx-auto max-w-[1728px] px-[clamp(16px,4.6vw,80px)]">
+      <div className="border-t-[1.32px] border-[#272726] pb-[clamp(24px,3.2vw,60px)] pt-[clamp(24px,3.2vw,60px)]">
         {/* Panel with the background image */}
-        <div className="relative flex min-h-[clamp(460px,42vw,720px)] items-center justify-center overflow-hidden bg-black px-6 py-[clamp(56px,6vw,100px)]">
+        <div className="relative isolate flex min-h-[clamp(420px,110vw,520px)] items-center justify-center overflow-hidden rounded-[clamp(20px,2.4vw,40px)] bg-black px-5 py-[clamp(48px,6vw,100px)] outline outline-1 -outline-offset-1 outline-white/[.08] sm:min-h-[clamp(440px,56vw,540px)] sm:px-8 lg:min-h-[clamp(460px,42vw,640px)] 2xl:min-h-[clamp(560px,38vw,720px)]">
           <Image
             src="/cta-bg.png"
             alt=""
             fill
             sizes="(max-width: 1728px) 100vw, 1568px"
-            className="object-cover"
+            className="object-cover object-center"
             aria-hidden="true"
             priority={false}
           />
 
+          {/* Dark overlay keeps text readable on any image and any screen */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/55 via-black/35 to-black/60"
+          />
+
+          {/* Soft brand glow */}
+          <div
+            aria-hidden="true"
+            className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[clamp(240px,45vw,520px)] w-[clamp(240px,45vw,520px)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FEED01]/[.07] blur-[100px]"
+          />
+
           {/* Content */}
-          <div className="relative z-10 flex flex-col items-center text-center">
+          <div className="relative z-10 flex w-full flex-col items-center text-center">
             {/* Yellow pill eyebrow */}
-            <span className="inline-flex items-center justify-center rounded-full bg-[#FEED01] px-[18px] py-[6px] text-[16px] font-medium text-black">
+            <span className="inline-flex items-center justify-center rounded-full bg-[#FEED01] px-4 py-1.5 text-[13px] font-medium text-black sm:px-[18px] sm:text-[15px] xl:text-[16px]">
               Change starts here!
             </span>
 
-            {/* Big Headline */}
-            <h2 className="font-rethink mt-6 max-w-[748px] text-[clamp(34px,3.55vw,61px)] font-bold leading-[1.08] text-white">
+            {/* Big headline */}
+            <h2 className="font-rethink mt-5 max-w-[748px] text-[clamp(30px,8.6vw,40px)] font-bold leading-[1.1] tracking-[-0.01em] text-white sm:mt-6 sm:text-[clamp(36px,5.4vw,48px)] lg:text-[clamp(40px,3.8vw,56px)] 2xl:text-[clamp(52px,3.4vw,61px)]">
               Let&apos;s Make <span className="text-[#FEED01]">Your Brand</span>{" "}
               Hard To Ignore
             </h2>
 
             {/* Subcopy */}
-            <p className="mt-7 max-w-[658px] text-[clamp(16px,1.18vw,20px)] font-normal leading-[1.7] text-[#989898]">
+            <p className="mt-5 max-w-[34ch] text-[clamp(15px,4.2vw,17px)] font-normal leading-[1.65] text-[#B5B5B5] sm:mt-6 sm:max-w-[56ch] sm:text-[clamp(16px,2vw,18px)] 2xl:max-w-[658px] 2xl:text-[20px]">
               From the way your brand speaks to the way people experience it,
               let&apos;s create work that gives people something worth noticing.
             </p>
 
-            {/* Action Buttons */}
-            <div className="mt-12 flex flex-wrap items-center justify-center gap-4">
-              <a href="/Contactus" className="group inline-flex items-center gap-1">
-                <span className="grid h-[46px] w-[46px] place-items-center rounded-full bg-[#FEED01] transition-transform duration-300 group-hover:rotate-90">
+            {/* Action buttons: stacked and full width on phones, side by side from 640px */}
+            <div className="mt-8 flex w-full flex-col items-center gap-3 sm:mt-10 sm:w-auto sm:flex-row sm:justify-center sm:gap-4 xl:mt-12">
+              <Link
+                href="/Contactus"
+                className={`group inline-flex w-full max-w-[340px] items-center justify-center gap-1 no-underline sm:w-auto sm:max-w-none ${FOCUS}`}
+              >
+                <span className="grid h-[48px] w-[48px] shrink-0 place-items-center rounded-full bg-[#FEED01] transition-transform duration-300 will-change-transform group-hover:rotate-90 xl:h-[50px] xl:w-[50px]">
                   <svg
                     viewBox="0 0 22 22"
                     fill="none"
@@ -50,16 +69,16 @@ export default function CtaBannerSection() {
                     <path d="M11 3v16M3 11h16" />
                   </svg>
                 </span>
-                <span className="inline-flex h-[46px] items-center rounded-full border border-white bg-black px-6 text-[16px] font-medium text-white transition-colors duration-200 group-hover:bg-white group-hover:text-black">
+                <span className="inline-flex h-[48px] flex-1 items-center justify-center whitespace-nowrap rounded-full border border-white bg-black px-6 text-[15px] font-medium text-white transition-colors duration-200 group-hover:bg-white group-hover:text-black sm:flex-none xl:h-[50px] xl:text-[16px]">
                   Start your Free Project
                 </span>
-              </a>
+              </Link>
 
               <a
                 href="https://wa.me/917305940914"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex h-[54px] items-center justify-center gap-2.5 rounded-full bg-white px-[30px] text-[15.5px] font-semibold text-[#34A853] transition-transform duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(52,168,83,0.22)]"
+                className={`inline-flex h-[52px] w-full max-w-[340px] items-center justify-center gap-2.5 whitespace-nowrap rounded-full bg-white px-[30px] text-[15px] font-semibold text-[#34A853] no-underline transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(52,168,83,0.22)] sm:w-auto sm:max-w-none xl:h-[54px] xl:text-[15.5px] ${FOCUS}`}
               >
                 <svg
                   viewBox="0 0 24 24"

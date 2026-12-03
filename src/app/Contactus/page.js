@@ -4,6 +4,15 @@ import { useState } from "react";
 import { FOOTER_SERVICES } from "@/data/landingData";
 
 /* ------------------------------------------------------------------ */
+/* Responsive map (design is unchanged, only sizing/stacking adapts)   */
+/*   < 640px        phones            single column, compact controls  */
+/*   640 - 1180px   large phones, tablets (portrait + landscape),      */
+/*                  small laptops     single column, 2-col form fields */
+/*   1181px +       laptops, desktops two-column layout (original)     */
+/*   1728px +       content stops growing and stays centered           */
+/* ------------------------------------------------------------------ */
+
+/* ------------------------------------------------------------------ */
 /* Small icon helpers                                                  */
 /* ------------------------------------------------------------------ */
 const Chevron = ({ className = "h-4 w-4" }) => (
@@ -53,13 +62,25 @@ const ArrowUpRight = ({ className = "h-5 w-5", color = "#FEED01" }) => (
 /* ------------------------------------------------------------------ */
 /* Contact form card                                                   */
 /* ------------------------------------------------------------------ */
+// 16px text on phones stops iOS Safari from zooming into the field.
 const inputBase =
-  "w-full rounded-[16.5px] border-[1.4px] border-[#E4E4E7] bg-white px-[22px] py-[18px] font-outfit text-[17px] text-black placeholder:text-[#6B7280] outline-none transition-colors focus:border-black";
+  "w-full rounded-[16.5px] border-[1.4px] border-[#E4E4E7] bg-white px-4 py-[14px] font-outfit text-[16px] text-black placeholder:text-[#6B7280] outline-none transition-colors focus:border-black sm:px-[22px] sm:py-[18px] sm:text-[17px]";
+
+const EMPTY_FORM = {
+  firstName: "",
+  lastName: "",
+  email: "",
+  phone: "",
+  company: "",
+  source: "LinkedIn",
+  service: "",
+  message: "",
+};
 
 function Field({ label, required, children }) {
   return (
-    <label className="flex flex-col gap-[11px]">
-      <span className="font-outfit text-[16px] font-medium text-black">
+    <label className="flex min-w-0 flex-col gap-[11px]">
+      <span className="font-outfit text-[15px] font-medium text-black sm:text-[16px]">
         {label}
         {required && <span className="text-[#ED2224]"> *</span>}
       </span>
@@ -69,16 +90,7 @@ function Field({ label, required, children }) {
 }
 
 function ContactForm() {
-  const [form, setForm] = useState({
-    firstName: "",
-    lastName: "",
-    email: "",
-    phone: "",
-    company: "",
-    source: "LinkedIn",
-    service: "",
-    message: "",
-  });
+  const [form, setForm] = useState(EMPTY_FORM);
   const [status, setStatus] = useState("idle"); // idle | sending | sent | error
 
   const update = (e) =>
@@ -96,41 +108,33 @@ function ContactForm() {
       });
       if (!res.ok) throw new Error("Request failed");
       setStatus("sent");
-      setForm({
-        firstName: "",
-        lastName: "",
-        email: "",
-        phone: "",
-        company: "",
-        source: "LinkedIn",
-        service: "",
-        message: "",
-      });
+      setForm(EMPTY_FORM);
     } catch (err) {
       setStatus("error");
     }
   };
 
   return (
-    <div className="relative w-full rounded-[24px] border border-[#272736] bg-white p-[clamp(24px,3.1vw,54px)]">
-      <h2 className="font-rethink text-[clamp(36px,3.7vw,64px)] font-bold leading-[1.08] text-black">
+    <div className="relative w-full rounded-[24px] border border-[#272736] bg-white p-[clamp(20px,3.1vw,54px)]">
+      <h2 className="font-rethink text-[clamp(32px,3.7vw,64px)] font-bold leading-[1.08] text-black">
         Got Ideas?
         <br />
         Let&rsquo;s team up.
       </h2>
-      <p className="mt-6 max-w-[620px] font-outfit text-[18px] leading-[1.43] text-[#9CA3AF]">
+      <p className="mt-4 max-w-[620px] font-outfit text-[16px] leading-[1.43] text-[#9CA3AF] sm:mt-6 sm:text-[18px]">
         Fill out the form below and we will tailor our response with case
         studies and timelines.
       </p>
 
-      <form onSubmit={handleSubmit} className="mt-10 flex flex-col gap-6">
-        <div className="grid grid-cols-2 gap-x-7 gap-y-6 max-[640px]:grid-cols-1">
+      <form onSubmit={handleSubmit} className="mt-8 flex flex-col gap-5 sm:mt-10 sm:gap-6">
+        <div className="grid grid-cols-2 gap-x-7 gap-y-5 max-[640px]:grid-cols-1 sm:gap-y-6">
           <Field label="First Name" required>
             <input
               name="firstName"
               value={form.firstName}
               onChange={update}
               required
+              autoComplete="given-name"
               placeholder="e.g. Alex"
               className={inputBase}
             />
@@ -140,6 +144,7 @@ function ContactForm() {
               name="lastName"
               value={form.lastName}
               onChange={update}
+              autoComplete="family-name"
               placeholder="e.g. Smith"
               className={inputBase}
             />
@@ -151,6 +156,8 @@ function ContactForm() {
               value={form.email}
               onChange={update}
               required
+              autoComplete="email"
+              inputMode="email"
               placeholder="you@company.com"
               className={inputBase}
             />
@@ -162,6 +169,8 @@ function ContactForm() {
               value={form.phone}
               onChange={update}
               required
+              autoComplete="tel"
+              inputMode="tel"
               placeholder="+91 XXXXX XXXXX"
               className={inputBase}
             />
@@ -172,6 +181,7 @@ function ContactForm() {
               value={form.company}
               onChange={update}
               required
+              autoComplete="organization"
               placeholder="e.g. Acme Inc."
               className={inputBase}
             />
@@ -201,7 +211,7 @@ function ContactForm() {
               value={form.service}
               onChange={update}
               required
-              className={`${inputBase} appearance-none pr-14 ${
+              className={`${inputBase} appearance-none pr-12 sm:pr-14 ${
                 form.service ? "" : "text-[#6B7280]"
               }`}
             >
@@ -214,8 +224,8 @@ function ContactForm() {
                 </option>
               ))}
             </select>
-            <span className="pointer-events-none absolute right-5 top-1/2 -translate-y-1/2 text-black">
-              <Chevron className="h-6 w-6" />
+            <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-black sm:right-5">
+              <Chevron className="h-5 w-5 sm:h-6 sm:w-6" />
             </span>
           </div>
         </Field>
@@ -227,7 +237,7 @@ function ContactForm() {
             onChange={update}
             rows={4}
             placeholder="Tell us about your project goals, deliverables, timeline, or inquiry..."
-            className={`${inputBase} min-h-[150px] resize-y`}
+            className={`${inputBase} min-h-[130px] resize-y sm:min-h-[150px]`}
           />
         </Field>
 
@@ -236,7 +246,7 @@ function ContactForm() {
           <span className="bg-black px-[14px] py-3 font-sans text-[11px] font-medium tracking-[0.28px] text-white">
             protected by reCAPTCHA
           </span>
-          <span className="border-l border-[#E5E7EB] bg-white px-3 py-2">
+          <span className="ml-auto border-l border-[#E5E7EB] bg-white px-3 py-2">
             <svg viewBox="0 0 24 24" className="h-6 w-6" fill="#303030" aria-hidden="true">
               <path d="M12 1L4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-4z" />
             </svg>
@@ -244,28 +254,30 @@ function ContactForm() {
         </div>
 
         <div className="mt-2 flex items-center gap-2">
-          <span className="grid h-[69px] w-[69px] shrink-0 place-items-center rounded-full border border-white bg-black shadow-sm">
-            <ArrowUpRight className="h-6 w-6" />
+          <span className="grid h-[56px] w-[56px] shrink-0 place-items-center rounded-full border border-white bg-black shadow-sm sm:h-[69px] sm:w-[69px]">
+            <ArrowUpRight className="h-5 w-5 sm:h-6 sm:w-6" />
           </span>
           <button
             type="submit"
             disabled={status === "sending"}
-            className="h-[75px] flex-1 rounded-full bg-[#FEED01] font-outfit text-[19px] font-medium text-black shadow-sm transition-transform hover:-translate-y-0.5 disabled:opacity-60"
+            className="h-[60px] min-w-0 flex-1 rounded-full bg-[#FEED01] px-4 font-outfit text-[16px] font-medium text-black shadow-sm transition-transform hover:-translate-y-0.5 disabled:opacity-60 sm:h-[75px] sm:text-[19px]"
           >
             {status === "sending" ? "Sending..." : "Send Us A Message"}
           </button>
         </div>
 
-        {status === "sent" && (
-          <p className="font-outfit text-[16px] text-green-600">
-            Thanks! We&rsquo;ll get back to you shortly.
-          </p>
-        )}
-        {status === "error" && (
-          <p className="font-outfit text-[16px] text-[#ED2224]">
-            Something went wrong. Please try again.
-          </p>
-        )}
+        <div aria-live="polite" role="status">
+          {status === "sent" && (
+            <p className="font-outfit text-[16px] text-green-600">
+              Thanks! We&rsquo;ll get back to you shortly.
+            </p>
+          )}
+          {status === "error" && (
+            <p className="font-outfit text-[16px] text-[#ED2224]">
+              Something went wrong. Please try again.
+            </p>
+          )}
+        </div>
       </form>
     </div>
   );
@@ -276,7 +288,7 @@ function ContactForm() {
 /* ------------------------------------------------------------------ */
 function GetInTouch() {
   return (
-    <section className="relative overflow-hidden bg-black pb-[clamp(48px,5vw,80px)] text-white">
+    <section className="relative overflow-hidden bg-black pb-[clamp(40px,5vw,80px)] text-white">
       {/* soft dark glow behind the content */}
       <div
         aria-hidden="true"
@@ -287,58 +299,59 @@ function GetInTouch() {
         }}
       />
 
-      <div className="relative mx-auto max-w-[1728px] px-[clamp(20px,4.6vw,80px)] pt-[clamp(140px,11vw,190px)]">
-        <div className="grid grid-cols-[minmax(0,548px)_minmax(0,936px)] justify-between gap-[clamp(32px,4vw,80px)] max-[1180px]:grid-cols-1">
+      <div className="relative mx-auto max-w-[1728px] px-[clamp(16px,4.6vw,80px)] pt-[clamp(110px,11vw,190px)]">
+        {/* single column up to 1180px, original two columns (548 : 936) from 1181px */}
+        <div className="grid grid-cols-1 justify-between gap-[clamp(32px,4vw,80px)] min-[1181px]:grid-cols-[minmax(0,548fr)_minmax(0,936fr)]">
           {/* Left column */}
-          <div className="flex flex-col">
-            <span className="font-outfit text-[18px] font-semibold uppercase leading-[1.15] text-[#FFE600]">
+          <div className="flex min-w-0 flex-col">
+            <span className="font-outfit text-[clamp(15px,0.3vw+14px,18px)] font-semibold uppercase leading-[1.15] text-[#FFE600]">
               Connect Directly
             </span>
-            <h1 className="mt-6 font-rethink text-[clamp(40px,3.5vw,60px)] font-bold capitalize leading-[1.03] text-white">
+            <h1 className="mt-4 font-rethink text-[clamp(34px,2.2vw+22px,60px)] font-bold capitalize leading-[1.03] text-white sm:mt-6">
               Let&apos;s Get In Touch
             </h1>
-            <p className="mt-6 max-w-[548px] font-outfit text-[20px] leading-[1.43] text-[#9CA3AF]">
+            <p className="mt-4 max-w-[548px] font-outfit text-[clamp(16px,0.4vw+14px,20px)] leading-[1.43] text-[#9CA3AF] sm:mt-6">
               Have something exciting in mind? We&apos;re all ears! Share your
               ideas, challenges or ambitions, and let&apos;s discover what we
               can create together.
             </p>
 
-            <div className="mt-[clamp(32px,3.4vw,58px)] flex max-w-[470px] flex-col gap-5">
-              <div className="flex items-center gap-4 rounded-[16px] border border-[#272736] bg-[#111118] p-5">
+            <div className="mt-[clamp(28px,3.4vw,58px)] flex w-full max-w-[470px] flex-col gap-4 sm:gap-5">
+              <div className="flex items-center gap-4 rounded-[16px] border border-[#272736] bg-[#111118] p-4 sm:p-5">
                 <span className="grid h-12 w-12 shrink-0 place-items-center rounded-[12px] border border-[#272736] bg-[#1A1A24]">
                   <PhoneIcon />
                 </span>
-                <div className="flex flex-col gap-[1.5px]">
+                <div className="flex min-w-0 flex-col gap-[1.5px]">
                   <span className="font-outfit text-[12px] font-semibold uppercase tracking-[0.05em] text-[#9CA3AF]">
                     Phone Number
                   </span>
                   <a
                     href="tel:+917305940914"
-                    className="font-outfit text-[18px] font-semibold leading-[28px] text-white transition-colors hover:text-[#FEED01]"
+                    className="break-words font-outfit text-[17px] font-semibold leading-[28px] text-white transition-colors hover:text-[#FEED01] sm:text-[18px]"
                   >
                     +91 7305 940 914
                   </a>
                 </div>
               </div>
 
-              <div className="flex items-center gap-4 rounded-[16px] border border-[#272736] bg-[#111118] p-5">
+              <div className="flex items-center gap-4 rounded-[16px] border border-[#272736] bg-[#111118] p-4 sm:p-5">
                 <span className="grid h-12 w-12 shrink-0 place-items-center rounded-[12px] border border-[#272736] bg-[#1A1A24]">
                   <MailIcon />
                 </span>
-                <div className="flex flex-col gap-[1.5px]">
+                <div className="flex min-w-0 flex-col gap-[1.5px]">
                   <span className="font-outfit text-[12px] font-semibold uppercase tracking-[0.05em] text-[#9CA3AF]">
                     Direct Inquiries
                   </span>
                   <a
                     href="mailto:info@mindcarve.in"
-                    className="font-outfit text-[18px] font-semibold leading-[28px] text-white transition-colors hover:text-[#FEED01]"
+                    className="break-words font-outfit text-[17px] font-semibold leading-[28px] text-white transition-colors hover:text-[#FEED01] sm:text-[18px]"
                   >
                     info@mindcarve.in
                   </a>
                 </div>
               </div>
 
-              <div className="flex flex-wrap items-center gap-3 rounded-[16px] border border-[#272736] bg-[#111118]/60 p-5">
+              <div className="flex flex-wrap items-center gap-x-3 gap-y-1 rounded-[16px] border border-[#272736] bg-[#111118]/60 p-4 sm:p-5">
                 <span className="h-[10px] w-[10px] rounded-full bg-[#34A853]" />
                 <span className="font-outfit text-[14px] font-medium text-[#D1D5DB]">
                   Office Hours:
@@ -349,9 +362,9 @@ function GetInTouch() {
               </div>
             </div>
 
-            <div className="mt-[clamp(32px,3.4vw,56px)] flex flex-col gap-3">
+            <div className="mt-[clamp(28px,3.4vw,56px)] flex flex-col gap-3">
               <div className="flex flex-col gap-[5px]">
-                <span className="font-outfit text-[clamp(18px,1.3vw,22.5px)] font-semibold uppercase tracking-[0.043em] text-[#FFE600]">
+                <span className="font-outfit text-[clamp(16px,1.3vw,22.5px)] font-semibold uppercase tracking-[0.043em] text-[#FFE600]">
                   Head Office
                 </span>
                 <span className="pt-3 font-outfit text-[clamp(20px,1.45vw,25px)] font-bold leading-[1.55] text-white">
@@ -359,33 +372,33 @@ function GetInTouch() {
                 </span>
               </div>
               <PinIcon className="h-[21px] w-[21px]" />
-              <p className="max-w-[470px] font-outfit text-[clamp(17px,1.3vw,22.5px)] leading-[1.63] text-[#D1D5DB]">
+              <p className="max-w-[470px] font-outfit text-[clamp(16px,1.3vw,22.5px)] leading-[1.63] text-[#D1D5DB]">
                 3rd Floor, KAVERI COMPLEX, 308,
-                <br />
+                <br className="max-[480px]:hidden" />{" "}
                 Nungambakkam High Rd, Subba Road Avenue,
-                <br />
+                <br className="max-[480px]:hidden" />{" "}
                 Nungambakkam, Chennai, Tamil Nadu 600034
               </p>
             </div>
 
-            <div className="mt-[clamp(32px,3.4vw,54px)] max-w-[548px] border-t-[1.7px] border-[#272736] pt-[clamp(24px,3vw,54px)]">
+            <div className="mt-[clamp(28px,3.4vw,54px)] w-full max-w-[548px] border-t-[1.7px] border-[#272736] pt-[clamp(24px,3vw,54px)]">
               <a
                 href="https://maps.google.com/?q=Mind+Carve+Kaveri+Complex+Nungambakkam+Chennai"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="flex items-center justify-between rounded-[20px] border-[1.7px] border-[#272736] bg-[#171722] p-6 transition-colors hover:border-[#FEED01]"
+                className="flex items-center justify-between gap-3 rounded-[20px] border-[1.7px] border-[#272736] bg-[#171722] p-5 transition-colors hover:border-[#FEED01] sm:p-6"
               >
-                <span className="font-jakarta text-[20px] font-bold text-white">
+                <span className="font-jakarta text-[18px] font-bold text-white sm:text-[20px]">
                   Open in Google Maps
                 </span>
-                <ArrowUpRight className="h-8 w-8" />
+                <ArrowUpRight className="h-7 w-7 shrink-0 sm:h-8 sm:w-8" />
               </a>
             </div>
           </div>
 
           {/* Right column: form */}
-          <div className="relative">
-            <span className="absolute -top-[18px] right-0 z-10 inline-flex h-[35px] items-center rounded-full bg-[#FFE600] px-3 font-outfit text-[14px] font-medium text-black shadow-sm max-[1180px]:right-4">
+          <div className="relative min-w-0">
+            <span className="absolute -top-[18px] right-4 z-10 inline-flex h-[35px] items-center rounded-full bg-[#FFE600] px-3 font-outfit text-[13px] font-medium text-black shadow-sm sm:text-[14px] min-[1181px]:right-0">
               PROJECT INQUIRY
             </span>
             <ContactForm />
@@ -401,15 +414,15 @@ function GetInTouch() {
 /* ------------------------------------------------------------------ */
 function FindUs() {
   return (
-    <section className="overflow-hidden bg-black py-[clamp(48px,5vw,90px)] text-white">
-      <div className="mx-auto grid max-w-[1728px] grid-cols-[minmax(0,541px)_minmax(0,1053px)] items-center justify-between gap-[clamp(24px,4vw,80px)] px-[clamp(20px,4.6vw,80px)] max-[1180px]:grid-cols-1">
+    <section className="overflow-hidden bg-black py-[clamp(40px,5vw,90px)] text-white">
+      <div className="mx-auto grid max-w-[1728px] grid-cols-1 items-center justify-between gap-[clamp(24px,4vw,80px)] px-[clamp(16px,4.6vw,80px)] min-[1181px]:grid-cols-[minmax(0,541fr)_minmax(0,1053fr)]">
         {/* Left: heading + text */}
-        <div className="flex flex-col gap-8">
-          <h2 className="font-outfit text-[clamp(44px,4.5vw,77px)] leading-[0.88]">
+        <div className="flex flex-col gap-5 sm:gap-8">
+          <h2 className="font-outfit text-[clamp(38px,4.5vw,77px)] leading-[0.88]">
             <span className="font-light text-white">Find Us </span>
             <span className="font-semibold text-[#FEED01]">Here</span>
           </h2>
-          <p className="max-w-[541px] font-outfit text-[clamp(18px,1.4vw,24px)] font-light leading-[1.64] text-white">
+          <p className="max-w-[541px] font-outfit text-[clamp(16px,1.4vw,24px)] font-light leading-[1.64] text-white">
             Great ideas begin here. Visit our space and explore the creative
             energy.
           </p>
@@ -420,11 +433,11 @@ function FindUs() {
           <img
             src="/location.png"
             alt="Mind Carve location"
+            loading="lazy"
+            decoding="async"
             className="block h-auto w-full select-none object-contain"
             draggable={false}
           />
-
-         
         </div>
       </div>
     </section>
@@ -436,7 +449,7 @@ function FindUs() {
 /* ------------------------------------------------------------------ */
 export default function ContactPage() {
   return (
-    <main id="top" className="bg-black">
+    <main id="top" className="overflow-x-clip bg-black">
       <GetInTouch />
       <FindUs />
     </main>
