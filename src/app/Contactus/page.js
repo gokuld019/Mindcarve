@@ -13,6 +13,13 @@ import { FOOTER_SERVICES } from "@/data/landingData";
 /* ------------------------------------------------------------------ */
 
 /* ------------------------------------------------------------------ */
+/* Safe label helper — turns a string OR a { label, href } object      */
+/* into a plain string so React never receives a raw object as a child */
+/* ------------------------------------------------------------------ */
+const toLabel = (v) =>
+  v == null ? "" : typeof v === "object" ? v.label ?? v.name ?? "" : String(v);
+
+/* ------------------------------------------------------------------ */
 /* Small icon helpers                                                  */
 /* ------------------------------------------------------------------ */
 const Chevron = ({ className = "h-4 w-4" }) => (
@@ -218,11 +225,20 @@ function ContactForm() {
               <option value="" disabled>
                 Select a service you need...
               </option>
-              {FOOTER_SERVICES.map((s) => (
-                <option key={s} value={s} className="text-black">
-                  {s}
-                </option>
-              ))}
+              {FOOTER_SERVICES.map((s, i) => {
+                /* FOOTER_SERVICES may contain plain strings OR { label, href }
+                   objects. Flatten safely so React never gets an object child. */
+                const label = toLabel(s);
+                const value =
+                  typeof s === "object" && s !== null
+                    ? s.href || s.label || String(i)
+                    : s;
+                return (
+                  <option key={`${value}-${i}`} value={value} className="text-black">
+                    {label}
+                  </option>
+                );
+              })}
             </select>
             <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-black sm:right-5">
               <Chevron className="h-5 w-5 sm:h-6 sm:w-6" />
