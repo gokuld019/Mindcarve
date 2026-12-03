@@ -392,7 +392,7 @@ export default function Header() {
           {/* LEFT: logo */}
           <Link href="/" aria-label="mindcarve home" className="shrink-0">
             <img
-              src="/assets/logo.png"
+              src="/assets/mindcarve.png"
               alt="mindcarve — Integrated Branding & Communication Agency"
               className="block h-[26px] w-auto max-w-none sm:h-[30px] lg:h-[33px] 2xl:h-[38px]"
             />

@@ -82,7 +82,7 @@ export default function Footer() {
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
-              src="/assets/logo.png"
+              src="/assets/mindcarve.png"
               alt="mindcarve"
               className="block h-[30px] w-auto max-w-none sm:h-[36px] lg:h-[40px] 2xl:h-[46px]"
             />
