@@ -301,7 +301,7 @@ export default function Page() {
             Good <b className={Y}>Creative work</b> begins with a Different Perspective
           </h1>
           <p className="mt-5 max-w-[756px] text-[clamp(16px,1.3vw,22px)] leading-[1.7] text-[#B3B3B3] sm:mt-7">
-            Mind Carve brings a fresh way of thinking to how businesses present themselves, communicate their ideas and shape the way people see them.
+            MindCarve brings a fresh way of thinking to how businesses present themselves, communicate their ideas and shape the way people see them.
           </p>
         </div>
 
@@ -346,7 +346,7 @@ export default function Page() {
           <div className="relative mx-auto aspect-[4/5] max-w-[1382px] overflow-hidden rounded-[clamp(18px,2vw,32px)] ring-1 ring-inset ring-white/10 sm:aspect-[16/9] lg:aspect-[1382/669]">
             <Image
               className="h-full w-full object-cover"
-              src="/McFamily.png"
+              src="/FamilyMc.png"
               alt=""
               fill
               sizes="(max-width: 1728px) 100vw, 1382px"
@@ -504,7 +504,7 @@ export default function Page() {
   <b className="bg-[linear-gradient(90deg,#FFE600,#F0B90B)] bg-clip-text text-transparent">Mind</b>{' '}
   Beyond{' '}
   <br className="max-[640px]:hidden" />
-  Mind Carve
+  MindCarve
 </h2>
           <div className="mt-[clamp(28px,4vw,64px)] grid grid-cols-1 overflow-hidden rounded-[clamp(20px,2vw,24px)] bg-black text-left text-white lg:min-h-[735px] lg:grid-cols-2">
             <div className="flex flex-col justify-center gap-[clamp(28px,4vw,76px)] px-[clamp(20px,7.5vw,118px)] py-[clamp(28px,7.5vw,134px)]">
@@ -516,7 +516,7 @@ export default function Page() {
                   “Marketing today isn’t about visibility. It’s about relevance.”
                 </blockquote>
                 <p className="mt-5 max-w-[627px] text-[clamp(16px,1.5vw,22px)] leading-[1.6] text-[#A8A8A6] sm:mt-7">
-                  At Mind Carve, we combine strategy, creativity and innovation to build brands that connect with people and drive measurable growth. Our success is measured by the businesses we help grow.
+                  At MindCarve, we combine strategy, creativity and innovation to build brands that connect with people and drive measurable growth. Our success is measured by the businesses we help grow.
                 </p>
               </div>
               <div>

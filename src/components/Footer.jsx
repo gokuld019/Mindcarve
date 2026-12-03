@@ -97,7 +97,7 @@ export default function Footer() {
           {/* Column 1: summary, socials, Google rating */}
           <div className="col-span-full flex flex-col gap-7 xl:col-span-1 xl:gap-8 xl:pr-4">
             <p className="max-w-[46ch] text-[15.5px] font-normal leading-[1.65] text-white/90 sm:text-[17px] xl:max-w-[420px] xl:text-[18px] xl:leading-[1.62]">
-              Mind Carve is a creative digital agency helping businesses build
+              MindCarve is a creative digital agency helping businesses build
               strong brands, powerful websites and result-driven digital growth.
             </p>
 

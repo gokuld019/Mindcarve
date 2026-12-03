@@ -44,9 +44,7 @@ export const PROJECTS = [
         image: "/Athma-big.png", // big image (public/Athma-big.png)
       },
       gallery: [
-        // small images below big image
-        a(1), 
-       
+        // The a(1) image was here and has been removed
       ],
     },
   },

@@ -305,14 +305,13 @@ export const FOOTER_SERVICES = [
 export const FOOTER_BUSINESSES = [
   "Blogs",
   "Career",
-  "Technologies",
-  "Industries",
+  
 ];
 
 export const FOOTER_QUICK_LINKS = [
   { label: "Home", href: "/" },
   { label: "About", href: "/Aboutus" },
   
-  { label: "Portfolio", href: "/Portfolio" },
+  { label: "Our Works", href: "/Portfolio" },
   { label: "Contact Us", href: "/Contactus" },
 ];
