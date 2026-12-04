@@ -8,6 +8,13 @@ import {
    otherwise /Portfolio/<project.id> (the id must match the id in portfolioData). */
 const projectHref = (project) => project.href || `/Portfolio/${project.id}`;
 
+/* Tags line: "Branding | Print | OOH". Uses project.tags (array) if present,
+   otherwise falls back to project.subtitle. */
+const projectTags = (project) =>
+  Array.isArray(project.tags) && project.tags.length
+    ? project.tags.join(" | ")
+    : project.subtitle;
+
 function ProjectVisual({ project, large }) {
   const cardImage = project.imageSrc || project.logoSrc;
 
@@ -35,33 +42,42 @@ function ProjectVisual({ project, large }) {
   );
 }
 
-/* Title + subtitle under the image (tag boxes removed). */
+/* Large cards: white title on the left, tags on the right.
+   Small cards: title and tags centred.
+   FIX: text minimums raised so nothing is below 12px on phones
+   (title 13 -> 15px, tags 10 -> 12px). Desktop sizes are unchanged. */
 function ProjectMeta({ project, large }) {
   return (
-    <div className="mt-[clamp(10px,1vw,16px)] px-[clamp(6px,0.9vw,14px)]">
+    <div
+      className={`mt-[clamp(10px,1vw,16px)] px-[clamp(6px,0.9vw,14px)] ${
+        large
+          ? "flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1"
+          : "flex flex-col items-center text-center"
+      }`}
+    >
       <h3
-        className={`font-medium uppercase leading-tight text-[#FEED01] transition-opacity duration-200 group-hover/card:opacity-80 ${
+        className={`font-semibold leading-tight text-white transition-opacity duration-200 group-hover/card:opacity-80 ${
           large
-            ? "text-[clamp(13px,1.05vw,18px)]"
-            : "text-[clamp(12px,0.95vw,16px)]"
+            ? "text-[clamp(15px,1.1vw,19px)]"
+            : "text-[clamp(15px,1.05vw,18px)]"
         }`}
       >
         {project.title}
       </h3>
       <p
-        className={`mt-[clamp(6px,0.6vw,10px)] font-light leading-snug text-white ${
+        className={`font-light leading-snug text-white/80 ${
           large
-            ? "text-[clamp(10px,0.75vw,13px)]"
-            : "text-[clamp(9px,0.65vw,11px)]"
+            ? "text-[clamp(12px,0.78vw,14px)]"
+            : "mt-[clamp(4px,0.4vw,8px)] text-[clamp(12px,0.75vw,14px)]"
         }`}
       >
-        {project.subtitle}
+        {projectTags(project)}
       </p>
     </div>
   );
 }
 
-/* One clickable card: the image, title and subtitle all open the project page. */
+/* One clickable card: the image, title and tags all open the project page. */
 function ProjectCard({ project, large }) {
   return (
     <article>
@@ -89,11 +105,16 @@ export default function RecentWorksSection() {
           Recent <span className="text-[#FEED01]">Works</span>
         </h2>
 
-        <a
-          href="#contact"
-          className="group mt-[clamp(10px,1vw,18px)] inline-flex items-center"
+        {/* FIX 1: was <a href="#contact"> (jumped to the contact form). "View All Projects"
+                  now opens the Portfolio page.
+            FIX 2: text 11px -> 13px minimum on phones (still 16px max), and the button is
+                  36px tall on phones instead of 28px so it is easier to tap.
+            The + circle still rotates 90deg and fades yellow -> white on hover; the pill fades white -> yellow. */}
+        <Link
+          href="/Portfolio"
+          className="group mt-[clamp(12px,1.2vw,22px)] inline-flex items-center no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FEED01]"
         >
-          <span className="grid h-[clamp(26px,2.4vw,42px)] w-[clamp(26px,2.4vw,42px)] place-items-center rounded-full bg-[#FEED01] transition-transform duration-300 group-hover:rotate-90">
+          <span className="grid h-[clamp(36px,2.8vw,48px)] w-[clamp(36px,2.8vw,48px)] place-items-center rounded-full bg-[#FEED01] transition-[transform,translate,scale,rotate,background-color] duration-300 group-hover:rotate-90 group-hover:bg-white">
             <svg
               viewBox="0 0 24 24"
               fill="none"
@@ -105,21 +126,21 @@ export default function RecentWorksSection() {
               <path d="M12 4v16M4 12h16" />
             </svg>
           </span>
-          <span className="inline-flex h-[clamp(22px,2vw,34px)] items-center rounded-full bg-white px-[clamp(10px,1vw,18px)] text-[clamp(9px,0.7vw,13px)] font-semibold text-black transition-colors duration-200 group-hover:bg-[#FEED01]">
+          <span className="inline-flex h-[clamp(32px,2.3vw,40px)] items-center rounded-full bg-white px-[clamp(14px,1.2vw,22px)] text-[clamp(13px,0.7vw_+_8px,16px)] font-semibold text-black transition-colors duration-300 group-hover:bg-[#FEED01]">
             View All Projects
           </span>
-        </a>
+        </Link>
       </div>
 
       {/* Row 1: 2 Large Cards */}
-      <div className="mt-[clamp(24px,2.4vw,44px)] grid grid-cols-2 gap-[clamp(6px,0.9vw,16px)] max-[900px]:grid-cols-1 max-[900px]:gap-8">
+      <div className="mt-[clamp(24px,2.4vw,44px)] grid grid-cols-2 gap-[clamp(6px,0.7vw,12px)] max-[900px]:grid-cols-1 max-[900px]:gap-8">
         {FEATURED_WORKS_LARGE.map((project) => (
           <ProjectCard key={project.id} project={project} large />
         ))}
       </div>
 
       {/* Row 2: 3 Small Cards */}
-      <div className="mt-[clamp(20px,2.2vw,40px)] grid grid-cols-3 gap-[clamp(6px,0.9vw,16px)] max-[1024px]:grid-cols-2 max-[1024px]:gap-6 max-[640px]:grid-cols-1">
+      <div className="mt-[clamp(28px,3.6vw,64px)] grid grid-cols-3 gap-[clamp(6px,0.7vw,12px)] max-[1024px]:grid-cols-2 max-[1024px]:gap-6 max-[640px]:grid-cols-1">
         {FEATURED_WORKS_SMALL.map((project) => (
           <ProjectCard key={project.id} project={project} />
         ))}

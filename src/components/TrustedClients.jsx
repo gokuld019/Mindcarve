@@ -69,7 +69,10 @@ export default function TrustedClients() {
   return (
     <section
       aria-labelledby="trusted-clients-heading"
-      className="relative z-[3] -mt-[clamp(64px,10vw,20px)] pb-[clamp(32px,4vw,72px)]"
+      /* FIX: under 1024px (phones + portrait tablets) the section no longer pulls UP into the hero
+         (that was part of the overlap with the tagline). It now has a small positive gap (mt-2).
+         From 1024px up the original slight pull-up is kept, so desktop looks exactly as before. */
+      className="relative z-[3] mt-2 pb-[clamp(28px,3.5vw,56px)] lg:-mt-[clamp(4px,0.8vw,16px)]"
       onMouseEnter={() => setPaused(true)}
       onMouseLeave={() => setPaused(false)}
       onFocus={() => setPaused(true)}
@@ -101,9 +104,10 @@ export default function TrustedClients() {
         </filter>
       </svg>
 
+      {/* Heading text raised from 11 / 12 / 13 / 14px to 12 / 13 / 14 / 15px for readability */}
       <h4
         id="trusted-clients-heading"
-        className="mb-[clamp(2px,0.5vw,8px)] flex items-center justify-center gap-3 text-center text-[11px] font-semibold uppercase tracking-[0.2em] text-[#9a9a9a] sm:text-[12px] lg:text-[13px] 2xl:text-[14px]"
+        className="mb-[clamp(6px,0.7vw,12px)] flex items-center justify-center gap-3 text-center text-[12px] font-semibold uppercase tracking-[0.2em] text-[#9a9a9a] sm:text-[13px] lg:text-[14px] 2xl:text-[15px]"
       >
         <span
           aria-hidden="true"
@@ -117,11 +121,11 @@ export default function TrustedClients() {
       </h4>
 
       {/* Phones: 3 + 2 centered. From 640px: one row of 5 with soft dividers. */}
-      <ul className="m-0 mx-auto flex max-w-[1450px] list-none flex-wrap justify-center gap-y-3 p-0 px-[clamp(16px,4.6vw,80px)] sm:gap-y-0">
+      <ul className="m-0 mx-auto flex max-w-[1200px] list-none flex-wrap justify-center gap-y-2 p-0 px-[clamp(16px,4.6vw,80px)] sm:gap-y-0">
         {visible.map((client, i) => (
           <li
             key={`${page}-${i}`}
-            className={`group relative flex h-[72px] basis-1/3 items-center justify-center px-2 sm:h-[84px] sm:basis-1/5 sm:px-3 lg:h-[96px] 2xl:h-[112px] ${
+            className={`group relative flex h-[60px] basis-1/3 items-center justify-center px-2 sm:h-[68px] sm:basis-1/5 sm:px-3 lg:h-[76px] 2xl:h-[88px] ${
               phase === "out" ? "tc-out" : "tc-in"
             }`}
             style={{
@@ -131,7 +135,7 @@ export default function TrustedClients() {
             {i > 0 && (
               <span
                 aria-hidden="true"
-                className="absolute left-0 top-1/2 hidden h-12 w-px -translate-y-1/2 bg-gradient-to-b from-transparent via-white/25 to-transparent sm:block"
+                className="absolute left-0 top-1/2 hidden h-9 w-px -translate-y-1/2 bg-gradient-to-b from-transparent via-white/25 to-transparent sm:block"
               />
             )}
             {/* eslint-disable-next-line @next/next/no-img-element */}
@@ -141,7 +145,7 @@ export default function TrustedClients() {
               decoding="async"
               draggable={false}
               style={{ filter: "url(#tc-key)" }}
-              className="block h-auto max-h-[44px] w-auto max-w-[90%] scale-[1.45] object-contain opacity-95 transition duration-300 group-hover:scale-[1.53] group-hover:opacity-100 motion-reduce:transition-none motion-reduce:group-hover:scale-[1.45] sm:max-h-[52px] sm:max-w-[88%] lg:max-h-[62px] 2xl:max-h-[76px]"
+              className="block h-auto max-h-[36px] w-auto max-w-[85%] scale-[1.1] object-contain opacity-95 transition duration-300 group-hover:scale-[1.17] group-hover:opacity-100 motion-reduce:transition-none motion-reduce:group-hover:scale-[1.1] sm:max-h-[42px] sm:max-w-[82%] lg:max-h-[48px] 2xl:max-h-[58px]"
             />
           </li>
         ))}

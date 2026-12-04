@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { Outfit, Rethink_Sans } from "next/font/google";
 import { PROJECTS, DEFAULT_DETAIL, getProject } from "@/data/portfolioData";
@@ -15,8 +16,9 @@ const ADDRESS = "3rd Floor, KAVERI COMPLEX, 308, Nungambakkam High Rd, Subba Roa
 const SERVICES = ["Branding", "Print & Digital Collateral", "Development", "SEO", "Digital Marketing", "Corporate & professional video"];
 const HEARD_FROM = ["LinkedIn", "Google", "Instagram", "Referral", "Other"];
 
-/* ---------- Athma gallery: /public/Athma-Mental/Athma1.png ... Athma14.png, shown in this order ---------- */
-const ATHMA_GALLERY = Array.from({ length: 14 }, (_, i) => `/Athma-Mental/Athma${i + 1}.png`);
+/* ---------- Athma gallery: /public/Athma-Mental/Athma2.png ... Athma14.png, shown in this order ----------
+   Athma1.png is intentionally skipped (removed from the page, the file itself is untouched). */
+const ATHMA_GALLERY = Array.from({ length: 13 }, (_, i) => `/Athma-Mental/Athma${i + 2}.png`);
 
 /* ---------- Chettinad gallery: /public/Chettinad/Chettinad-1.png ... Chettinad-16.png, shown in this order ---------- */
 const CHETTINAD_GALLERY = Array.from({ length: 16 }, (_, i) => `/Chettinad/Chettinad-${i + 1}.png`);
@@ -24,11 +26,19 @@ const CHETTINAD_GALLERY = Array.from({ length: 16 }, (_, i) => `/Chettinad/Chett
 /* ---------- ICP gallery: /public/Icp/Icp-1.png ... Icp-10.png, shown in this order ---------- */
 const ICP_GALLERY = Array.from({ length: 10 }, (_, i) => `/Icp/Icp-${i + 1}.png`);
 
-/* ---------- Staar Homes gallery: /public/Staar-Homes/staar-Homes-1.png ... staar-Homes-9.png (lowercase "s" in the file names), shown in this order ---------- */
-const STAAR_GALLERY = Array.from({ length: 9 }, (_, i) => `/Staar-Homes/staar-Homes-${i + 1}.png`);
+/* ---------- Staar Homes gallery: /public/Staar-Homes/StaarHomes-1.png ... StaarHomes-9.png (no hyphen between "Staar" and "Homes", capital S), shown in this order ---------- */
+const STAAR_GALLERY = Array.from({ length: 9 }, (_, i) => `/Staar-Homes/StaarHomes-${i + 1}.png`);
 
 /* ---------- Madura Inners gallery: /public/Madura-Inners/MaduraInners-1.png ... MaduraInners-13.png, shown in this order ---------- */
 const MADURA_GALLERY = Array.from({ length: 13 }, (_, i) => `/Madura-Inners/MaduraInners-${i + 1}.png`);
+
+/* ---------- Kundapuram gallery: /public/Kundapuram/kundapuram-1.png ... kundapuram-7.png, then kundapuram-8.jpg ----------
+   File names are lowercase and the 8th file is .jpg, exactly as they appear in the public folder.
+   (Linux / Vercel servers are case-sensitive, so these must match the real file names.) */
+const KUNDAPURAM_GALLERY = [
+  ...Array.from({ length: 7 }, (_, i) => `/Kundapuram/kundapuram-${i + 1}.png`),
+  "/Kundapuram/kundapuram-8.jpg",
+];
 
 /* project id/title match -> local gallery. Add more projects here the same way. */
 const LOCAL_GALLERIES = [
@@ -37,6 +47,7 @@ const LOCAL_GALLERIES = [
   [/\bicp\b/i, ICP_GALLERY],
   [/staar/i, STAAR_GALLERY],
   [/madhura|madura/i, MADURA_GALLERY],
+  [/kundapuram/i, KUNDAPURAM_GALLERY],
 ];
 const getLocalGallery = (p) => {
   const key = `${p.id} ${p.title}`;
@@ -56,7 +67,7 @@ const NEXT_BG = [
    Phones     < 640     : 1 column, stacked full-width buttons, 16px inputs
    Tablets    640-1023  : 2 columns for cards / form fields
    Laptops    1024-1279 : 3 next-project cards, single-column contact
-   Desktops   1280+     : 5-col meta row, 2-col contact, max 1760px
+   Desktops   1280+     : 4-col meta row, 2-col contact, max 1760px
    (clamp() uses `_` for spaces so Tailwind v3 and v4 both parse it)
    ============================================================ */
 const WRAP = "mx-auto w-full max-w-[1760px] px-4 sm:px-6 md:px-10 lg:px-12 min-[1440px]:px-16 min-[1700px]:px-20";
@@ -102,20 +113,6 @@ function InfoIcon({ type }) {
   );
 }
 
-const toolCode = (name) =>
-  name.split(/\s+/).map((w) => w[0]).join("").slice(0, 2).toUpperCase();
-
-function ToolTile({ name }) {
-  return (
-    <div className="flex h-[76px] w-[58px] flex-col items-center gap-[7px] rounded-[5px] border border-[#3F3F46] bg-[#27272A] px-[9px] pt-[6px]">
-      <span className="flex h-[30px] w-[30px] items-center justify-center rounded-[4px] bg-white text-[11px] font-bold text-black">
-        {toolCode(name)}
-      </span>
-      <span className="text-center text-[9px] leading-[11px] text-[#D4D4D8]">{name}</span>
-    </div>
-  );
-}
-
 function Img({ src, alt = "", className = "" }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
@@ -149,7 +146,7 @@ export default function PortfolioDetail({ id }) {
     overview: { ...DEFAULT_DETAIL.overview, ...(project.detail?.overview || {}) },
   };
   const { overview } = detail;
-  // Athma / Chettinad / ICP / Staar Homes / Madura Inners use the images from /public; every other project keeps its own gallery from portfolioData
+  // Athma / Chettinad / ICP / Staar Homes / Madura Inners / Kundapuram use the images from /public; every other project keeps its own gallery from portfolioData
   const gallery = getLocalGallery(project) || (Array.isArray(detail.gallery) ? detail.gallery : []);
   const [first, ...rest] = project.title.split(" ");
 
@@ -198,9 +195,25 @@ export default function PortfolioDetail({ id }) {
           </p>
 
           <div className="mt-8 flex flex-col gap-3 sm:mt-10 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
-            <Link href="/Contactus" className="group flex w-full items-center gap-2 no-underline sm:w-auto">
-              <span className={`${CIRCLE} h-[52px] w-[52px] group-hover:rotate-[-45deg]`}><Arrow size={22} /></span>
-              <span className="flex h-[52px] flex-1 items-center justify-center rounded-full border border-white/80 px-[26px] text-[17px] font-medium transition-colors group-hover:bg-white group-hover:text-black sm:flex-none sm:text-[18px]">
+            {/* Let's Connect: same design + hover as the About Us button.
+                The + circle rotates 90deg and fades yellow -> white; the pill fades white -> yellow. */}
+            <Link
+              href="/Contactus"
+              className={`group inline-flex w-full items-center no-underline sm:w-auto ${FOCUS}`}
+            >
+              <span className="grid h-[52px] w-[52px] shrink-0 place-items-center rounded-full bg-[#FEED01] transition-[transform,translate,scale,rotate,background-color] duration-300 will-change-transform group-hover:rotate-90 group-hover:bg-white">
+                <svg
+                  viewBox="0 0 24 24"
+                  fill="none"
+                  stroke="#000"
+                  strokeWidth="2"
+                  aria-hidden="true"
+                  className="h-[20px] w-[20px]"
+                >
+                  <path d="M12 4v16M4 12h16" />
+                </svg>
+              </span>
+              <span className="inline-flex h-[52px] flex-1 items-center justify-center whitespace-nowrap rounded-full bg-white px-6 text-[17px] font-medium text-black transition-colors duration-300 group-hover:bg-[#FEED01] sm:flex-none sm:text-[18px]">
                 Let’s Connect
               </span>
             </Link>
@@ -212,8 +225,8 @@ export default function PortfolioDetail({ id }) {
             </Link>
           </div>
 
-          {/* META: 2 col phone, 3 col tablet/laptop, 5 col desktop */}
-          <div className="mt-12 grid grid-cols-2 gap-x-6 gap-y-7 border-t border-white/10 pt-8 sm:mt-14 sm:grid-cols-3 sm:gap-x-8 sm:gap-y-8 sm:pt-10 lg:mt-[60px] xl:grid-cols-[1fr_1fr_1fr_1.6fr_2fr]">
+          {/* META: 2 col phone, 3 col tablet/laptop, 4 col desktop (Tools removed) */}
+          <div className="mt-12 grid grid-cols-2 gap-x-6 gap-y-7 border-t border-white/10 pt-8 sm:mt-14 sm:grid-cols-3 sm:gap-x-8 sm:gap-y-8 sm:pt-10 lg:mt-[60px] xl:grid-cols-[1fr_1fr_1fr_1.8fr]">
             <div className="min-w-0">
               <div className={LABEL}>Client</div>
               <div className={VALUE}>{project.title}</div>
@@ -229,12 +242,6 @@ export default function PortfolioDetail({ id }) {
             <div className="col-span-2 min-w-0 sm:col-span-3 xl:col-span-1">
               <div className={LABEL}>Deliverables</div>
               <div className={VALUE}>{project.deliverables}</div>
-            </div>
-            <div className="col-span-2 min-w-0 sm:col-span-3 xl:col-span-1">
-              <div className={LABEL}>Tools</div>
-              <div className="mt-3 flex flex-wrap gap-[9px] sm:mt-4">
-                {project.tools.map((t) => <ToolTile key={t} name={t} />)}
-              </div>
             </div>
           </div>
         </div>
@@ -451,32 +458,54 @@ export default function PortfolioDetail({ id }) {
         </div>
       </section>
 
-      {/* CTA */}
-      <section className="py-[clamp(64px,8vw,120px)] text-center">
+      {/* CTA: panel with the dotted background image (same as CtaBannerSection, /public/cta-bg.png) */}
+      <section className="pt-[clamp(56px,6vw,100px)] text-center">
         <div className={WRAP}>
-          <span className="inline-block rounded-full bg-[#FEED01] px-[17px] py-[7px] text-[14px] font-medium leading-5 text-black sm:text-[16px]">
-            Change starts here!
-          </span>
-          <h2 className="mx-auto mt-5 max-w-[748px] font-[family-name:var(--f-rethink)] text-[clamp(2rem,1.3rem_+_2.4vw,3.8rem)] font-bold leading-[1.1] tracking-[-0.02em] [text-wrap:balance]">
-            Build a <span className={Y}>Brand</span> Beyond the Logo.
-          </h2>
-          <p className="mx-auto mb-8 mt-5 max-w-[658px] text-[clamp(16px,14px_+_.4vw,20px)] leading-[1.7] text-[#989898] [text-wrap:pretty] sm:mb-10 sm:mt-7">
-            From the way your brand speaks to the way people experience it, let&apos;s create work that gives people something worth noticing.
-          </p>
-          <div className="mx-auto flex w-full max-w-[420px] flex-col gap-3 sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:gap-4">
-            <Link href="/Contactus" className="group flex w-full items-center gap-2 no-underline sm:w-auto">
-              <span className={`${CIRCLE} h-[52px] w-[52px] group-hover:rotate-[-45deg]`}><Arrow size={21} /></span>
-              <span className={`${BTN} h-[52px] flex-1 border-white/80 px-6 text-[16px] text-white group-hover:bg-white group-hover:text-black sm:flex-none`}>Contact Us</span>
-            </Link>
-            <a
-              href="https://wa.me/917305940914"
-              target="_blank"
-              rel="noopener noreferrer"
-              className={`${BTN} h-[52px] w-full border-[#242634] bg-white px-[30px] text-[15px] font-semibold text-[#34A853] hover:bg-[#f2f2f2] sm:w-auto ${FOCUS}`}
-            >
-              WhatsApp Us
-              <Whatsapp />
-            </a>
+          <div className="border-t border-[#272726] pb-[clamp(24px,3.2vw,60px)] pt-[clamp(24px,3.2vw,60px)]">
+            <div className="relative isolate flex min-h-[clamp(420px,110vw,520px)] items-center justify-center overflow-hidden rounded-[clamp(20px,2.4vw,40px)] bg-black px-5 py-[clamp(48px,6vw,100px)] outline outline-1 -outline-offset-1 outline-white/[.08] sm:min-h-[clamp(440px,56vw,540px)] sm:px-8 lg:min-h-[clamp(460px,42vw,640px)] 2xl:min-h-[clamp(560px,38vw,720px)]">
+              <Image
+                src="/cta-bg.png"
+                alt=""
+                fill
+                sizes="(max-width: 1760px) 100vw, 1568px"
+                className="object-cover object-center"
+                aria-hidden="true"
+                priority={false}
+              />
+
+              {/* Dark overlay keeps text readable on any image and any screen */}
+              <div aria-hidden="true" className="pointer-events-none absolute inset-0 bg-gradient-to-b from-black/55 via-black/35 to-black/60" />
+
+              {/* Soft brand glow */}
+              <div aria-hidden="true" className="pointer-events-none absolute left-1/2 top-1/2 -z-10 h-[clamp(240px,45vw,520px)] w-[clamp(240px,45vw,520px)] -translate-x-1/2 -translate-y-1/2 rounded-full bg-[#FEED01]/[.07] blur-[100px]" />
+
+              <div className="relative z-10 flex w-full flex-col items-center">
+                <span className="inline-block rounded-full bg-[#FEED01] px-[17px] py-[7px] text-[14px] font-medium leading-5 text-black sm:text-[16px]">
+                  Change starts here!
+                </span>
+                <h2 className="mx-auto mt-5 max-w-[748px] font-[family-name:var(--f-rethink)] text-[clamp(2rem,1.3rem_+_2.4vw,3.8rem)] font-bold leading-[1.1] tracking-[-0.02em] [text-wrap:balance]">
+                  Build a <span className={Y}>Brand</span> Beyond the Logo.
+                </h2>
+                <p className="mx-auto mb-8 mt-5 max-w-[658px] text-[clamp(16px,14px_+_.4vw,20px)] leading-[1.7] text-[#989898] [text-wrap:pretty] sm:mb-10 sm:mt-7">
+                  From the way your brand speaks to the way people experience it, let&apos;s create work that gives people something worth noticing.
+                </p>
+                <div className="mx-auto flex w-full max-w-[420px] flex-col gap-3 sm:max-w-none sm:flex-row sm:flex-wrap sm:items-center sm:justify-center sm:gap-4">
+                  <Link href="/Contactus" className="group flex w-full items-center gap-2 no-underline sm:w-auto">
+                    <span className={`${CIRCLE} h-[52px] w-[52px] group-hover:rotate-[-45deg]`}><Arrow size={21} /></span>
+                    <span className={`${BTN} h-[52px] flex-1 border-white/80 px-6 text-[16px] text-white group-hover:bg-white group-hover:text-black sm:flex-none`}>Contact Us</span>
+                  </Link>
+                  <a
+                    href="https://wa.me/917305940914"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`${BTN} h-[52px] w-full border-[#242634] bg-white px-[30px] text-[15px] font-semibold text-[#34A853] hover:bg-[#f2f2f2] sm:w-auto ${FOCUS}`}
+                  >
+                    WhatsApp Us
+                    <Whatsapp />
+                  </a>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>

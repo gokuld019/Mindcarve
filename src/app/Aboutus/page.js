@@ -29,7 +29,7 @@ const CONTOUR_BG = (() => {
   return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
 })();
 
-const STATS = [['15', 'Years Experience'], ['800', 'Completed Projects'], ['500', 'Brands Served'], ['500', 'Happy Clients']];
+const STATS = [['15', 'Years Experience'], ['800', 'Completed Projects'], ['500', 'Brands Served'], ['12', 'Industry Served']];
 
 /* ---------- Client logos: files inside /public/client-logos ----------
    >>> Replace these file names with your real ones. Add or remove freely. */
@@ -37,7 +37,7 @@ const CLIENT_LOGOS = [
   '1.png',
   '2.png',
   '3.png',
-  '4.png',
+  '25.png',
   '5.png',
   '6.png',
   '7.png',
@@ -223,7 +223,7 @@ const TEAM = [
   { name: 'Subashree', role: 'HR & SM Manager', image: '/team/suba.png' },
   { name: 'Vijaya Lakshmi', role: 'Junior SEO Analyst', image: '/team/viji.png' },
   { name: 'Sujitha', role: 'Visualizer', image: '/team/suji.png' },
-  
+
   { name: 'Harish', role: 'Junior Developer', image: '/team/Harry.png' },
   { name: 'Vasanth', role: 'Senior Developer', image: '/team/vasanth.jpg' },
   { name: 'Gokul', role: 'Senior Developer', image: '/team/Gokul.jpg' },
@@ -261,6 +261,8 @@ const FAQS = [
 /* ---------- shared Tailwind class strings ---------- */
 const W = 'mx-auto max-w-[1728px] px-[clamp(16px,4.6vw,80px)]';
 const Y = 'text-[#FEED01]';
+/* yellow gradient text (used by "Mind" and "Next Chapter") */
+const GRAD = 'bg-[linear-gradient(90deg,#FFE600,#F0B90B)] bg-clip-text text-transparent';
 const SEC = 'py-[clamp(48px,7vw,80px)]';
 const RULE = 'border-t-[1.3px] border-[#272726]';
 const HFONT = 'font-[family-name:var(--font-rethink)] font-normal';
@@ -334,7 +336,7 @@ export default function Page() {
       >
         <div className={W}>
           <h2 className={`${HFONT} text-center text-[clamp(32px,4.4vw,76px)] leading-[1.2] tracking-[-0.01em]`}>
-            Your <b className={Y}>Next Chapter</b> Needs Its{' '}
+            Your <b className={GRAD}>Next Chapter</b> Needs Its{' '}
             <br className="max-[640px]:hidden" />
             Own Language
           </h2>
@@ -346,7 +348,7 @@ export default function Page() {
           <div className="relative mx-auto aspect-[4/5] max-w-[1382px] overflow-hidden rounded-[clamp(18px,2vw,32px)] ring-1 ring-inset ring-white/10 sm:aspect-[16/9] lg:aspect-[1382/669]">
             <Image
               className="h-full w-full object-cover"
-              src="/FamilyMc.png"
+              src="/updatefamily.png"
               alt=""
               fill
               sizes="(max-width: 1728px) 100vw, 1382px"
@@ -499,13 +501,13 @@ export default function Page() {
       >
         <div className={`${W} text-center`}>
           <div className="mb-4 text-[13px] font-semibold tracking-[0.08em] sm:mb-6 sm:text-[16px]">MEET OUR LEADERSHIP</div>
-         <h2 className={H}>
-  Master{' '}
-  <b className="bg-[linear-gradient(90deg,#FFE600,#F0B90B)] bg-clip-text text-transparent">Mind</b>{' '}
-  Beyond{' '}
-  <br className="max-[640px]:hidden" />
-  MindCarve
-</h2>
+          <h2 className={H}>
+            Master{' '}
+            <b className={GRAD}>Mind</b>{' '}
+            Beyond{' '}
+            <br className="max-[640px]:hidden" />
+            MindCarve
+          </h2>
           <div className="mt-[clamp(28px,4vw,64px)] grid grid-cols-1 overflow-hidden rounded-[clamp(20px,2vw,24px)] bg-black text-left text-white lg:min-h-[735px] lg:grid-cols-2">
             <div className="flex flex-col justify-center gap-[clamp(28px,4vw,76px)] px-[clamp(20px,7.5vw,118px)] py-[clamp(28px,7.5vw,134px)]">
               <div>
@@ -564,14 +566,16 @@ export default function Page() {
                   className="relative aspect-[324/298] overflow-hidden rounded-[clamp(18px,2.2vw,30px)] bg-white bg-cover bg-center"
                   style={{ backgroundImage: CONTOUR_BG }}
                 >
-                  {/* photo box: fills the whole card, so only the photo's own small headroom shows; flush with the bottom edge */}
-                  <div className="absolute inset-0">
+                  {/* photo box: extends 2px past the bottom edge and the image is scaled slightly
+                      from its bottom, so no white line / gap shows under the person.
+                      The card's overflow-hidden clips the extra. */}
+                  <div className="absolute inset-x-0 top-0 -bottom-[2px]">
                     <Image
                       src={image}
                       alt={name}
                       fill
                       sizes="(max-width: 520px) 68vw, 399px"
-                      className="object-contain object-bottom"
+                      className="origin-bottom scale-[1.04] object-contain object-bottom"
                     />
                   </div>
                 </div>

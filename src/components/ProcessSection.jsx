@@ -20,21 +20,28 @@ const BASE_H = 534;
 const pctX = (px) => `${((px / BASE_W) * 100).toFixed(2)}%`;
 const pctY = (px) => `${((px / BASE_H) * 100).toFixed(2)}%`;
 
-/* Stack positions: 0 = front card, 1-3 = fanned cards behind it */
+/* Scattered "pile of cards" look.
+   Cards pivot around their centre and alternate right (+) / left (-), so corners
+   peek out on every side of the front card. All cards are fully opaque so the
+   marquee words never show through; "dim" darkens the cards further back.
+   Stack positions: 0 = front card, 1-5 = cards behind it.
+   Spread wider: raise the rotate values. Tighter: lower them. */
 const STACK = [
   { rotate: 0, x: 0, y: 0, scale: 1, z: 50, opacity: 1, dim: 0, shadow: "0 40px 80px rgba(0,0,0,0.7)" },
-  { rotate: 6, x: 26, y: -10, scale: 0.98, z: 40, opacity: 0.92, dim: 0.18, shadow: "0 28px 60px rgba(0,0,0,0.6)" },
-  { rotate: 12, x: 50, y: -18, scale: 0.96, z: 30, opacity: 0.75, dim: 0.34, shadow: "0 20px 44px rgba(0,0,0,0.5)" },
-  { rotate: 18, x: 72, y: -26, scale: 0.94, z: 20, opacity: 0.5, dim: 0.5, shadow: "0 14px 30px rgba(0,0,0,0.4)" },
+  { rotate: 6, x: 6, y: 4, scale: 1, z: 40, opacity: 1, dim: 0.2, shadow: "0 28px 60px rgba(0,0,0,0.6)" },
+  { rotate: -7, x: -6, y: 6, scale: 1, z: 30, opacity: 1, dim: 0.35, shadow: "0 22px 48px rgba(0,0,0,0.55)" },
+  { rotate: 13, x: 10, y: 8, scale: 1, z: 20, opacity: 1, dim: 0.5, shadow: "0 18px 40px rgba(0,0,0,0.5)" },
+  { rotate: -14, x: -10, y: 10, scale: 1, z: 15, opacity: 1, dim: 0.62, shadow: "0 14px 32px rgba(0,0,0,0.45)" },
+  { rotate: 20, x: 14, y: 12, scale: 1, z: 10, opacity: 1, dim: 0.72, shadow: "0 12px 28px rgba(0,0,0,0.4)" },
 ];
 /* The card that just left the front: flicks out to the left and fades */
 const LEAVING = { rotate: -16, x: -150, y: 30, scale: 0.94, z: 60, opacity: 0, dim: 0, shadow: "0 10px 24px rgba(0,0,0,0.3)" };
 /* Cards waiting at the back of the deck (invisible) */
-const HIDDEN = { rotate: 22, x: 86, y: -32, scale: 0.92, z: 5, opacity: 0, dim: 0.6, shadow: "0 10px 24px rgba(0,0,0,0.3)" };
+const HIDDEN = { rotate: -20, x: -14, y: 14, scale: 1, z: 5, opacity: 0, dim: 0.75, shadow: "0 10px 24px rgba(0,0,0,0.3)" };
 
 function getCardState(offset, total) {
   if (total > 1 && offset === total - 1) return { ...LEAVING, kind: "leaving" };
-  if (offset <= 3) return { ...STACK[offset], kind: "stack" };
+  if (offset < STACK.length) return { ...STACK[offset], kind: "stack" };
   return { ...HIDDEN, kind: "hidden" };
 }
 
@@ -257,8 +264,7 @@ export default function ProcessSection() {
 
         {/* Stacked card deck */}
         <div className="relative z-10 flex flex-col items-center">
-          {/* The fan leans to the right, so nudge the deck left to keep it optically centred */}
-          <div className="-translate-x-[3%]">
+          <div>
             <div
               ref={deckRef}
               role="button"
@@ -308,7 +314,7 @@ export default function ProcessSection() {
                     aria-hidden={!isFront}
                     style={{
                       transform,
-                      transformOrigin: "50% 85%",
+                      transformOrigin: "50% 50%",
                       zIndex: s.z, // intentionally not transitioned so stacking never pops mid-move
                       opacity: isDragged ? Math.max(0.5, 1 - Math.abs(dragX) / 700) : s.opacity,
                       transition,
@@ -410,7 +416,9 @@ export default function ProcessSection() {
             </div>
           </div>
 
-          {/* Step selector with autoplay progress (each dot has a 32px tap area) */}
+          {/* Step selector with autoplay progress.
+              FIX: every dot button is now at least 40 x 40px (was 18 x 32px for the small dots),
+              so it is easy to tap on phones. The visible dot itself is unchanged in size. */}
           <div className="mt-[clamp(20px,3vw,40px)] flex items-center">
             {PROCESS_CARDS.map((card, idx) => {
               const active = idx === activeIndex;
@@ -421,7 +429,7 @@ export default function ProcessSection() {
                   onClick={() => setActiveIndex(idx)}
                   aria-label={`Show ${card.title}`}
                   aria-current={active ? "true" : undefined}
-                  className="group flex h-8 items-center justify-center px-1 focus-visible:outline-none"
+                  className="group flex h-10 min-w-10 items-center justify-center px-1.5 focus-visible:outline-none"
                 >
                   <span
                     className={`relative block h-2.5 overflow-hidden rounded-full transition-all duration-500 group-focus-visible:outline group-focus-visible:outline-2 group-focus-visible:outline-offset-2 group-focus-visible:outline-[#FEED01] ${

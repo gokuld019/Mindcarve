@@ -48,7 +48,7 @@ export const PROJECTS = [
       ],
     },
   },
-   {
+  {
     id: "chettinad-cement",
     title: "Chettinad Cement",
     badge: "Brand System & Collateral",
@@ -87,7 +87,7 @@ export const PROJECTS = [
     tools: ["Vs Code", "Photoshop", "Illustrator"],
     tags: ["Branding", "Website Design", "Printing"],
     image: "/Clients/Staar-Homes.png",
-    
+
     // ---- UPDATED STAAR HOMES TEMPLATE ----
     detail: {
       overview: {
@@ -98,7 +98,7 @@ export const PROJECTS = [
         image: "/Staar-homes.png", // Big image path (update this)
       },
       gallery: [
-         "/Staar-Homes/Staar-Homes1.png", // Added your specific image here
+        "/Staar-Homes/Staar-Homes1.webp", // Added your specific image here
       ],
     },
   },
@@ -114,7 +114,7 @@ export const PROJECTS = [
     tools: ["Photoshop", "Illustrator", "CorelDraw"],
     tags: ["Branding", "Printing"],
     image: "/Clients/Madura-inners.png",
-    
+
     // ---- UPDATED MADHURA INNERS TEMPLATE ----
     detail: {
       overview: {
@@ -129,7 +129,7 @@ export const PROJECTS = [
       ],
     },
   },
-   {
+  {
     id: "icp-mascrete",
     title: "ICP Mascrete",
     badge: "Industrial Brand Identity",
@@ -154,6 +154,36 @@ export const PROJECTS = [
       gallery: [
         "/Icp/Icp1.png", // Added your specific image here
       ],
+    },
+  },
+
+  // ---- NEW: KUNDAPURAM ----
+  // Edit industry / duration / deliverables / texts below to match the real project.
+  {
+    id: "kundapuram",
+    title: "Kundapuram",
+    badge: "Brand Identity & Collateral",
+    text: "Designing an Identity With Character",
+    description: "A distinctive brand identity and creative collateral crafted for Kundapuram.",
+    industry: "Branding",
+    duration: "4 weeks",
+    deliverables: "Branding, Printing",
+    tools: ["Photoshop", "Illustrator", "CorelDraw"],
+    tags: ["Branding", "Printing"],
+    // Card thumbnail on /Portfolio. Uses the big image for now;
+    // later you can drop a dedicated one in public/Clients/ and change this path.
+    image: "/Kundapuram.png",
+
+    detail: {
+      overview: {
+        eyebrow: "Brand Identity",
+        title: "A Brand Built to Be Remembered",
+        description:
+          "A cohesive brand identity and collateral set that gives Kundapuram a confident, recognisable presence. We focused on a strong visual language, consistent typography and thoughtfully designed touchpoints across print and digital.",
+        image: "/Kundapuram.png", // big image (public/Kundapuram.png)
+      },
+      // Gallery images are defined in PortfolioDetail.jsx (KUNDAPURAM_GALLERY)
+      gallery: [],
     },
   },
 ];

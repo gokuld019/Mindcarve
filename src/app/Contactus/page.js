@@ -66,6 +66,20 @@ const ArrowUpRight = ({ className = "h-5 w-5", color = "#FEED01" }) => (
   </svg>
 );
 
+const PlusIcon = ({ className = "h-6 w-6", color = "#FEED01" }) => (
+  <svg
+    viewBox="0 0 24 24"
+    fill="none"
+    stroke={color}
+    strokeWidth="2.2"
+    strokeLinecap="round"
+    className={className}
+    aria-hidden="true"
+  >
+    <path d="M12 5v14M5 12h14" />
+  </svg>
+);
+
 /* ------------------------------------------------------------------ */
 /* Contact form card                                                   */
 /* ------------------------------------------------------------------ */
@@ -108,7 +122,7 @@ function ContactForm() {
     setStatus("sending");
     try {
       // TODO: replace with your real endpoint
-      const res = await fetch("/api/contact", {
+      const res = await fetch("/api/contactus", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(form),
@@ -156,7 +170,7 @@ function ContactForm() {
               className={inputBase}
             />
           </Field>
-          <Field label="Email Id" required>
+          <Field label="E-Mail Id" required>
             <input
               type="email"
               name="email"
@@ -263,15 +277,16 @@ function ContactForm() {
             protected by reCAPTCHA
           </span>
           <span className="ml-auto border-l border-[#E5E7EB] bg-white px-3 py-2">
-            <svg viewBox="0 0 24 24" className="h-6 w-6" fill="#303030" aria-hidden="true">
-              <path d="M12 1L4 5v6c0 5 3.4 9.7 8 11 4.6-1.3 8-6 8-11V5l-8-4z" />
+            <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="#303030" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+              <path d="M20 12a8 8 0 01-14 5.3M4 12a8 8 0 0114-5.3" />
+              <path d="M18 3v4h-4M6 21v-4h4" />
             </svg>
           </span>
         </div>
 
         <div className="mt-2 flex items-center gap-2">
           <span className="grid h-[56px] w-[56px] shrink-0 place-items-center rounded-full border border-white bg-black shadow-sm sm:h-[69px] sm:w-[69px]">
-            <ArrowUpRight className="h-5 w-5 sm:h-6 sm:w-6" />
+            <PlusIcon className="h-6 w-6 sm:h-7 sm:w-7" />
           </span>
           <button
             type="submit"
@@ -320,10 +335,7 @@ function GetInTouch() {
         <div className="grid grid-cols-1 justify-between gap-[clamp(32px,4vw,80px)] min-[1181px]:grid-cols-[minmax(0,548fr)_minmax(0,936fr)]">
           {/* Left column */}
           <div className="flex min-w-0 flex-col">
-            <span className="font-outfit text-[clamp(15px,0.3vw+14px,18px)] font-semibold uppercase leading-[1.15] text-[#FFE600]">
-              Connect Directly
-            </span>
-            <h1 className="mt-4 font-rethink text-[clamp(34px,2.2vw+22px,60px)] font-bold capitalize leading-[1.03] text-white sm:mt-6">
+            <h1 className="font-rethink text-[clamp(34px,2.2vw+22px,60px)] font-bold capitalize leading-[1.03] text-white">
               Let&apos;s Get In Touch
             </h1>
             <p className="mt-4 max-w-[548px] font-outfit text-[clamp(16px,0.4vw+14px,20px)] leading-[1.43] text-[#9CA3AF] sm:mt-6">

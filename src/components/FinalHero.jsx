@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef } from "react";
+import Link from "next/link";
 
 const DRAG_WORD = "Carving Brands";
 
@@ -468,6 +469,37 @@ export default function FinalHero({ settled }) {
           : "pointer-events-none invisible translate-y-6 opacity-0 [transition:opacity_1s_ease,transform_1.2s_cubic-bezier(0.2,0.8,0.2,1),visibility_0s_1s]"
       }`}
     >
+      {/*
+        Clean outline filter for the slot left behind when a letter is dragged.
+        It dilates the letter by 1px, subtracts the letter itself, and fills the ring
+        yellow, so only the outer edge is drawn (no doubled inner lines).
+        Thicker line: raise radius (1 -> 1.5). Dimmer line: lower flood-opacity.
+      */}
+      <svg
+        width="0"
+        height="0"
+        aria-hidden="true"
+        focusable="false"
+        className="pointer-events-none absolute"
+      >
+        <filter id="c-outline" colorInterpolationFilters="sRGB">
+          <feMorphology
+            in="SourceAlpha"
+            operator="dilate"
+            radius="1"
+            result="grown"
+          />
+          <feComposite
+            in="grown"
+            in2="SourceAlpha"
+            operator="out"
+            result="ring"
+          />
+          <feFlood floodColor="#FEED01" floodOpacity="0.9" result="paint" />
+          <feComposite in="paint" in2="ring" operator="in" />
+        </filter>
+      </svg>
+
       <h2
         aria-label="Carving Brands That People Believe In"
         className="font-bold leading-none"
@@ -485,9 +517,11 @@ export default function FinalHero({ settled }) {
                 key={idx}
                 className="dragL relative inline-block [&.away_.c-out]:opacity-100 [&.away_.c-sol]:invisible"
               >
+                {/* Solid glyph run through the c-outline filter, which keeps
+                    only a clean outer line. */}
                 <span
                   aria-hidden="true"
-                  className="c-out pointer-events-none absolute left-0 top-0 text-transparent opacity-0 transition-opacity duration-[180ms] ease-in-out [-webkit-text-stroke:1.5px_#FEED01]"
+                  className="c-out pointer-events-none absolute left-0 top-0 text-[#FEED01] opacity-0 transition-opacity duration-[180ms] ease-in-out [filter:url(#c-outline)]"
                 >
                   {ch}
                 </span>
@@ -508,27 +542,28 @@ export default function FinalHero({ settled }) {
         </span>
       </h2>
 
-      <a
-  href="#contact"
-  tabIndex={settled ? undefined : -1}
-  className="group mt-[clamp(36px,4.5vw,78px)] flex items-center"
->
-  <span className="grid h-[clamp(44px,3vw,52px)] w-[clamp(44px,3vw,52px)] place-items-center rounded-full bg-[#FEED01] transition-transform duration-300 group-hover:rotate-90">
-    <svg
-      viewBox="0 0 22 22"
-      fill="none"
-      stroke="#000"
-      strokeWidth="1.6"
-      aria-hidden="true"
-      className="h-[22px] w-[22px]"
-    >
-      <path d="M11 3v16M3 11h16" />
-    </svg>
-  </span>
-  <span className="flex h-[clamp(34px,2.4vw,42px)] items-center rounded-full bg-white px-5 text-[clamp(14px,1vw,17px)] font-medium text-black transition-colors duration-[250ms] group-hover:bg-[#FEED01]">
-    Start your Project
-  </span>
-</a>
+      {/* FIX: was <a href="#contact"> (went nowhere / 404). Now a Next.js Link to the real contact page. */}
+      <Link
+        href="/Contactus"
+        tabIndex={settled ? undefined : -1}
+        className="group mt-[clamp(36px,4.5vw,78px)] flex items-center"
+      >
+        <span className="grid h-[clamp(44px,3vw,52px)] w-[clamp(44px,3vw,52px)] place-items-center rounded-full bg-[#FEED01] transition-transform duration-300 group-hover:rotate-90">
+          <svg
+            viewBox="0 0 22 22"
+            fill="none"
+            stroke="#000"
+            strokeWidth="1.6"
+            aria-hidden="true"
+            className="h-[22px] w-[22px]"
+          >
+            <path d="M11 3v16M3 11h16" />
+          </svg>
+        </span>
+        <span className="flex h-[clamp(34px,2.4vw,42px)] items-center rounded-full bg-white px-5 text-[clamp(14px,1vw,17px)] font-medium text-black transition-colors duration-[250ms] group-hover:bg-[#FEED01]">
+          Start your Project
+        </span>
+      </Link>
     </div>
   );
 }

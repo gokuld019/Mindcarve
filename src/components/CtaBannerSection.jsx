@@ -53,9 +53,10 @@ export default function CtaBannerSection() {
 
             {/* Action buttons: stacked and full width on phones, side by side from 640px */}
             <div className="mt-8 flex w-full flex-col items-center gap-3 sm:mt-10 sm:w-auto sm:flex-row sm:justify-center sm:gap-4 xl:mt-12">
+              {/* CHANGED: gap-1 -> gap-0 (no space between the + circle and the pill) */}
               <Link
                 href="/Contactus"
-                className={`group inline-flex w-full max-w-[340px] items-center justify-center gap-1 no-underline sm:w-auto sm:max-w-none ${FOCUS}`}
+                className={`group inline-flex w-full max-w-[340px] items-center justify-center gap-0 no-underline sm:w-auto sm:max-w-none ${FOCUS}`}
               >
                 <span className="grid h-[48px] w-[48px] shrink-0 place-items-center rounded-full bg-[#FEED01] transition-transform duration-300 will-change-transform group-hover:rotate-90 xl:h-[50px] xl:w-[50px]">
                   <svg

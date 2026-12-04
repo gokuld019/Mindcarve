@@ -63,9 +63,7 @@ function pageList(current, total) {
 const WRAP = "mx-auto w-full max-w-[1680px] px-4 sm:px-6 md:px-10 lg:px-12 min-[1440px]:px-16 min-[1700px]:px-20";
 const Y = "text-[#FEED01]";
 const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[#FEED01]";
-const CIRCLE = "flex shrink-0 items-center justify-center rounded-full bg-[#FEED01] transition-transform duration-300";
 const BTN = "inline-flex items-center justify-center gap-[10px] whitespace-nowrap rounded-full border font-medium no-underline transition-colors duration-200";
-const BTN_OUTLINE = `${BTN} border-white/80 bg-transparent text-white hover:border-white hover:bg-white hover:text-black`;
 
 export default function PortfolioPage() {
   const [page, setPage] = useState(1);
@@ -137,14 +135,30 @@ export default function PortfolioPage() {
                 </h2>
                 <p className="mb-5 text-[clamp(15px,14px_+_.25vw,18px)] leading-[1.65] text-[#A3A3A3] [text-wrap:pretty] sm:mb-6">{p.text}</p>
 
-                <div className="flex items-center gap-2">
-                  <Link href={`/Portfolio/${p.id}`} aria-hidden="true" tabIndex={-1} className={`${CIRCLE} h-11 w-11 group-hover:rotate-[-45deg] sm:h-[45px] sm:w-[45px]`}>
-                    <Arrow size={20} />
-                  </Link>
-                  <Link href={`/Portfolio/${p.id}`} className={`${BTN_OUTLINE} h-11 px-5 text-[14.5px] sm:h-[45px] sm:px-[21px] sm:text-[15px]`}>
+                {/* Explore Our Work: same design + hover as the About Us button.
+                    Named group (group/btn) so it reacts to hovering the button itself,
+                    not the whole card. The + circle rotates 90deg and fades yellow -> white;
+                    the pill fades white -> yellow. */}
+                <Link
+                  href={`/Portfolio/${p.id}`}
+                  className={`group/btn inline-flex items-center no-underline ${FOCUS}`}
+                >
+                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#FEED01] transition-[transform,translate,scale,rotate,background-color] duration-300 will-change-transform group-hover/btn:rotate-90 group-hover/btn:bg-white sm:h-[45px] sm:w-[45px]">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="#000"
+                      strokeWidth="2"
+                      aria-hidden="true"
+                      className="h-[18px] w-[18px]"
+                    >
+                      <path d="M12 4v16M4 12h16" />
+                    </svg>
+                  </span>
+                  <span className="inline-flex h-11 items-center whitespace-nowrap rounded-full bg-white px-5 text-[14.5px] font-medium text-black transition-colors duration-300 group-hover/btn:bg-[#FEED01] sm:h-[45px] sm:px-[21px] sm:text-[15px]">
                     Explore Our Work
-                  </Link>
-                </div>
+                  </span>
+                </Link>
               </article>
             ))}
           </div>
@@ -216,16 +230,22 @@ export default function PortfolioPage() {
                   Explore our latest works and real project success stories.
                 </p>
               </div>
-              <div className="flex w-full items-center gap-2 lg:w-auto">
-                <span className={`${CIRCLE} h-[52px] w-[52px] lg:h-16 lg:w-16`}><Download /></span>
-                <a
-                  href={PORTFOLIO_PDF}
-                  download
-                  className={`${BTN} h-[52px] min-w-0 flex-1 border-white bg-white px-5 text-[17px] text-black hover:bg-[#FEED01] hover:border-[#FEED01] lg:h-16 lg:flex-none lg:px-[31px] lg:text-[clamp(18px,1.25vw,21.5px)]`}
-                >
+
+              {/* Download Portfolio: same design + hover as the About Us button.
+                  The circle fades yellow -> white (download icon stays upright);
+                  the pill fades white -> yellow. */}
+              <a
+                href={PORTFOLIO_PDF}
+                download
+                className={`group/btn flex w-full items-center no-underline lg:inline-flex lg:w-auto ${FOCUS}`}
+              >
+                <span className="grid h-[52px] w-[52px] shrink-0 place-items-center rounded-full bg-[#FEED01] transition-colors duration-300 group-hover/btn:bg-white lg:h-16 lg:w-16">
+                  <Download />
+                </span>
+                <span className="inline-flex h-[52px] min-w-0 flex-1 items-center justify-center whitespace-nowrap rounded-full bg-white px-5 text-[17px] font-medium text-black transition-colors duration-300 group-hover/btn:bg-[#FEED01] lg:h-16 lg:flex-none lg:px-[31px] lg:text-[clamp(18px,1.25vw,21.5px)]">
                   Download Portfolio
-                </a>
-              </div>
+                </span>
+              </a>
             </div>
           </div>
         </div>
@@ -261,10 +281,29 @@ export default function PortfolioPage() {
               </p>
 
               <div className="mt-8 flex w-full max-w-[420px] flex-col gap-3 sm:mt-12 sm:w-auto sm:max-w-none sm:flex-row sm:items-center sm:justify-center sm:gap-4">
-                <div className="flex w-full items-center gap-2 sm:w-auto">
-                  <span className={`${CIRCLE} h-[52px] w-[52px]`}><Arrow size={21} /></span>
-                  <Link href="/Contactus" className={`${BTN_OUTLINE} h-[52px] flex-1 px-6 text-[16px] sm:flex-none`}>Contact Us</Link>
-                </div>
+                {/* Contact Us: same design + hover as the About Us button.
+                    The + circle rotates 90deg and fades yellow -> white; the pill fades white -> yellow. */}
+                <Link
+                  href="/Contactus"
+                  className={`group/btn flex w-full items-center no-underline sm:inline-flex sm:w-auto ${FOCUS}`}
+                >
+                  <span className="grid h-[52px] w-[52px] shrink-0 place-items-center rounded-full bg-[#FEED01] transition-[transform,translate,scale,rotate,background-color] duration-300 will-change-transform group-hover/btn:rotate-90 group-hover/btn:bg-white">
+                    <svg
+                      viewBox="0 0 24 24"
+                      fill="none"
+                      stroke="#000"
+                      strokeWidth="2"
+                      aria-hidden="true"
+                      className="h-[20px] w-[20px]"
+                    >
+                      <path d="M12 4v16M4 12h16" />
+                    </svg>
+                  </span>
+                  <span className="inline-flex h-[52px] flex-1 items-center justify-center whitespace-nowrap rounded-full bg-white px-6 text-[16px] font-medium text-black transition-colors duration-300 group-hover/btn:bg-[#FEED01] sm:flex-none">
+                    Contact Us
+                  </span>
+                </Link>
+
                 <a
                   href="https://wa.me/917305940914"
                   target="_blank"

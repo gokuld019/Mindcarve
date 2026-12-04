@@ -123,6 +123,27 @@ function pageList(current, total) {
   return out;
 }
 
+/* ---------- About Us button (exact copy of "Discover Our Story") ----------
+   yellow + circle: rotates 90deg and fades yellow -> white on hover
+   white pill: fades white -> yellow on hover */
+function AboutBtn({ href, as: Tag = "a", className = "", children }) {
+  return (
+    <Tag
+      href={href}
+      className={`group inline-flex items-center no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FEED01] ${className}`}
+    >
+      <span className="grid h-[44px] w-[44px] shrink-0 place-items-center rounded-full bg-[#FEED01] transition-[transform,translate,scale,rotate,background-color] duration-300 will-change-transform group-hover:rotate-90 group-hover:bg-white xl:h-[46px] xl:w-[46px]">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#000" strokeWidth="2" aria-hidden="true" className="h-[18px] w-[18px]">
+          <path d="M12 4v16M4 12h16" />
+        </svg>
+      </span>
+      <span className="inline-flex h-[44px] items-center whitespace-nowrap rounded-full bg-white px-5 text-[14px] font-medium text-black transition-colors duration-300 group-hover:bg-[#FEED01] sm:text-[15px] xl:h-[46px] xl:px-6 xl:text-[16px]">
+        {children}
+      </span>
+    </Tag>
+  );
+}
+
 /* ---------- shared Tailwind class strings ---------- */
 const WRAP = "mx-auto max-w-[1728px] px-20 max-[1100px]:px-8 max-[640px]:px-4";
 const Y = "text-[#FEED01]";
@@ -194,14 +215,9 @@ export default function BlogPage() {
             Explore expert insights, creative strategies, and the latest digital trends to help your business build stronger brands and grow online.
           </p>
 
-          <a href="#articles" className="mt-[27px] inline-flex items-center gap-2 no-underline">
-            <span className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full bg-[#FEED01] shadow-[0_1.3px_2.6px_rgba(0,0,0,.05)]">
-              <Arrow size={22} />
-            </span>
-            <span className="inline-flex h-[52px] items-center rounded-full px-[26px] text-[18px] font-medium leading-none text-white outline outline-1 -outline-offset-1 outline-white">
-              Discover More
-            </span>
-          </a>
+          <AboutBtn href="#articles" className="mt-[27px]">
+            Discover More
+          </AboutBtn>
 
           {/* Featured article */}
           <article className="relative mt-[clamp(60px,7.2vw,125px)] flex min-h-[720px] flex-col justify-between overflow-hidden rounded-[18px] p-[52px] max-[1100px]:min-h-[620px] max-[1100px]:p-8 max-[640px]:min-h-[560px] max-[640px]:p-5">
@@ -250,14 +266,9 @@ export default function BlogPage() {
                   <span>{FEATURED.published}</span>
                 </div>
 
-                <Link href={`/blogs/${FEATURED.slug}`} className="flex items-center gap-2 no-underline">
-                  <span className="flex h-[52px] w-[52px] shrink-0 items-center justify-center rounded-full bg-white shadow-[0_1.3px_2.6px_rgba(0,0,0,.05)]">
-                    <Arrow size={22} />
-                  </span>
-                  <span className="inline-flex h-[52px] items-center rounded-full bg-[#FEED01] px-[26px] text-[18px] font-medium leading-none text-black shadow-[0_1.3px_2.6px_rgba(0,0,0,.05)]">
-                    Read Full Article
-                  </span>
-                </Link>
+                <AboutBtn as={Link} href={`/blogs/${FEATURED.slug}`}>
+                  Read Full Article
+                </AboutBtn>
               </div>
             </div>
           </article>

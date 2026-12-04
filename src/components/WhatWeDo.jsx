@@ -72,11 +72,14 @@ export default function WhatWeDo({
         })}
       </ol>
 
+      {/* CHANGED: the + circle keeps its smooth 90deg rotation AND fades
+          yellow -> white on hover. The pill fades white -> yellow.
+          All transitions run at 300ms. */}
       <Link
         href="/contact"
         className="group mt-[clamp(24px,3vw,50px)] flex w-fit items-center no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FEED01]"
       >
-        <span className="grid h-[52px] w-[52px] shrink-0 place-items-center rounded-full bg-[#FEED01] transition-transform duration-300 will-change-transform group-hover:rotate-90 sm:h-[56px] sm:w-[56px] min-[1101px]:h-[60px] min-[1101px]:w-[60px]">
+        <span className="grid h-[52px] w-[52px] shrink-0 place-items-center rounded-full bg-[#FEED01] transition-[transform,translate,scale,rotate,background-color] duration-300 will-change-transform group-hover:rotate-90 group-hover:bg-white sm:h-[56px] sm:w-[56px] min-[1101px]:h-[60px] min-[1101px]:w-[60px]">
           <svg
             viewBox="0 0 22 22"
             fill="none"
@@ -88,7 +91,7 @@ export default function WhatWeDo({
             <path d="M11 3v16M3 11h16" />
           </svg>
         </span>
-        <span className="flex h-[46px] items-center whitespace-nowrap rounded-full bg-white px-4 text-[15px] font-medium text-black sm:h-[50px] sm:px-[18px] sm:text-[16px] min-[1101px]:h-[54px] min-[1101px]:text-[17px]">
+        <span className="flex h-[46px] items-center whitespace-nowrap rounded-full bg-white px-4 text-[15px] font-medium text-black transition-colors duration-300 group-hover:bg-[#FEED01] sm:h-[50px] sm:px-[18px] sm:text-[16px] min-[1101px]:h-[54px] min-[1101px]:text-[17px]">
           Start your Project
         </span>
       </Link>

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Outfit, Rethink_Sans, Plus_Jakarta_Sans, Space_Grotesk } from "next/font/google";
 
 const outfit = Outfit({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--f-outfit" });
@@ -28,10 +28,10 @@ const FEATURES = [
 ];
 
 const STATS = [
-  { value: "800", label: "Projects Delivered", text: "Taking ideas beyond the drawing board and bringing them to life." },
-  { value: "15", label: "Years of Excellence", text: "Combining creative instinct, experience and fresh thinking in every project." },
-  { value: "500", label: "Esteemed Clients", text: "Building strong creative relationships through ideas that make a difference." },
-  { value: "10", label: "Industries Served", text: "Bringing diverse businesses to life with distinct creative perspectives." },
+  { value: "14", label: "Years Experience" },
+  { value: "800", label: "Completed Projects" },
+  { value: "500", label: "Brands Served" },
+  { value: "500", label: "Happy Clients" },
 ];
 
 const PERKS = [
@@ -57,30 +57,8 @@ const ICONS = {
     </>
   ),
   trend: <path d="M3 17l6-6 4 4 8-8M15 7h6v6" />,
-  user: (
-    <>
-      <circle cx="12" cy="8" r="4" />
-      <path d="M4 21c0-4 3.5-7 8-7s8 3 8 7" />
-    </>
-  ),
-  mail: (
-    <>
-      <rect x="3" y="5" width="18" height="14" rx="2" />
-      <path d="M3 7l9 6 9-6" />
-    </>
-  ),
-  phone: <path d="M5 4h4l2 5-2.5 1.5a11 11 0 005 5L15 13l5 2v4a2 2 0 01-2 2A16 16 0 013 6a2 2 0 012-2z" />,
-  briefcase: (
-    <>
-      <rect x="3" y="7" width="18" height="13" rx="2" />
-      <path d="M9 7V5a2 2 0 012-2h2a2 2 0 012 2v2M3 13h18" />
-    </>
-  ),
-  upload: <path d="M12 16V4m0 0L7 9m5-5l5 5M4 20h16" />,
-  send: <path d="M21 3L10 14M21 3l-7 18-4-7-7-4z" />,
   arrow: <path d="M5 12h14m0 0l-6-6m6 6l-6 6" />,
-  message: <path d="M4 5h16v11H9l-5 4z" />,
-  chevron: <path d="M6 9l6 6 6-6" />,
+  upload: <path d="M12 16V4m0 0L7 9m5-5l5 5M4 20h16" />,
   plus: <path d="M12 5v14M5 12h14" />,
   rocket: <path d="M5 19c0-3 2-5 4-6m-1 3l-3 1m8-10c2-3 5-4 8-4 0 3-1 6-4 8l-4-4zm-3 7l-2-2" />,
 };
@@ -104,45 +82,104 @@ function Icon({ name, size = 22, color = "#000", sw = 2, className }) {
   );
 }
 
+/* Contact-page icons (used by the form) */
+const Chevron = ({ className = "h-4 w-4" }) => (
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className={className} aria-hidden="true">
+    <path d="M6 9l6 6 6-6" />
+  </svg>
+);
+
 /* ============================================================
-   Responsive system (mobile-first Tailwind, fluid clamp() sizes)
+   Layout
    ------------------------------------------------------------
-   Phones     < 640     : 1 column, 4:3 images, stacked full-width buttons
-   Tablets    640-1023  : 2-col stats, 16:9 images, 3 feature cards in a row
-   Laptops    1024-1279 : photo + stats side by side, 16:9 hero image
-   Desktops   1280+     : 16:7 hero image, 2-col apply section, max 1760px
-   (clamp() uses `_` for spaces so Tailwind v3 and v4 both parse it)
+   WRAP is the SAME container used by AboutSection / ContactPage:
+   max-w-[1728px] + px-[clamp(16px,4.6vw,80px)]
+   so the left edge lines up exactly with the navbar logo.
    ============================================================ */
 const RT = "font-[family-name:var(--f-rethink)]";
 const JK = "font-[family-name:var(--f-jakarta)]";
 const GR = "font-[family-name:var(--f-grotesk)]";
+const OF = "font-[family-name:var(--f-outfit)]";
 
-const WRAP = "mx-auto w-full max-w-[1760px] px-4 sm:px-6 md:px-10 lg:px-12 min-[1440px]:px-16 min-[1700px]:px-20";
+const WRAP = "mx-auto w-full max-w-[1728px] px-[clamp(16px,4.6vw,80px)]";
 const Y = "text-[#FEED01]";
 const DIVIDER = "m-0 border-0 border-t border-[#272726]";
-const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[#FEED01]";
 
-// thin inner outline (works on top of images, unlike an inset ring)
 const OUT13 = "outline outline-1 -outline-offset-1";
 const CIRCLE = "flex shrink-0 items-center justify-center rounded-full transition-transform duration-300";
-const BTN = `inline-flex cursor-pointer items-center justify-center gap-[10px] whitespace-nowrap rounded-full border text-[17px] font-medium leading-[26px] no-underline transition-colors duration-200 sm:text-[18px] ${FOCUS}`;
 const ICO_YELLOW = "flex shrink-0 items-center justify-center bg-[#FFE600]";
 
-const INPUT_COMMON =
-  "w-full appearance-none rounded-[15px] border-0 bg-[#14151C] text-[16px] leading-[26px] text-white outline outline-1 -outline-offset-1 outline-[#1F1F27] transition-shadow placeholder:text-[#6B7280] focus:outline-2 focus:-outline-offset-2 focus:outline-[#FEED01] sm:text-[17px] lg:text-[18px]";
-const INPUT = `${INPUT_COMMON} py-[15px] pl-[50px] pr-4 sm:py-[17px] sm:pr-[21px]`;
-const SELECT = `${INPUT_COMMON} cursor-pointer py-[15px] pl-[50px] pr-12 sm:py-[17px] invalid:text-[#6B7280] [&>option]:bg-[#14151C] [&>option]:text-white`;
-const TEXTAREA = `${INPUT_COMMON} min-h-[140px] resize-y p-4 sm:p-[18px]`;
-const ICON_L = "pointer-events-none absolute left-4 top-1/2 -translate-y-1/2 sm:left-[18px]";
-const ICON_R = "pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 sm:right-[18px]";
-const LABEL = "flex items-baseline justify-between gap-3 text-[13px] font-semibold uppercase leading-[1.4] tracking-[.06em] text-[#D1D5DB] sm:text-[15px] lg:text-[16px]";
+/* Original "Explore Culture & Roles" button style (kept unchanged) */
+const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[#FEED01]";
+const BTN = `inline-flex cursor-pointer items-center justify-center gap-[10px] whitespace-nowrap rounded-full border text-[17px] font-medium leading-[26px] no-underline transition-colors duration-200 sm:text-[18px] ${FOCUS}`;
+
+/* ============================================================
+   Button: exact copy of the AboutSection "Discover Our Story" button
+   - yellow circle with "+" (rotates 90deg + fades to white on hover)
+   - white pill that fades to yellow on hover
+   `onYellow` is only used on the yellow CTA strip, where a yellow
+   circle would be invisible, so the circle is black there.
+   ============================================================ */
+function PlusButton({ href, children, onYellow = false, className = "" }) {
+  return (
+    <a
+      href={href}
+      className={`group inline-flex items-center no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FEED01] ${className}`}
+    >
+      <span
+        className={`grid h-[44px] w-[44px] shrink-0 place-items-center rounded-full transition-[transform,translate,scale,rotate,background-color] duration-300 will-change-transform group-hover:rotate-90 group-hover:bg-white xl:h-[46px] xl:w-[46px] ${
+          onYellow ? "bg-black" : "bg-[#FEED01]"
+        }`}
+      >
+        <svg
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke={onYellow ? "#fff" : "#000"}
+          strokeWidth="2"
+          aria-hidden="true"
+          className={`h-[18px] w-[18px] ${onYellow ? "group-hover:[stroke:#000]" : ""}`}
+        >
+          <path d="M12 4v16M4 12h16" />
+        </svg>
+      </span>
+      <span className="inline-flex h-[44px] items-center whitespace-nowrap rounded-full bg-white px-5 text-[14px] font-medium text-black transition-colors duration-300 group-hover:bg-[#FEED01] sm:text-[15px] xl:h-[46px] xl:px-6 xl:text-[16px]">
+        {children}
+      </span>
+    </a>
+  );
+}
+
+/* ============================================================
+   Form: exact copy of the ContactPage form styles
+   ============================================================ */
+// 16px text on phones stops iOS Safari from zooming into the field.
+const inputBase = `w-full rounded-[16.5px] border-[1.4px] border-[#E4E4E7] bg-white px-4 py-[14px] ${OF} text-[16px] placeholder:text-[#6B7280] outline-none transition-colors focus:border-black sm:px-[22px] sm:py-[18px] sm:text-[17px]`;
+const INPUT = `${inputBase} text-black`;
+
+const EMPTY_FORM = { name: "", email: "", phone: "", role: "", experience: "", about: "" };
+
+function Field({ label, required, hint, children }) {
+  return (
+    <label className="flex min-w-0 flex-col gap-[11px]">
+      <span className={`flex items-baseline justify-between gap-3 ${OF} text-[15px] font-medium text-black sm:text-[16px]`}>
+        <span>
+          {label}
+          {required && <span className="text-[#ED2224]"> *</span>}
+        </span>
+        {hint}
+      </span>
+      {children}
+    </label>
+  );
+}
 
 export default function CareersPage() {
-  const [form, setForm] = useState({ name: "", email: "", phone: "", role: "", experience: "", about: "" });
+  const [form, setForm] = useState(EMPTY_FORM);
   const [fileName, setFileName] = useState("");
-  const [status, setStatus] = useState("idle");
+  const [status, setStatus] = useState("idle"); // idle | sending | sent | error
+  const fileRef = useRef(null);
 
-  const set = (key) => (e) => setForm((f) => ({ ...f, [key]: e.target.value }));
+  const update = (e) => setForm((prev) => ({ ...prev, [e.target.name]: e.target.value }));
 
   const onFile = (e) => {
     const file = e.target.files?.[0];
@@ -162,8 +199,9 @@ export default function CareersPage() {
       // TODO: connect your API here (use FormData if you want to send the resume file)
       await new Promise((r) => setTimeout(r, 800));
       setStatus("sent");
-      setForm({ name: "", email: "", phone: "", role: "", experience: "", about: "" });
+      setForm(EMPTY_FORM);
       setFileName("");
+      if (fileRef.current) fileRef.current.value = "";
     } catch {
       setStatus("error");
     }
@@ -187,11 +225,9 @@ export default function CareersPage() {
           <p className="mb-8 mt-5 max-w-[830px] text-[clamp(16px,14px_+_.6vw,22px)] leading-[1.65] text-[#B3B3B3] [text-wrap:pretty] sm:mt-6">
             Bring your ideas to life at Mind Carve, where creative minds think beyond the obvious. Explore possibilities and create impactful brands, campaigns and experiences.
           </p>
-          <div className="flex flex-col gap-3 sm:flex-row sm:flex-wrap sm:items-center sm:gap-4">
-            <a href="#apply" className="group flex w-full items-center gap-2 no-underline sm:w-auto">
-              <span className={`${CIRCLE} h-[52px] w-[52px] bg-[#FEED01] group-hover:rotate-[-45deg]`}><Icon name="arrow" size={24} /></span>
-              <span className={`${BTN} h-[52px] flex-1 border-white/80 bg-transparent px-[26px] text-white group-hover:bg-white group-hover:text-black sm:flex-none`}>Join Our Team</span>
-            </a>
+          <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+            <PlusButton href="#apply">Join Our Team</PlusButton>
+            {/* UNCHANGED original button */}
             <a href="#roles" className={`${BTN} h-[52px] w-full border-[#242634] bg-[#111217] px-[34px] font-semibold text-[#D1D5DB] hover:border-[#FEED01] hover:text-white sm:h-[56px] sm:w-auto`}>
               Explore Culture &amp; Roles
               <Icon name="arrow" size={17} color="#FEED01" sw={1.6} />
@@ -282,7 +318,7 @@ export default function CareersPage() {
                     {s.value}<span className={Y}>+</span>
                   </div>
                   <h4 className="mb-[5px] mt-[10px] text-[clamp(15px,13px_+_.5vw,20px)] font-medium leading-[1.5] text-[#D1D5DB]">{s.label}</h4>
-                  <p className="text-[clamp(13px,12px_+_.15vw,14.5px)] leading-[1.55] text-[#9CA3AF]">{s.text}</p>
+                  {s.text && <p className="text-[clamp(13px,12px_+_.15vw,14.5px)] leading-[1.55] text-[#9CA3AF]">{s.text}</p>}
                 </div>
               ))}
             </div>
@@ -314,10 +350,7 @@ export default function CareersPage() {
                     Ready to elevate your career &amp; build the extraordinary?
                   </span>
                 </div>
-                <a href="#apply" className="group flex w-full items-center gap-2 no-underline md:w-auto">
-                  <span className={`${CIRCLE} h-[52px] w-[52px] bg-white group-hover:rotate-[-45deg]`}><Icon name="arrow" size={24} /></span>
-                  <span className={`${BTN} h-[52px] flex-1 border-black bg-black px-[26px] text-white group-hover:bg-white group-hover:text-black md:flex-none`}>Let’s Connect</span>
-                </a>
+                <PlusButton href="#apply" onYellow>Let’s Connect</PlusButton>
               </div>
             </div>
           </div>
@@ -361,118 +394,175 @@ export default function CareersPage() {
               </div>
             </div>
 
-            <form
-              onSubmit={onSubmit}
-              className={`relative flex min-w-0 flex-col gap-8 overflow-hidden rounded-[clamp(22px,2.4vw,31px)] bg-[#0C0D12] px-4 py-6 shadow-[0_32px_64px_-15px_rgba(0,0,0,.25)] sm:gap-10 sm:p-8 lg:gap-[50px] lg:p-[clamp(32px,3.6vw,52px)] ${OUT13} outline-[#1F1F27] before:pointer-events-none before:absolute before:right-0 before:top-px before:h-[248px] before:w-[248px] before:rounded-full before:bg-[rgba(255,230,0,.05)] before:blur-[83px] before:content-[''] [&>*]:relative`}
-            >
-              <div className="flex items-center gap-4 border-b border-[rgba(31,31,39,.6)] pb-6 sm:gap-[18px] sm:pb-8 lg:pb-[50px]">
-                <span className={`${ICO_YELLOW} h-12 w-12 shrink-0 rounded-[14px] sm:h-[52px] sm:w-[52px] sm:rounded-[15px] ${OUT13} outline-[#FFE600]/20`}>
-                  <Icon name="message" size={22} />
-                </span>
-                <div className="min-w-0">
-                  <h3 className="text-[clamp(22px,18px_+_1vw,30px)] font-semibold leading-[1.3]">Send Us a Message</h3>
-                  <p className="text-[15px] leading-[1.5] text-[#9496A1] sm:text-[18px]">Fill in the details below and our team will get in touch.</p>
-                </div>
-              </div>
+            {/* ===== FORM: same design as the Contact page form ===== */}
+            <div className="relative min-w-0">
+              <span className={`absolute -top-[18px] right-4 z-10 inline-flex h-[35px] items-center rounded-full bg-[#FFE600] px-3 ${OF} text-[13px] font-medium text-black shadow-sm sm:text-[14px] xl:right-0`}>
+                CAREER APPLICATION
+              </span>
 
-              <div className="flex flex-col gap-5 sm:gap-[26px]">
-                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-[26px]">
-                  <div className="flex min-w-0 flex-col gap-[10px]">
-                    <label htmlFor="name" className={LABEL}>Full Name</label>
-                    <div className="relative">
-                      <Icon name="user" size={18} color="#6B7280" className={ICON_L} />
-                      <input id="name" autoComplete="name" className={INPUT} required placeholder="e.g. Aditya" value={form.name} onChange={set("name")} />
-                    </div>
-                  </div>
-                  <div className="flex min-w-0 flex-col gap-[10px]">
-                    <label htmlFor="email" className={LABEL}>Email Address</label>
-                    <div className="relative">
-                      <Icon name="mail" size={20} color="#6B7280" className={ICON_L} />
-                      <input id="email" type="email" autoComplete="email" className={INPUT} required placeholder="aditya@example.com" value={form.email} onChange={set("email")} />
-                    </div>
-                  </div>
-                </div>
+              <div className="relative w-full rounded-[24px] border border-[#272736] bg-white p-[clamp(20px,3.1vw,54px)]">
+                <h2 className={`${RT} text-[clamp(32px,3.7vw,64px)] font-bold leading-[1.08] text-black`}>
+                  Ready to Join?
+                  <br />
+                  Let&rsquo;s talk.
+                </h2>
+                <p className={`mt-4 max-w-[620px] ${OF} text-[16px] leading-[1.43] text-[#9CA3AF] sm:mt-6 sm:text-[18px]`}>
+                  Fill out the form below and our team will get in touch about the right opportunity for you.
+                </p>
 
-                <div className="grid grid-cols-1 gap-5 sm:grid-cols-2 sm:gap-[26px]">
-                  <div className="flex min-w-0 flex-col gap-[10px]">
-                    <label htmlFor="phone" className={LABEL}>Phone Number</label>
-                    <div className="relative">
-                      <Icon name="phone" size={20} color="#6B7280" className={ICON_L} />
-                      <input id="phone" type="tel" autoComplete="tel" className={INPUT} required placeholder="+91 98765 43210" value={form.phone} onChange={set("phone")} />
-                    </div>
+                <form onSubmit={onSubmit} className="mt-8 flex flex-col gap-5 sm:mt-10 sm:gap-6">
+                  <div className="grid grid-cols-2 gap-x-7 gap-y-5 max-[640px]:grid-cols-1 sm:gap-y-6">
+                    <Field label="Full Name" required>
+                      <input
+                        name="name"
+                        value={form.name}
+                        onChange={update}
+                        required
+                        autoComplete="name"
+                        placeholder="e.g. Aditya"
+                        className={INPUT}
+                      />
+                    </Field>
+                    <Field label="E-Mail Id" required>
+                      <input
+                        type="email"
+                        name="email"
+                        value={form.email}
+                        onChange={update}
+                        required
+                        autoComplete="email"
+                        inputMode="email"
+                        placeholder="aditya@example.com"
+                        className={INPUT}
+                      />
+                    </Field>
+                    <Field label="Phone Number" required>
+                      <input
+                        type="tel"
+                        name="phone"
+                        value={form.phone}
+                        onChange={update}
+                        required
+                        autoComplete="tel"
+                        inputMode="tel"
+                        placeholder="+91 XXXXX XXXXX"
+                        className={INPUT}
+                      />
+                    </Field>
+                    <Field label="Role You're Interested In" required>
+                      <div className="relative">
+                        <select
+                          name="role"
+                          value={form.role}
+                          onChange={update}
+                          required
+                          className={`${inputBase} appearance-none pr-12 sm:pr-14 ${form.role ? "text-black" : "text-[#6B7280]"}`}
+                        >
+                          <option value="" disabled>Select a role...</option>
+                          {ROLES.map((r) => (
+                            <option key={r} value={r} className="text-black">{r}</option>
+                          ))}
+                        </select>
+                        <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-black sm:right-5">
+                          <Chevron className="h-5 w-5 sm:h-6 sm:w-6" />
+                        </span>
+                      </div>
+                    </Field>
                   </div>
-                  <div className="flex min-w-0 flex-col gap-[10px]">
-                    <label htmlFor="role" className={LABEL}>Role You&apos;re Interested In</label>
+
+                  <Field label="Experience Level" required>
                     <div className="relative">
-                      <Icon name="briefcase" size={20} color="#6B7280" className={ICON_L} />
-                      <select id="role" className={SELECT} required value={form.role} onChange={set("role")}>
-                        <option value="" disabled>Select a role</option>
-                        {ROLES.map((r) => <option key={r} value={r}>{r}</option>)}
+                      <select
+                        name="experience"
+                        value={form.experience}
+                        onChange={update}
+                        required
+                        className={`${inputBase} appearance-none pr-12 sm:pr-14 ${form.experience ? "text-black" : "text-[#6B7280]"}`}
+                      >
+                        <option value="" disabled>Select your experience level...</option>
+                        {EXPERIENCE.map((x) => (
+                          <option key={x} value={x} className="text-black">{x}</option>
+                        ))}
                       </select>
-                      <Icon name="chevron" size={24} color="#FEED01" className={ICON_R} />
+                      <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-black sm:right-5">
+                        <Chevron className="h-5 w-5 sm:h-6 sm:w-6" />
+                      </span>
                     </div>
+                  </Field>
+
+                  <Field
+                    label="Tell us about yourself / Portfolio link"
+                    hint={<small className={`shrink-0 ${OF} text-[13px] font-normal text-[#6B7280] sm:text-[14px]`}>{form.about.length}/500</small>}
+                  >
+                    <textarea
+                      name="about"
+                      value={form.about}
+                      onChange={update}
+                      rows={4}
+                      maxLength={500}
+                      placeholder="Provide a quick intro, links to Behance, GitHub, Dribbble or live projects..."
+                      className={`${INPUT} min-h-[130px] resize-y sm:min-h-[150px]`}
+                    />
+                  </Field>
+
+                  {/* Resume upload (styled to match the form inputs) */}
+                  <div className="flex flex-col items-stretch gap-4 rounded-[16.5px] border-[1.4px] border-[#E4E4E7] bg-white p-4 sm:flex-row sm:items-center sm:justify-between sm:px-[22px] sm:py-[18px]">
+                    <div className="flex min-w-0 items-center gap-[15px]">
+                      <span className={`${ICO_YELLOW} h-12 w-12 rounded-[12px] sm:h-[52px] sm:w-[52px]`}>
+                        <Icon name="upload" size={22} />
+                      </span>
+                      <div className="min-w-0">
+                        <h4 className={`${OF} text-[15px] font-medium text-black sm:text-[16px]`}>Upload Your Resume</h4>
+                        <p className={`truncate ${OF} text-[13px] leading-[21px] text-[#6B7280] sm:text-[14px]`}>{fileName || "PDF, DOC, DOCX (Max 5MB)"}</p>
+                      </div>
+                    </div>
+                    <label className={`cursor-pointer whitespace-nowrap rounded-full bg-black px-6 py-[11px] text-center ${OF} text-[15px] font-medium text-white transition-colors hover:bg-[#222] focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-black`}>
+                      Choose File
+                      <input ref={fileRef} type="file" accept=".pdf,.doc,.docx" onChange={onFile} className="sr-only" />
+                    </label>
                   </div>
-                </div>
 
-                <div className="flex min-w-0 flex-col gap-[10px]">
-                  <label htmlFor="exp" className={LABEL}>Experience Level</label>
-                  <div className="relative">
-                    <Icon name="briefcase" size={22} color="#6B7280" className={ICON_L} />
-                    <select id="exp" className={SELECT} required value={form.experience} onChange={set("experience")}>
-                      <option value="" disabled>Select your experience level</option>
-                      {EXPERIENCE.map((x) => <option key={x} value={x}>{x}</option>)}
-                    </select>
-                    <Icon name="chevron" size={24} color="#FEED01" className={ICON_R} />
-                  </div>
-                </div>
-
-                <div className="flex min-w-0 flex-col gap-[10px]">
-                  <label htmlFor="about" className={LABEL}>
-                    <span>Tell us about yourself / Portfolio link</span>
-                    <small className="shrink-0 text-[13px] font-normal normal-case leading-[21px] tracking-normal text-white sm:text-[14px]">{form.about.length}/500</small>
-                  </label>
-                  <textarea
-                    id="about"
-                    className={TEXTAREA}
-                    maxLength={500}
-                    placeholder="Provide a quick intro, links to Behance, GitHub, Dribbble or live projects..."
-                    value={form.about}
-                    onChange={set("about")}
-                  />
-                </div>
-
-                <div className="flex flex-col items-stretch gap-4 rounded-[15px] bg-[#12131A] p-4 outline outline-1 -outline-offset-1 outline-[#FFFDDD]/70 sm:flex-row sm:items-center sm:justify-between sm:p-[21px]">
-                  <div className="flex min-w-0 items-center gap-[15px]">
-                    <span className={`${ICO_YELLOW} h-12 w-12 rounded-[10px] sm:h-[52px] sm:w-[52px] ${OUT13} outline-[#FFE600]/30`}>
-                      <Icon name="upload" size={24} />
+                  {/* reCAPTCHA placeholder: swap with your real reCAPTCHA component */}
+                  <div className="inline-flex w-full items-center overflow-hidden rounded-[3px] border border-[#D1D5DB] bg-[#F9F9F9] shadow-sm">
+                    <span className="bg-black px-[14px] py-3 font-sans text-[11px] font-medium tracking-[0.28px] text-white">
+                      protected by reCAPTCHA
                     </span>
-                    <div className="min-w-0">
-                      <h4 className="text-[17px] font-medium leading-[26px] sm:text-[18px]">Upload Your Resume</h4>
-                      <p className="truncate text-[13px] leading-[21px] text-[#9CA3AF] sm:text-[14px]">{fileName || "PDF, DOC, DOCX (Max 5MB)"}</p>
-                    </div>
+                    <span className="ml-auto border-l border-[#E5E7EB] bg-white px-3 py-2">
+                      <svg viewBox="0 0 24 24" className="h-6 w-6" fill="none" stroke="#303030" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+                        <path d="M20 12a8 8 0 01-14 5.3M4 12a8 8 0 0114-5.3" />
+                        <path d="M18 3v4h-4M6 21v-4h4" />
+                      </svg>
+                    </span>
                   </div>
-                  <label className={`cursor-pointer whitespace-nowrap rounded-[10px] bg-[#1E202B] px-[21px] py-[11px] text-center text-[16px] font-medium leading-[21px] text-[#E5E7EB] transition-colors hover:bg-[#2a2d3b] ${OUT13} outline-[#374151]`}>
-                    Choose File
-                    <input type="file" accept=".pdf,.doc,.docx" onChange={onFile} className="hidden" />
-                  </label>
-                </div>
-              </div>
 
-              <div className="flex items-center gap-[9px]">
-                <span className={`${CIRCLE} h-14 w-14 border border-[#FEED01] sm:h-[63px] sm:w-[63px]`}>
-                  <Icon name="send" size={22} color="#FEED01" />
-                </span>
-                <button
-                  type="submit"
-                  disabled={status === "sending"}
-                  className={`${BTN} h-14 min-w-0 flex-1 border-[#FEED01] bg-[#FEED01] px-5 text-[18px] text-black hover:bg-[#f5e300] disabled:cursor-not-allowed disabled:opacity-60 sm:h-[63px] sm:px-[26px] sm:text-[21px]`}
-                >
-                  {status === "sending" ? "Sending..." : "Send Application"}
-                </button>
+                  <div className="mt-2 flex items-center gap-2">
+                    <span className="grid h-[56px] w-[56px] shrink-0 place-items-center rounded-full border border-white bg-black shadow-sm sm:h-[69px] sm:w-[69px]">
+                      <Icon name="plus" size={26} color="#FEED01" />
+                    </span>
+                    <button
+                      type="submit"
+                      disabled={status === "sending"}
+                      className={`h-[60px] min-w-0 flex-1 cursor-pointer rounded-full bg-[#FEED01] px-4 ${OF} text-[16px] font-medium text-black shadow-sm transition-transform hover:-translate-y-0.5 disabled:cursor-not-allowed disabled:opacity-60 sm:h-[75px] sm:text-[19px]`}
+                    >
+                      {status === "sending" ? "Sending..." : "Send Application"}
+                    </button>
+                  </div>
+
+                  <div aria-live="polite" role="status">
+                    {status === "sent" && (
+                      <p className={`${OF} text-[16px] text-green-600`}>
+                        Application sent. We&rsquo;ll be in touch soon.
+                      </p>
+                    )}
+                    {status === "error" && (
+                      <p className={`${OF} text-[16px] text-[#ED2224]`}>
+                        Something went wrong. Please try again.
+                      </p>
+                    )}
+                  </div>
+                </form>
               </div>
-              {status === "sent" && <p className={`m-0 text-[16px] ${Y}`}>Application sent. We&apos;ll be in touch soon.</p>}
-              {status === "error" && <p className="m-0 text-[16px] text-[#F87171]">Something went wrong. Please try again.</p>}
-            </form>
+            </div>
           </div>
         </div>
       </section>

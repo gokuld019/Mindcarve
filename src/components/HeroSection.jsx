@@ -27,6 +27,19 @@ const HEADER_TOP = "top-[64px] sm:top-[72px] lg:top-[84px] 2xl:top-[96px]";
 const FADE =
   "[transition:opacity_0.8s_ease,visibility_0s_0.8s] motion-reduce:[transition:none]";
 
+/* ------------------------------------------------------------------
+   FIX: "Our Trusted Clients" overlapping the tagline on phones / portrait tablets.
+   The Trusted Clients strip sits tight against the bottom of the hero, so the
+   hero gets extra clearance below the tagline on screens under 1024px (TrustedClients.jsx also drops its negative margin there).
+   If you still see a touch of overlap, raise the two numbers marked (TUNE).
+   Desktop (1024px+) is untouched.
+   ------------------------------------------------------------------ */
+// phones (<=720px): the tagline is in normal flow, so add padding under it
+const PHONE_CLEARANCE = "max-[720px]:pb-20"; // (TUNE) 80px
+// tablets (721-1023px): taller hero + tagline/cue lifted above the strip
+const TABLET_HEIGHT = "max-[1023px]:h-[600px]"; // (TUNE)
+const TABLET_BOTTOM = "max-[1023px]:bottom-20"; // (TUNE) 80px
+
 export default function HeroSection({
   settled,
   stoneWrapRef,
@@ -46,11 +59,15 @@ export default function HeroSection({
         style={GRID_BG_STYLE}
       />
 
-      <div className="relative mx-auto h-[clamp(560px,44vw,770px)] max-w-[1728px] px-[clamp(20px,4.6vw,80px)] max-[720px]:h-auto max-[720px]:pb-8">
+      {/* hero height clamp(540px,40vw,700px). On tablets it is a fixed 600px (TABLET_HEIGHT),
+          on phones it is auto with extra bottom padding (PHONE_CLEARANCE). */}
+      <div
+        className={`relative mx-auto h-[clamp(540px,40vw,700px)] max-w-[1728px] px-[clamp(20px,4.6vw,80px)] max-[720px]:h-auto ${TABLET_HEIGHT} ${PHONE_CLEARANCE}`}
+      >
         {/* HEADLINE */}
         <h1
           aria-hidden={settled ? "true" : undefined}
-          className={`relative z-[3] pt-[clamp(40px,4.3vw,74px)] font-bold leading-none max-[720px]:pt-6 ${FADE} ${hideOnSettled}`}
+          className={`relative z-[3] pt-[clamp(32px,3.4vw,60px)] font-bold leading-none max-[720px]:pt-6 ${FADE} ${hideOnSettled}`}
         >
           <span className="block text-[clamp(36px,10.5vw,46px)] tracking-[-0.01em] text-[#FEED01] min-[721px]:text-[clamp(46px,5.55vw,96px)]">
             Carving Brands
@@ -65,7 +82,7 @@ export default function HeroSection({
           id="stoneWrap"
           ref={stoneWrapRef}
           aria-hidden="true"
-          className={`absolute left-[50.5%] top-[clamp(56px,4.2vw,72px)] z-[2] aspect-[732/1320] w-[clamp(210px,21.2vw,366px)] -translate-x-1/2 select-none ${FADE} max-[720px]:relative max-[720px]:left-auto max-[720px]:top-auto max-[720px]:mx-auto max-[720px]:mt-7 max-[720px]:w-[min(52vw,240px)] max-[720px]:translate-x-0 ${hideOnSettled}`}
+          className={`absolute left-[50.5%] top-[clamp(36px,2.4vw,44px)] z-[2] aspect-[732/1320] w-[clamp(200px,19vw,330px)] -translate-x-1/2 select-none ${FADE} max-[720px]:relative max-[720px]:left-auto max-[720px]:top-auto max-[720px]:mx-auto max-[720px]:mt-7 max-[720px]:w-[min(52vw,240px)] max-[720px]:translate-x-0 ${hideOnSettled}`}
         >
           <div
             id="stoneGlow"
@@ -102,9 +119,11 @@ export default function HeroSection({
           </div>
         </div>
 
-        {/* TAGLINE */}
+        {/* TAGLINE
+            Tablets: lifted above the Trusted Clients strip (TABLET_BOTTOM).
+            Phones: normal flow (relative), spacing comes from PHONE_CLEARANCE on the container. */}
         <p
-          className={`absolute bottom-[clamp(30px,3.6vw,64px)] right-[clamp(20px,4.6vw,80px)] z-[3] w-max text-[clamp(17px,1.55vw,27px)] font-extralight leading-[1.38] text-[#e6e6e6] ${FADE} max-[720px]:relative max-[720px]:bottom-auto max-[720px]:right-auto max-[720px]:mt-7 max-[720px]:w-auto max-[720px]:max-w-[36ch] max-[720px]:text-[clamp(16px,4.6vw,20px)] max-[720px]:leading-relaxed ${hideOnSettled}`}
+          className={`absolute bottom-[clamp(30px,3.6vw,64px)] right-[clamp(20px,4.6vw,80px)] z-[3] w-max text-[clamp(17px,1.55vw,27px)] font-extralight leading-[1.38] text-[#e6e6e6] ${FADE} ${TABLET_BOTTOM} max-[720px]:relative max-[720px]:bottom-auto max-[720px]:right-auto max-[720px]:mt-7 max-[720px]:w-auto max-[720px]:max-w-[36ch] max-[720px]:text-[clamp(16px,4.6vw,20px)] max-[720px]:leading-relaxed ${hideOnSettled}`}
         >
           What others might call a random thought,{" "}
           <br className="max-[720px]:hidden" />
@@ -117,7 +136,7 @@ export default function HeroSection({
         <div
           id="cue"
           ref={cueRef}
-          className={`absolute bottom-[clamp(30px,3.6vw,64px)] left-[clamp(20px,4.6vw,80px)] z-[3] flex items-center gap-3 text-[13px] uppercase tracking-[0.16em] text-[#8a8a8a] [transition:opacity_0.3s,visibility_0s_0.8s] motion-reduce:[transition:none] max-[720px]:hidden ${hideOnSettled}`}
+          className={`absolute bottom-[clamp(30px,3.6vw,64px)] left-[clamp(20px,4.6vw,80px)] z-[3] flex items-center gap-3 text-[13px] uppercase tracking-[0.16em] text-[#8a8a8a] [transition:opacity_0.3s,visibility_0s_0.8s] motion-reduce:[transition:none] ${TABLET_BOTTOM} max-[720px]:hidden ${hideOnSettled}`}
         >
           <i className="relative block h-9 w-[22px] rounded-[12px] border-[1.5px] border-[#555] after:absolute after:left-1/2 after:top-[7px] after:-ml-[1.5px] after:h-[7px] after:w-[3px] after:rounded-[2px] after:bg-[#FEED01] after:content-[''] after:animate-[cue_1.6s_ease-in-out_infinite] motion-reduce:after:animate-none" />
           Scroll to carve

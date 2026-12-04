@@ -27,12 +27,16 @@ export default function AboutSection() {
           Creativity With Purpose. Digital With Impact.
         </p>
 
-        {/* Button */}
+        {/* Button
+            CHANGED: the + circle keeps its smooth 90deg rotation AND fades
+            yellow -> white on hover. The transition list names transform, translate,
+            scale and rotate (not just transform) so the rotation still animates
+            whichever way Tailwind applies rotate-90. The pill fades white -> yellow. */}
         <a
           href="#contact"
           className="group mt-[clamp(24px,3vw,48px)] inline-flex items-center no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FEED01]"
         >
-          <span className="grid h-[44px] w-[44px] shrink-0 place-items-center rounded-full bg-[#FEED01] transition-transform duration-300 will-change-transform group-hover:rotate-90 xl:h-[46px] xl:w-[46px]">
+          <span className="grid h-[44px] w-[44px] shrink-0 place-items-center rounded-full bg-[#FEED01] transition-[transform,translate,scale,rotate,background-color] duration-300 will-change-transform group-hover:rotate-90 group-hover:bg-white xl:h-[46px] xl:w-[46px]">
             <svg
               viewBox="0 0 24 24"
               fill="none"
@@ -44,7 +48,7 @@ export default function AboutSection() {
               <path d="M12 4v16M4 12h16" />
             </svg>
           </span>
-          <span className="inline-flex h-[44px] items-center whitespace-nowrap rounded-full bg-white px-5 text-[14px] font-medium text-black transition-colors duration-200 group-hover:bg-[#FEED01] sm:text-[15px] xl:h-[46px] xl:px-6 xl:text-[16px]">
+          <span className="inline-flex h-[44px] items-center whitespace-nowrap rounded-full bg-white px-5 text-[14px] font-medium text-black transition-colors duration-300 group-hover:bg-[#FEED01] sm:text-[15px] xl:h-[46px] xl:px-6 xl:text-[16px]">
             Discover Our Story
           </span>
         </a>

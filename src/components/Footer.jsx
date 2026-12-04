@@ -63,13 +63,9 @@ export default function Footer() {
       <div className="mx-auto max-w-[1728px] px-[clamp(16px,4.6vw,80px)]">
         {/* Headline + logo row: headline on ONE line, logo straight (vertically centered) with it.
             Phones: headline on one line, logo directly under it.
-            From 640px: headline and logo side by side on the same line. */}
+            From 640px: headline and logo side by side on the same line.
+            CHANGED: the divider line under this row was removed. */}
         <div className="relative flex flex-col items-start gap-4 pb-5 sm:flex-row sm:items-center sm:justify-between sm:gap-5 sm:pb-6">
-          <span
-            aria-hidden="true"
-            className="absolute inset-x-0 bottom-0 h-px bg-[#272726]"
-          />
-
           <h2 className="min-w-0 whitespace-nowrap text-[length:5.2vw] font-medium leading-[1.2] tracking-[-0.01em] text-white sm:text-[length:min(3.8vw,40px)] xl:text-[length:clamp(36px,3vw,51.5px)] xl:leading-[1.26]">
             One team. <span className="text-[#FEED01]">Complete</span> Digital
             Expertise.

@@ -25,6 +25,19 @@ const CARD = "#111217";
 const LINE = "#242634";
 const MUT = "#A3A3A3";
 
+/* ---------- Yellow gradient text (same as "Next Chapter" / "Mind" on the About page) ---------- */
+const GRAD_TXT = {
+  background: "linear-gradient(90deg,#FFE600,#F0B90B)",
+  WebkitBackgroundClip: "text",
+  backgroundClip: "text",
+  WebkitTextFillColor: "transparent",
+  color: "transparent",
+};
+
+/* ---------- Tapered divider line (same as the About page process lines) ---------- */
+const TAPER_LINE =
+  "linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,.65) 35%, rgba(254,237,1,.6) 75%, rgba(254,237,1,0) 100%)";
+
 /* ---------- HERO background IMAGE (same for ALL service pages) ----------
    Image lives in /public/servicegradient.png. No CSS gradient is used. */
 const HERO_BG_DEFAULT = "/servicegradient.png";
@@ -35,12 +48,19 @@ const BG_FADE_TOP = 0.92;
 const BG_FADE_MID = 0.7;
 const BG_FADE_BOTTOM = 0.88;
 
+/* ---------- Button transition (same feel as the About Us button) ---------- */
+const BTN_MS = ".3s";
+
 /* ---------- Fluid size helper ---------- */
 const fl = (min, max, lo = 375, hi = 1920) => {
   const slope = (max - min) / (hi - lo);
   const base = min - slope * lo;
   return `clamp(${min}px, ${base.toFixed(3)}px + ${(slope * 100).toFixed(4)}vw, ${max}px)`;
 };
+
+/* Same as fl() but reaches its max at 1728px (the design frame width).
+   Used by the Process section so it matches the design exactly at 1728. */
+const fp = (min, max) => fl(min, max, 375, 1728);
 
 const PAD = fl(16, 80); // page side padding
 const NAV_H = fl(76, 104); // space reserved for the navbar above the hero image
@@ -191,23 +211,75 @@ function Em({ children, weight }) {
   return <em style={{ fontStyle: "normal", color: Y, ...(weight ? { fontWeight: weight } : null) }}>{children}</em>;
 }
 
-/* ---------- Buttons ---------- */
+/* yellow GRADIENT highlight (used for the process heading "Brands") */
+function GradEm({ children, weight }) {
+  return <em style={{ fontStyle: "normal", ...GRAD_TXT, ...(weight ? { fontWeight: weight } : null) }}>{children}</em>;
+}
+
+/* ---------- Process step number: circle with the yellow GRADIENT stroke ----------
+   Stroke uses the same gradient as the "Brands" heading text (#FFE600 -> #F0B90B). */
+function StepNum({ n, id, active, size }) {
+  return (
+    <span style={{ position: "relative", flex: "none", width: size, height: size, display: "grid", placeItems: "center" }}>
+      <svg
+        width="100%"
+        height="100%"
+        viewBox="0 0 100 100"
+        aria-hidden="true"
+        style={{ position: "absolute", inset: 0, display: "block", overflow: "visible" }}
+      >
+        <defs>
+          <linearGradient id={id} x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stopColor="#FFE600" />
+            <stop offset="1" stopColor="#F0B90B" />
+          </linearGradient>
+        </defs>
+        <circle cx="50" cy="50" r="48" fill="none" stroke={`url(#${id})`} strokeWidth="1.5" vectorEffect="non-scaling-stroke" />
+      </svg>
+      <span
+        style={{
+          position: "relative",
+          fontFamily: F_OUTFIT,
+          fontSize: fp(14, 22),
+          fontWeight: 400,
+          lineHeight: 1,
+          color: active ? "#fff" : "#000",
+        }}
+      >
+        {n}
+      </span>
+    </span>
+  );
+}
+
+/* ---------- Buttons ----------
+   LetsBtn = same behaviour as the About Us button:
+   circle rotates 90deg and fades yellow -> white, pill fades white -> yellow. */
 function LetsBtn({ href, label, size, full, plus = false }) {
   const [h, hp] = useHover();
   return (
-    <a href={href} {...hp} style={{ ...LINK, ...(full ? { display: "flex", width: "100%" } : { display: "inline-flex" }), alignItems: "center", gap: plus ? 0 : 8 }}>
+    <a
+      href={href}
+      {...hp}
+      style={{
+        ...LINK,
+        ...(full ? { display: "flex", width: "100%" } : { display: "inline-flex" }),
+        alignItems: "center",
+        gap: 0,
+      }}
+    >
       <span
         style={{
           flex: "none",
           width: size,
           height: size,
           borderRadius: "50%",
-          background: Y,
+          background: h ? "#fff" : Y,
           display: "grid",
           placeItems: "center",
-          transform: h ? "scale(1.08) rotate(-45deg)" : "none",
-          transition: "transform .35s cubic-bezier(.2,.8,.2,1)",
-          boxShadow: h ? "0 0 32px -6px rgba(254,237,1,.55)" : "none",
+          transform: h ? "rotate(90deg)" : "rotate(0deg)",
+          transition: `transform ${BTN_MS} ease, background-color ${BTN_MS} ease`,
+          willChange: "transform",
         }}
       >
         {plus ? <PlusIcon size={22} /> : <Chevron size={16} />}
@@ -220,16 +292,15 @@ function LetsBtn({ href, label, size, full, plus = false }) {
           justifyContent: "center",
           ...(full ? { flex: 1, minWidth: 0 } : null),
           height: size,
-          border: "1px solid #fff",
           borderRadius: 60,
           padding: `0 ${fl(18, 26)}`,
           fontSize: fl(15, 18),
           fontWeight: 500,
           lineHeight: 1,
           whiteSpace: "nowrap",
-          background: h ? "#fff" : "transparent",
-          color: h ? "#000" : "#fff",
-          transition: "background .25s ease, color .25s ease",
+          background: h ? Y : "#fff",
+          color: "#000",
+          transition: `background-color ${BTN_MS} ease`,
         }}
       >
         {label}
@@ -253,20 +324,22 @@ function GhostBtn({ href, children, size, full, down = false }) {
         gap: 10,
         ...(full ? { display: "flex", width: "100%" } : null),
         height: size,
-        background: h ? "#181a21" : CARD,
+        background: h ? Y : CARD,
         border: `1px solid ${h ? Y : LINE}`,
-        color: h ? "#fff" : "#D1D5DB",
+        color: h ? "#000" : "#D1D5DB",
         borderRadius: 60,
         padding: `0 ${fl(22, 33)}`,
         fontWeight: 600,
         fontSize: fl(15, 18),
         lineHeight: 1,
         whiteSpace: "nowrap",
-        transition: "all .25s ease",
+        transition: `background-color ${BTN_MS} ease, border-color ${BTN_MS} ease, color ${BTN_MS} ease`,
       }}
     >
       {children}
-      <Chevron size={14} color={Y} sw={2.4} down={down} />
+      <span style={{ display: "block", color: h ? "#000" : Y, transition: `color ${BTN_MS} ease` }}>
+        <Chevron size={14} color="currentColor" sw={2.4} down={down} />
+      </span>
     </a>
   );
 }
@@ -457,6 +530,72 @@ function ValueCard({ v, idx, cols, phone }) {
   );
 }
 
+/* ---------- WhatsApp button (CTA) ---------- */
+function WhatsAppBtn({ phone }) {
+  const [h, hp] = useHover();
+  return (
+    <a
+      href="https://wa.me/917305940914"
+      target="_blank"
+      rel="noreferrer"
+      {...hp}
+      style={{
+        ...LINK,
+        ...BX,
+        display: phone ? "flex" : "inline-flex",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: 10,
+        height: 52,
+        background: h ? Y : "#fff",
+        color: "#34A853",
+        borderRadius: 60,
+        padding: "0 30px",
+        fontWeight: 600,
+        fontSize: 16,
+        lineHeight: 1,
+        whiteSpace: "nowrap",
+        transition: `background-color ${BTN_MS} ease`,
+      }}
+    >
+      WhatsApp Us
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#34A853" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <path d="M3 21l1.6-4.6A8.5 8.5 0 1112 20.5a8.4 8.4 0 01-4-1z" />
+        <path d="M9 9c0 3 3 6 6 6l1.2-1.4-2-1-1 .6c-.8-.4-1.6-1.2-2-2l.6-1-1-2z" />
+      </svg>
+    </a>
+  );
+}
+
+/* ---------- FAQ "Contact Us" link (circle rotates + fades like the About button) ---------- */
+function FaqContactLink() {
+  const [h, hp] = useHover();
+  return (
+    <a
+      href="/contact"
+      {...hp}
+      style={{ ...LINK, display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 30, fontSize: 15, fontWeight: 600 }}
+    >
+      Contact Us
+      <span
+        style={{
+          width: 48,
+          height: 48,
+          borderRadius: "50%",
+          background: h ? "#fff" : Y,
+          display: "grid",
+          placeItems: "center",
+          transform: h ? "rotate(90deg)" : "rotate(0deg)",
+          transition: `transform ${BTN_MS} ease, background-color ${BTN_MS} ease`,
+          willChange: "transform",
+        }}
+      >
+        <Chevron size={16} />
+      </span>
+    </a>
+  );
+}
+
 /* ============================================================
    PAGE
    ============================================================ */
@@ -489,7 +628,9 @@ export default function ServicePage({ data }) {
 
   const BH = fl(48, 53); // "Let's Connect" button height
   const BG_H = fl(52, 60); // "Explore Our Works" button height (slightly taller, as in design)
-  const NUM = fl(40, 58); // process step circle
+  const NUM = fp(34, 57); // process step circle
+  const PY = fp(12, 22); // process list row padding
+  const CARD_OUT = fp(0, 21); // active card sticks out past the divider lines
 
   const processBg = PROCESS_BG_DEFAULT;
   const heroBg = HERO_BG_DEFAULT; // same image for every service page
@@ -659,13 +800,22 @@ export default function ServicePage({ data }) {
           }}
         >
           {stats.map(([n, l], i) => {
-            const bar = statCols === 2 ? true : i % statCols !== 0;
+            const bar = statCols === 2 ? i % 2 !== 0 : i % statCols !== 0;
             return (
               <div key={l} style={{ position: "relative", paddingLeft: bar ? fl(14, 24) : 0 }}>
                 {bar && (
+                  /* tapered line: fades to transparent at both ends (same as the About page process lines) */
                   <span
                     aria-hidden="true"
-                    style={{ position: "absolute", left: 0, top: 0, bottom: 0, width: 1, background: `linear-gradient(180deg,#fff,${Y})` }}
+                    style={{
+                      position: "absolute",
+                      left: 0,
+                      top: "-30%",
+                      bottom: "-30%",
+                      width: 1,
+                      pointerEvents: "none",
+                      background: TAPER_LINE,
+                    }}
                   />
                 )}
                 <strong style={{ display: "block", fontSize: fl(36, 70), fontWeight: 600, lineHeight: 1.15 }}>
@@ -690,8 +840,8 @@ export default function ServicePage({ data }) {
           marginLeft: phone ? 0 : fl(8, 24),
           marginRight: phone ? 0 : fl(8, 24),
           borderRadius: fl(24, 56),
-          paddingTop: fl(40, 60),
-          paddingBottom: fl(48, 80),
+          paddingTop: fl(28, 46),
+          paddingBottom: fp(28, 57),
         }}
       >
         {processBg && (
@@ -735,27 +885,26 @@ export default function ServicePage({ data }) {
 
         <div style={WRAP}>
           <div style={{ textAlign: "center" }}>
-            <span style={{ display: "block", fontSize: fl(13, 18), fontWeight: 600, textTransform: "uppercase", color: "#000", letterSpacing: ".6px" }}>
+            <span style={{ display: "block", fontSize: fp(12, 18), fontWeight: 600, textTransform: "uppercase", color: "#000", letterSpacing: ".6px", lineHeight: 1.3 }}>
               {process.eyebrow}
             </span>
             <h2
               style={{
                 ...T,
                 fontFamily: F_RETHINK,
-                fontSize: fl(34, 76),
+                fontSize: fp(34, 76),
                 fontWeight: 400,
-                lineHeight: 1.05,
+                lineHeight: 1,
                 letterSpacing: "-0.02em",
-                maxWidth: 902,
-                marginTop: 8,
+                maxWidth: "12.5em", // breaks after the 1st line, "Brands" drops to line 2
+                marginTop: fp(4, 9),
                 marginLeft: "auto",
                 marginRight: "auto",
-                textWrap: "balance",
               }}
             >
-              {process.before} <Em weight={700}>{process.highlight}</Em>
+              {process.before} <GradEm weight={700}>{process.highlight}</GradEm>
             </h2>
-            <p style={{ ...T, color: "#303030", fontSize: fl(16, 22), fontWeight: 300, lineHeight: 1.6, maxWidth: 763, marginTop: fl(16, 28), marginLeft: "auto", marginRight: "auto", textWrap: "pretty" }}>
+            <p style={{ ...T, color: "#303030", fontSize: fp(15, 21), fontWeight: 300, lineHeight: 1.36, maxWidth: 763, marginTop: fp(10, 15), marginLeft: "auto", marginRight: "auto", textWrap: "pretty" }}>
               {process.text}
             </p>
           </div>
@@ -763,87 +912,71 @@ export default function ServicePage({ data }) {
           <div
             style={{
               display: "grid",
-              gridTemplateColumns: stack ? "minmax(0,1fr)" : "minmax(0,1fr) minmax(0,752px)",
-              gap: fl(28, 60),
-              marginTop: fl(32, 60),
-              alignItems: "start",
+              gridTemplateColumns: stack ? "minmax(0,1fr)" : "minmax(0,654fr) minmax(0,752fr)", // design: 654 | gap | 752 inside 1568
+              columnGap: stack ? 0 : fp(24, 162),
+              rowGap: fp(24, 40),
+              marginTop: fp(20, 60),
+              alignItems: "center",
             }}
           >
-            <ol style={{ listStyle: "none", margin: 0, padding: 0, maxWidth: stack ? "none" : 656 }}>
+            <ol style={{ listStyle: "none", margin: 0, padding: 0, width: stack ? "100%" : `calc(100% - ${CARD_OUT})` }}>
               {process.steps.map((s, i) => {
                 const act = step === i;
+                const last = i === process.steps.length - 1;
                 return (
                   <li
                     key={s.title}
+                    aria-current={act ? "step" : undefined}
                     style={{
-                      borderBottom: `1px solid ${act ? "transparent" : "#E1E1E1"}`,
-                      ...(act
-                        ? {
-                            background: "linear-gradient(90deg,#1F1D00,#000)",
-                            borderLeft: `3px solid ${Y}`,
-                            borderRadius: "0 24px 24px 0",
-                            marginBottom: -1,
-                          }
-                        : null),
+                      borderBottom: `1px solid ${last ? "transparent" : "#E6E6E6"}`,
+                      paddingTop: PY,
+                      paddingBottom: PY,
                     }}
                   >
-                    <button
-                      onClick={() => setStep(i)}
-                      aria-expanded={act}
-                      style={{
-                        ...BTN_RESET,
-                        ...BX,
-                        width: "100%",
-                        display: "flex",
-                        alignItems: "flex-start",
-                        gap: fl(14, 24),
-                        paddingTop: fl(20, 36),
-                        paddingBottom: fl(20, 36),
-                        paddingLeft: act ? fl(14, 25) : 0,
-                        paddingRight: act ? fl(14, 25) : 0,
-                        color: act ? "#fff" : "#000",
-                      }}
-                    >
-                      <span
+                    {act ? (
+                      <div
                         style={{
                           ...BX,
-                          flex: "none",
-                          width: NUM,
-                          height: NUM,
-                          borderRadius: "50%",
-                          border: `1px solid ${Y}`,
-                          display: "grid",
-                          placeItems: "center",
-                          fontFamily: F_RETHINK,
-                          fontSize: fl(18, 26),
-                          background: act ? Y : "transparent",
-                          color: act ? "#000" : "inherit",
-                          transition: "background .3s ease",
+                          display: "flex",
+                          alignItems: "center",
+                          gap: fp(12, 24),
+                          marginRight: stack ? 0 : `calc(${CARD_OUT} * -1)`,
+                          paddingTop: fp(16, 35),
+                          paddingBottom: fp(16, 35),
+                          paddingLeft: fp(14, 30),
+                          paddingRight: fp(14, 30),
+                          background: "linear-gradient(90deg,#1F1D00,#000)",
+                          borderLeft: `3px solid ${Y}`,
+                          borderRadius: `0 ${fp(16, 30)} ${fp(16, 30)} 0`,
+                          color: "#fff",
                         }}
                       >
-                        {i + 1}
-                      </span>
-                      <span style={{ minWidth: 0 }}>
-                        <b
-                          style={{
-                            display: "flex",
-                            alignItems: "center",
-                            minHeight: NUM,
-                            fontSize: fl(20, 36),
-                            fontWeight: act ? 400 : 600,
-                            fontFamily: act ? F_OUTFIT : F_RETHINK,
-                            lineHeight: 1.2,
-                          }}
-                        >
-                          {s.title}
-                        </b>
-                        {act && (
-                          <small style={{ display: "block", fontSize: fl(15, 20), lineHeight: 1.5, color: "rgba(179,179,179,.95)", marginTop: 8, maxWidth: 444, textWrap: "pretty" }}>
+                        <StepNum n={i + 1} id={`procRing${i}`} size={NUM} active />
+                        <div style={{ minWidth: 0 }}>
+                          <h3 style={{ ...T, fontFamily: F_OUTFIT, fontSize: fp(17, 30), fontWeight: 600, lineHeight: 1.2 }}>{s.title}</h3>
+                          <p style={{ ...T, marginTop: fp(3, 6), fontSize: fp(13, 19), fontWeight: 300, lineHeight: 1.4, color: "rgba(179,179,179,.85)", maxWidth: 430, textWrap: "pretty" }}>
                             {s.text}
-                          </small>
-                        )}
-                      </span>
-                    </button>
+                          </p>
+                        </div>
+                      </div>
+                    ) : (
+                      <button
+                        onClick={() => setStep(i)}
+                        aria-expanded={false}
+                        style={{
+                          ...BTN_RESET,
+                          ...BX,
+                          width: "100%",
+                          display: "flex",
+                          alignItems: "center",
+                          gap: fp(12, 22),
+                          color: "#000",
+                        }}
+                      >
+                        <StepNum n={i + 1} id={`procRing${i}`} size={NUM} />
+                        <span style={{ fontFamily: F_OUTFIT, fontSize: fp(17, 30), fontWeight: 500, lineHeight: 1.2 }}>{s.title}</span>
+                      </button>
+                    )}
                   </li>
                 );
               })}
@@ -854,9 +987,11 @@ export default function ServicePage({ data }) {
                 position: "relative",
                 width: "100%",
                 aspectRatio: stack ? (phone ? "4 / 3" : "16 / 10") : "752 / 727",
-                borderRadius: fl(20, 29),
+                borderRadius: fp(20, 30),
                 overflow: "hidden",
-                background: CARD,
+                background: "transparent", // no dark card colour behind the photo (removes dark corner edges)
+                isolation: "isolate",
+                transform: "translateZ(0)",
                 order: stack ? -1 : 0,
               }}
             >
@@ -952,34 +1087,7 @@ export default function ServicePage({ data }) {
         </p>
         <div style={{ display: "flex", flexDirection: phone ? "column" : "row", gap: phone ? 12 : 14, justifyContent: "center", alignItems: phone ? "stretch" : "center", flexWrap: "wrap", marginTop: fl(28, 40), width: "100%", maxWidth: phone ? 420 : "none" }}>
           <LetsBtn href="/contact" label="Contact Us" size={52} full={phone} />
-          <a
-            href="https://wa.me/917305940914"
-            target="_blank"
-            rel="noreferrer"
-            style={{
-              ...LINK,
-              ...BX,
-              display: phone ? "flex" : "inline-flex",
-              alignItems: "center",
-              justifyContent: "center",
-              gap: 10,
-              height: 52,
-              background: "#fff",
-              color: "#34A853",
-              borderRadius: 60,
-              padding: "0 30px",
-              fontWeight: 600,
-              fontSize: 16,
-              lineHeight: 1,
-              whiteSpace: "nowrap",
-            }}
-          >
-            WhatsApp Us
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#34A853" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-              <path d="M3 21l1.6-4.6A8.5 8.5 0 1112 20.5a8.4 8.4 0 01-4-1z" />
-              <path d="M9 9c0 3 3 6 6 6l1.2-1.4-2-1-1 .6c-.8-.4-1.6-1.2-2-2l.6-1-1-2z" />
-            </svg>
-          </a>
+          <WhatsAppBtn phone={phone} />
         </div>
       </section>
 
@@ -1019,12 +1127,7 @@ export default function ServicePage({ data }) {
             <p style={{ ...T, fontSize: 15, lineHeight: 1.65, marginTop: 12, textWrap: "pretty" }}>
               Whether it's about the program, accommodation, or anything in between — we're happy to help.
             </p>
-            <a href="/contact" style={{ ...LINK, display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 30, fontSize: 15, fontWeight: 600 }}>
-              Contact Us
-              <span style={{ width: 48, height: 48, borderRadius: "50%", background: Y, display: "grid", placeItems: "center" }}>
-                <Chevron size={16} />
-              </span>
-            </a>
+            <FaqContactLink />
           </div>
         </div>
 

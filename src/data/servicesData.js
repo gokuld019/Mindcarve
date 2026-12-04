@@ -50,7 +50,7 @@ const STATS = [
   ["14+", "Years Experience"],
   ["800+", "Completed Projects"],
   ["500+", "Brands Served"],
-  ["500+", "Happy Clients"],
+  ["12+", "Industry Served"],
 ];
 const PARTNERS = "Collaborating with brands to create lasting impressions";
 const FAQ_IMAGE = "https://placehold.co/340x196"; // set to null to hide the FAQ image

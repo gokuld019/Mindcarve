@@ -13,12 +13,14 @@ const SERVICES = SERVICE_SLUGS.map((slug, i) => ({
   href: `/Services/${slug}`,
 }));
 
-// "Our Company" dropdown items. Change the hrefs here if your route folders are named differently.
+// "Our Company" dropdown items. Numbers are generated automatically (01, 02, ...).
+// Change the hrefs here if your route folders are named differently.
+// NOTE: folder names are case-sensitive on Vercel. "/Carrers" and "/blogs" must match your app/ folders exactly.
 const COMPANY = [
-  { no: "01", label: "Career", href: "/Carrers" },
-  // { no: "02", label: "Technologies", href: "/Technology" },
-  { no: "03", label: "Blogs", href: "/blogs" },
-];
+  { label: "Career", href: "/Carrers" },
+  // { label: "Technologies", href: "/Technology" },
+  { label: "Blogs", href: "/blogs" },
+].map((c, i) => ({ ...c, no: String(i + 1).padStart(2, "0") }));
 
 // Every nav item that has a dropdown panel, keyed by its label in NAV_LINKS
 const MENUS = {
@@ -71,8 +73,35 @@ function Chevron({ open, className = "" }) {
   );
 }
 
+/* Dotted-tail arrow: three dots, then a thin solid arrowhead */
+function DottedArrow({ className = "" }) {
+  return (
+    <svg
+      viewBox="0 0 24 24"
+      fill="none"
+      aria-hidden="true"
+      className={`h-[18px] w-[18px] shrink-0 ${className}`}
+    >
+      {/* dotted tail */}
+      <g fill="currentColor">
+        <circle cx="3" cy="12" r="1" />
+        <circle cx="6.8" cy="12" r="1" />
+        <circle cx="10.6" cy="12" r="1" />
+      </g>
+      {/* solid arrowhead */}
+      <path
+        d="M13.5 12H20.5M16.8 8.3L20.5 12L16.8 15.7"
+        stroke="currentColor"
+        strokeWidth="1.2"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 /* ---------------- Desktop dropdown panel (lg and up) ---------------- */
-function MenuPanel({ menu, open }) {
+function MenuPanel({ menu, open, onClose }) {
   const { footer } = menu;
 
   const titleClass =
@@ -99,7 +128,7 @@ function MenuPanel({ menu, open }) {
           }}
         />
 
-        {/* HEADER ROW: menu icon | title | minus icon */}
+        {/* HEADER ROW: menu icon | title | close (X) button */}
         <div className="flex items-center justify-between px-[clamp(20px,5vw,54px)] pb-[clamp(16px,2.6vw,30px)] pt-[22px] text-black">
           <svg
             viewBox="0 0 16 16"
@@ -121,17 +150,25 @@ function MenuPanel({ menu, open }) {
             <span className={titleClass}>{footer.label}</span>
           )}
 
-          <svg
-            viewBox="0 0 16 16"
-            fill="none"
-            stroke="currentColor"
-            strokeWidth="1.6"
-            strokeLinecap="round"
-            aria-hidden="true"
-            className="h-4 w-4 shrink-0"
+          <button
+            type="button"
+            onClick={onClose}
+            tabIndex={open ? 0 : -1}
+            aria-label={`Close ${footer.label} menu`}
+            className="-m-2 flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full border-0 bg-transparent p-0 text-black transition-colors duration-150 hover:bg-[#FEED01] focus-visible:bg-[#FEED01] focus-visible:outline-none"
           >
-            <path d="M2.5 8h11" />
-          </svg>
+            <svg
+              viewBox="0 0 16 16"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              aria-hidden="true"
+              className="h-4 w-4"
+            >
+              <path d="M3 3l10 10M13 3L3 13" />
+            </svg>
+          </button>
         </div>
 
         {/* ITEMS */}
@@ -161,18 +198,7 @@ function MenuPanel({ menu, open }) {
                   <span>{s.no}</span>
                   <span>{s.label}</span>
                 </span>
-                <svg
-                  viewBox="0 0 24 24"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth="1.2"
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  aria-hidden="true"
-                  className="h-[18px] w-[18px] shrink-0"
-                >
-                  <path d="M3 12h17M15 7l5 5-5 5" />
-                </svg>
+                <DottedArrow />
               </Link>
             </li>
           ))}
@@ -188,7 +214,9 @@ function MobileDrawer({ open, pathname, section, setSection, onNavigate }) {
     <div
       id="mobile-menu"
       aria-hidden={!open}
-      className={`fixed inset-0 z-[55] overflow-y-auto overscroll-contain bg-black/95 backdrop-blur-2xl transition-[opacity,visibility] duration-300 lg:hidden ${DRAWER_PT} ${
+      /* FIX: was bg-black/95 + backdrop-blur-2xl (the hero text showed through behind "Home").
+         Now a fully solid black background, so nothing from the page shows through. */
+      className={`fixed inset-0 z-[55] overflow-y-auto overscroll-contain bg-black transition-[opacity,visibility] duration-300 lg:hidden ${DRAWER_PT} ${
         open ? "visible opacity-100" : "invisible opacity-0"
       }`}
     >
@@ -373,24 +401,30 @@ export default function Header() {
     return () => mq.removeEventListener("change", onChange);
   }, []);
 
-  const solid = scrolled || openMenu || mobileOpen;
+  const solid = scrolled || openMenu;
 
   return (
     <>
       <header
         id="hdr"
         ref={headerRef}
+        /* FIX: the header used to have two competing background classes while the menu was open
+           (bg-black/70 and bg-black/95). Now exactly one is chosen:
+           menu open -> solid black | scrolled / desktop dropdown open -> translucent blur | top of page -> transparent */
         className={`fixed inset-x-0 top-0 z-[60] transition-[background-color,backdrop-filter,border-color] duration-[350ms] ${
-          solid
+          mobileOpen
+            ? "border-b border-white/[.08] bg-black"
+            : solid
             ? "border-b border-white/[.08] bg-black/70 backdrop-blur-xl"
             : "border-b border-transparent bg-transparent"
-        } ${mobileOpen ? "bg-black/95" : ""}`}
+        }`}
       >
         <nav
           className={`mx-auto flex max-w-[1728px] items-center justify-between gap-4 px-[clamp(16px,4vw,80px)] ${HEADER_H}`}
         >
           {/* LEFT: logo */}
           <Link href="/" aria-label="mindcarve home" className="shrink-0">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/assets/mindcarve.png"
               alt="mindcarve — Integrated Branding & Communication Agency"
@@ -484,7 +518,12 @@ export default function Header() {
 
         {/* Desktop dropdown panels (Services, Our Company) */}
         {Object.entries(MENUS).map(([label, menu]) => (
-          <MenuPanel key={label} menu={menu} open={openMenu === label} />
+          <MenuPanel
+            key={label}
+            menu={menu}
+            open={openMenu === label}
+            onClose={() => setOpenMenu(null)}
+          />
         ))}
       </header>
 

@@ -8,7 +8,7 @@ export const NAV_LINKS = [
 ];
 
 /* ---------- Trusted clients: 24 logos ----------
-   Files live in /public/client-logos/1.png ... 24.png
+   Files live in /public/client-logos/1.png ... 24.png (4.png is replaced by 25.png)
    Optional: add the real client names below, in the SAME order as the files
    (1.png first). They are used as the image alt text for accessibility / SEO.
    Any missing name falls back to "Client N". */
@@ -20,9 +20,12 @@ const CLIENT_NAMES = [
   // "Chettinad Cement",
 ];
 
-export const CLIENTS = Array.from({ length: 24 }, (_, i) => ({
+/* File used for each slot, in order. Slot 4 uses 25.png instead of 4.png. */
+const CLIENT_FILES = Array.from({ length: 24 }, (_, i) => (i + 1 === 4 ? 25 : i + 1));
+
+export const CLIENTS = CLIENT_FILES.map((file, i) => ({
   name: CLIENT_NAMES[i] || `Client ${i + 1}`,
-  src: `/client-logos/${i + 1}.png`,
+  src: `/client-logos/${file}.png`,
 }));
 
 export const SERVICES = [
@@ -115,7 +118,7 @@ export const FEATURED_WORKS_LARGE = [
     id: "chettinad-cement",
     title: "CHETTINAD CEMENT",
     subtitle: "Strengthening Identity Through Creative Design",
-    tags: ["Branding", "Printing"],
+    tags: ["Branding", "Print", "OOH", "Video","Events"],
     accent: "from-[#0242C2] via-[#013299] to-[#001A5C]",
     logoSrc: "/Clients/chettinad-cement.png",
     badgeText: "Brand System & Collateral",
