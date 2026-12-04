@@ -1,5 +1,6 @@
 "use client";
 
+import { useRef } from "react";
 import FinalHero from "@/components/FinalHero";
 import TrustedClients from "@/components/TrustedClients";
 
@@ -27,16 +28,8 @@ const HEADER_TOP = "top-[64px] sm:top-[72px] lg:top-[84px] 2xl:top-[96px]";
 const FADE =
   "[transition:opacity_0.8s_ease,visibility_0s_0.8s] motion-reduce:[transition:none]";
 
-/* ------------------------------------------------------------------
-   FIX: "Our Trusted Clients" overlapping the tagline on phones / portrait tablets.
-   The Trusted Clients strip sits tight against the bottom of the hero, so the
-   hero gets extra clearance below the tagline on screens under 1024px (TrustedClients.jsx also drops its negative margin there).
-   If you still see a touch of overlap, raise the two numbers marked (TUNE).
-   Desktop (1024px+) is untouched.
-   ------------------------------------------------------------------ */
-// phones (<=720px): the tagline is in normal flow, so add padding under it
+// Trusted Clients spacing fixes for phones / portrait tablets
 const PHONE_CLEARANCE = "max-[720px]:pb-20"; // (TUNE) 80px
-// tablets (721-1023px): taller hero + tagline/cue lifted above the strip
 const TABLET_HEIGHT = "max-[1023px]:h-[600px]"; // (TUNE)
 const TABLET_BOTTOM = "max-[1023px]:bottom-20"; // (TUNE) 80px
 
@@ -48,7 +41,21 @@ export default function HeroSection({
   glowRef,
   cueRef,
 }) {
+  // Stone latch: once settled, the stone stays hidden (until page reload).
+  // This stops it fading back in at its base position (top center) on scroll-up.
+  const stoneGone = useRef(false);
+  if (settled) stoneGone.current = true;
+  const stoneHidden = stoneGone.current;
+
+  // Text / cue follow `settled` exactly as in the original.
   const hideOnSettled = settled ? "!opacity-0 invisible" : "";
+
+  // Stone: opacity + visibility only (never display:none), and NO transition,
+  // so it can never fade in. `!` beats the inline styles GSAP sets.
+  const stoneFade = stoneHidden ? "!transition-none" : FADE;
+  const hideStone = stoneHidden
+    ? "!opacity-0 !invisible pointer-events-none"
+    : "";
 
   return (
     <section className={`relative isolate overflow-hidden ${HEADER_PT}`}>
@@ -77,12 +84,12 @@ export default function HeroSection({
           </span>
         </h1>
 
-        {/* STONE (fixed 732:1320 ratio, same as the artwork) */}
+        {/* STONE (fixed 732:1320 ratio, same as the artwork) - 1st screen only */}
         <div
           id="stoneWrap"
           ref={stoneWrapRef}
           aria-hidden="true"
-          className={`absolute left-[50.5%] top-[clamp(36px,2.4vw,44px)] z-[2] aspect-[732/1320] w-[clamp(200px,19vw,330px)] -translate-x-1/2 select-none ${FADE} max-[720px]:relative max-[720px]:left-auto max-[720px]:top-auto max-[720px]:mx-auto max-[720px]:mt-7 max-[720px]:w-[min(52vw,240px)] max-[720px]:translate-x-0 ${hideOnSettled}`}
+          className={`absolute left-[50.5%] top-[clamp(36px,2.4vw,44px)] z-[2] aspect-[732/1320] w-[clamp(200px,19vw,330px)] -translate-x-1/2 select-none ${stoneFade} max-[720px]:relative max-[720px]:left-auto max-[720px]:top-auto max-[720px]:mx-auto max-[720px]:mt-7 max-[720px]:w-[min(52vw,240px)] max-[720px]:translate-x-0 ${hideStone}`}
         >
           <div
             id="stoneGlow"

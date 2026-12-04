@@ -47,10 +47,10 @@ const values = (intro, cards, center) => {
 
 // Shared by all pages (change per page if you like)
 const STATS = [
-  ["14+", "Years Experience"],
+  ["15+", "Years Experience"],
   ["800+", "Completed Projects"],
   ["500+", "Brands Served"],
-  ["12+", "Industry Served"],
+  ["12+", "Industries Served"],
 ];
 const PARTNERS = "Collaborating with brands to create lasting impressions";
 const FAQ_IMAGE = "https://placehold.co/340x196"; // set to null to hide the FAQ image

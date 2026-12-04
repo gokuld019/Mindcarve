@@ -1,4 +1,18 @@
+import Link from "next/link";
 import { ABOUT_STATS } from "@/data/landingData";
+
+/* Route of the About Us page. Must match your app/ folder name exactly
+   (case-sensitive on Vercel). Examples: "/Aboutus", "/About", "/about-us".
+   Tip: use the same path your header's "About" link uses (NAV_LINKS in landingData). */
+const ABOUT_PAGE = "/Aboutus";
+
+/* Divider between stats, same style as the process-step lines:
+   a thin line that fades out at both ends.
+   Phones (stacked): horizontal line on top of the cell, fading left/right.
+   640px+ (3 columns): vertical line on the left of the cell, fading top/bottom. */
+const DIVIDER =
+  "pointer-events-none absolute left-[8%] right-[8%] top-0 h-px bg-gradient-to-r from-transparent via-[#D9D8CB]/45 to-transparent " +
+  "sm:left-0 sm:right-auto sm:top-[8%] sm:bottom-[8%] sm:h-auto sm:w-px sm:bg-gradient-to-b";
 
 export default function AboutSection() {
   return (
@@ -27,13 +41,11 @@ export default function AboutSection() {
           Creativity With Purpose. Digital With Impact.
         </p>
 
-        {/* Button
-            CHANGED: the + circle keeps its smooth 90deg rotation AND fades
-            yellow -> white on hover. The transition list names transform, translate,
-            scale and rotate (not just transform) so the rotation still animates
-            whichever way Tailwind applies rotate-90. The pill fades white -> yellow. */}
-        <a
-          href="#contact"
+        {/* Button: opens the About Us page.
+            The + circle keeps its smooth 90deg rotation AND fades yellow -> white on hover;
+            the pill fades white -> yellow. */}
+        <Link
+          href={ABOUT_PAGE}
           className="group mt-[clamp(24px,3vw,48px)] inline-flex items-center no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FEED01]"
         >
           <span className="grid h-[44px] w-[44px] shrink-0 place-items-center rounded-full bg-[#FEED01] transition-[transform,translate,scale,rotate,background-color] duration-300 will-change-transform group-hover:rotate-90 group-hover:bg-white xl:h-[46px] xl:w-[46px]">
@@ -51,20 +63,19 @@ export default function AboutSection() {
           <span className="inline-flex h-[44px] items-center whitespace-nowrap rounded-full bg-white px-5 text-[14px] font-medium text-black transition-colors duration-300 group-hover:bg-[#FEED01] sm:text-[15px] xl:h-[46px] xl:px-6 xl:text-[16px]">
             Discover Our Story
           </span>
-        </a>
+        </Link>
       </div>
 
-      {/* Stats row: stacked on phones, 3 columns from 640px */}
+      {/* Stats row: stacked on phones, 3 columns from 640px.
+          Dividers are fading gradient lines (see DIVIDER) instead of hard borders. */}
       <div className="mx-auto mt-[clamp(40px,5vw,84px)] grid max-w-[1320px] grid-cols-1 items-center overflow-hidden rounded-[24px] bg-white/[.02] outline outline-1 -outline-offset-1 outline-white/[.06] sm:grid-cols-3 sm:rounded-[28px]">
         {ABOUT_STATS.map((stat, index) => (
           <div
             key={stat.label}
-            className={`flex flex-col items-center px-4 py-8 text-center sm:px-5 sm:py-[clamp(28px,3.2vw,52px)] ${
-              index > 0
-                ? "border-t border-[#D9D8CB]/20 sm:border-l sm:border-t-0"
-                : ""
-            }`}
+            className="relative flex flex-col items-center px-4 py-8 text-center sm:px-5 sm:py-[clamp(28px,3.2vw,52px)]"
           >
+            {index > 0 && <span aria-hidden="true" className={DIVIDER} />}
+
             <span className="mb-2.5 text-[12px] font-normal uppercase tracking-[0.14em] text-[#8a8a8a] sm:mb-3 sm:text-[13px]">
               {stat.tag}
             </span>

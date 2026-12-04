@@ -172,7 +172,7 @@ export const PROJECTS = [
     tags: ["Branding", "Printing"],
     // Card thumbnail on /Portfolio. Uses the big image for now;
     // later you can drop a dedicated one in public/Clients/ and change this path.
-    image: "/Kundapuram.png",
+    image: "/kundapuram.png",
 
     detail: {
       overview: {
@@ -180,7 +180,7 @@ export const PROJECTS = [
         title: "A Brand Built to Be Remembered",
         description:
           "A cohesive brand identity and collateral set that gives Kundapuram a confident, recognisable presence. We focused on a strong visual language, consistent typography and thoughtfully designed touchpoints across print and digital.",
-        image: "/Kundapuram.png", // big image (public/Kundapuram.png)
+        image: "/kundapuram.png", 
       },
       // Gallery images are defined in PortfolioDetail.jsx (KUNDAPURAM_GALLERY)
       gallery: [],

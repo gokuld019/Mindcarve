@@ -28,10 +28,10 @@ const FEATURES = [
 ];
 
 const STATS = [
-  { value: "14", label: "Years Experience" },
+  { value: "15", label: "Years Experience" },
   { value: "800", label: "Completed Projects" },
   { value: "500", label: "Brands Served" },
-  { value: "500", label: "Happy Clients" },
+  { value: "12", label: "Industries Served" },
 ];
 
 const PERKS = [
@@ -223,7 +223,7 @@ export default function CareersPage() {
             Build Your Career Create <b className={`font-bold ${Y}`}>Something Amazing!</b>
           </h1>
           <p className="mb-8 mt-5 max-w-[830px] text-[clamp(16px,14px_+_.6vw,22px)] leading-[1.65] text-[#B3B3B3] [text-wrap:pretty] sm:mt-6">
-            Bring your ideas to life at Mind Carve, where creative minds think beyond the obvious. Explore possibilities and create impactful brands, campaigns and experiences.
+            Bring your ideas to life at MindCarve, where creative minds think beyond the obvious. Explore possibilities and create impactful brands, campaigns and experiences.
           </p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
             <PlusButton href="#apply">Join Our Team</PlusButton>

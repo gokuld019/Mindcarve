@@ -465,7 +465,7 @@ export default function FinalHero({ settled }) {
       aria-hidden={settled ? undefined : "true"}
       className={`absolute inset-0 z-[4] flex flex-col items-center justify-center text-center ${
         settled
-          ? "visible translate-y-0 opacity-100 [transition:opacity_1s_ease_0.2s,transform_1.2s_cubic-bezier(0.2,0.8,0.2,1)_0.2s,visibility_0s]"
+          ? "visible translate-y-0 opacity-100 [transition:opacity_1s_ease_0.3s,transform_1.2s_cubic-bezier(0.2,0.8,0.2,1)_0.3s,visibility_0s]"
           : "pointer-events-none invisible translate-y-6 opacity-0 [transition:opacity_1s_ease,transform_1.2s_cubic-bezier(0.2,0.8,0.2,1),visibility_0s_1s]"
       }`}
     >

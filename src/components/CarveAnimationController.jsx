@@ -22,6 +22,18 @@ const SHARD_KEY = {
 };
 const keyOf = (name) => SHARD_KEY[name] ?? name;
 
+/* Permanently hide the 1st-screen stone. Inline !important beats classes and the
+   loop's own inline styles, and a hidden parent can no longer be overridden by a
+   child that was set to visibility:visible. */
+function killStone(els) {
+  els.forEach((el) => {
+    if (!el) return;
+    el.style.setProperty("opacity", "0", "important");
+    el.style.setProperty("visibility", "hidden", "important");
+    el.style.setProperty("pointer-events", "none", "important");
+  });
+}
+
 export default function CarveAnimationController({
   stoneWrapRef,
   stoneInnerRef,
@@ -36,6 +48,8 @@ export default function CarveAnimationController({
   const fxRef = useRef(null);
   const spacerRef = useRef(null);
   const callbacksRef = useRef({ onFxReady, onCardLandChange, onSettled });
+  // Once true, the carve intro is finished for good (until page reload).
+  const doneRef = useRef(false);
 
   useEffect(() => {
     callbacksRef.current = { onFxReady, onCardLandChange, onSettled };
@@ -54,6 +68,12 @@ export default function CarveAnimationController({
     const cracks = cracksRef.current;
     const glow = glowRef.current;
     const cue = cueRef.current;
+
+    // Intro already finished earlier: do NOT rebuild it, just keep the stone gone.
+    if (doneRef.current) {
+      killStone([stoneWrap, stoneInner, cracks, glow]);
+      return;
+    }
 
     if (!fx || !spacer || !stoneWrap || !stoneInner || !cracks || !glow || !cue) {
       return;
@@ -367,6 +387,12 @@ export default function CarveAnimationController({
     function settle() {
       if (settledDone) return;
       settledDone = true;
+      doneRef.current = true;
+      // Lock the 1st-screen stone away for good, and hide every flying piece.
+      killStone([stoneWrap, stoneInner, cracks, glow]);
+      pieces.forEach((p) => {
+        p.el.style.visibility = "hidden";
+      });
       callbacksRef.current.onSettled();
     }
 
@@ -472,13 +498,15 @@ export default function CarveAnimationController({
       }
     }
 
-    const onResize = () => measure();
+    const onResize = () => {
+      if (!doneRef.current) measure();
+    };
     window.addEventListener("resize", onResize);
     window.addEventListener("load", start);
 
     if (document.fonts && document.fonts.ready) {
       document.fonts.ready.then(() => {
-        if (!cancelled && started) measure();
+        if (!cancelled && started && !doneRef.current) measure();
       });
     }
 
@@ -490,7 +518,8 @@ export default function CarveAnimationController({
       window.removeEventListener("resize", onResize);
       window.removeEventListener("load", start);
       fx.innerHTML = "";
-      spacer.style.height = "0px";
+      // Keep the page length once the intro is done so the layout does not shrink.
+      if (!doneRef.current) spacer.style.height = "0px";
     };
   }, [stoneWrapRef, stoneInnerRef, cracksRef, glowRef, cueRef, slotRefs]);
 

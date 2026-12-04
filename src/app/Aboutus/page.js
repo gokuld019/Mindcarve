@@ -29,7 +29,7 @@ const CONTOUR_BG = (() => {
   return `url("data:image/svg+xml,${encodeURIComponent(svg)}")`;
 })();
 
-const STATS = [['15', 'Years Experience'], ['800', 'Completed Projects'], ['500', 'Brands Served'], ['12', 'Industry Served']];
+const STATS = [['15', 'Years Experience'], ['800', 'Completed Projects'], ['500', 'Brands Served'], ['12', 'Industries Served']];
 
 /* ---------- Client logos: files inside /public/client-logos ----------
    >>> Replace these file names with your real ones. Add or remove freely. */
