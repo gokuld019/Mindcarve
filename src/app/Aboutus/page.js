@@ -9,6 +9,11 @@ const rethink = Rethink_Sans({ subsets: ['latin'], weight: ['400', '700'], varia
 const jakarta = Plus_Jakarta_Sans({ subsets: ['latin'], weight: ['400', '500', '700', '800'], variable: '--font-jakarta' });
 const righteous = Righteous({ subsets: ['latin'], weight: '400', variable: '--font-righteous' });
 
+/* ---------- Image aspect ratio (width / height) ----------
+   Used only for the founder photo. The team photo (/updatefamily.png) now sizes itself
+   from the real file, so it needs no ratio. */
+const FOUNDER_RATIO = '782 / 754'; // /public/Founder/Aaruth.png
+
 /* ---------- Contour-line texture (white sections + team cards) ----------
    Generated SVG, no image file needed. To use your own exported texture instead,
    replace the whole value with e.g.  'url(/images/contour.png)'  */
@@ -344,23 +349,26 @@ export default function Page() {
       </section>
       <section className="relative z-[2] -mt-[clamp(110px,17vw,300px)] pb-[clamp(48px,7vw,20px)] pt-[clamp(24px,3vw,48px)]">
         <div className={W}>
-          {/* ratio: 4:5 on phones, 16:9 on tablets, 1382:669 from laptops up */}
-          <div className="relative mx-auto aspect-[4/5] max-w-[1382px] overflow-hidden rounded-[clamp(18px,2vw,32px)] ring-1 ring-inset ring-white/10 sm:aspect-[16/9] lg:aspect-[1382/669]">
+          {/* Full photo on every screen, edge to edge inside the card: no side gaps, never cropped.
+              The image sizes itself from the real file (w-full + h-auto), so no ratio is needed.
+              Phones: caption sits BELOW the photo. 640px and up: caption overlays the photo. */}
+          <div className="relative mx-auto max-w-[1382px] overflow-hidden rounded-[clamp(18px,2vw,32px)] bg-black ring-1 ring-inset ring-white/10">
             <Image
-              className="h-full w-full object-cover"
+              className="block h-auto w-full"
               src="/updatefamily.png"
               alt=""
-              fill
+              width={1920}
+              height={1070}
               sizes="(max-width: 1728px) 100vw, 1382px"
-              style={{ objectFit: 'cover' }}
+              priority
             />
-            <div className="absolute inset-0 z-[1] bg-[linear-gradient(0deg,rgba(0,0,0,.85),transparent_55%)]" />
+            <div className="pointer-events-none absolute inset-0 z-[1] hidden bg-[linear-gradient(0deg,rgba(0,0,0,.85),transparent_55%)] sm:block" />
 
-            {/* Bottom row: card on the LEFT, pills on the RIGHT (stacked on phones) */}
-            <div className="absolute inset-x-[clamp(12px,3vw,48px)] bottom-[clamp(12px,3vw,48px)] z-[2] flex flex-col items-start gap-3 sm:flex-row sm:items-end sm:justify-between sm:gap-4">
+            {/* Caption row: card on the LEFT, pills on the RIGHT */}
+            <div className="z-[2] flex flex-col items-start gap-3 p-3 sm:absolute sm:inset-x-[clamp(12px,3vw,48px)] sm:bottom-[clamp(12px,3vw,48px)] sm:flex-row sm:items-end sm:justify-between sm:gap-4 sm:p-0">
               {/* LEFT: brain icon + Creative Minds / Passionate People */}
-              <div className="flex items-center gap-3 rounded-[18px] bg-[rgba(10,10,12,.9)] p-3 ring-[1.35px] ring-inset ring-white/15 backdrop-blur-[16px] sm:gap-5 sm:rounded-[22px] sm:p-[21px]">
-                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FFE600]/15 ring-[1.35px] ring-inset ring-[#FFE600]/30 sm:h-14 sm:w-14 sm:rounded-2xl">
+              <div className="flex items-center gap-3 rounded-[18px] bg-[rgba(10,10,12,.9)] p-3 ring-[1.35px] ring-inset ring-white/15 backdrop-blur-[16px] sm:gap-5 sm:rounded-[22px] sm:p-[clamp(10px,1.5vw,21px)]">
+                <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl bg-[#FFE600]/15 ring-[1.35px] ring-inset ring-[#FFE600]/30 sm:h-[clamp(40px,4vw,56px)] sm:w-[clamp(40px,4vw,56px)] sm:rounded-2xl">
                   <svg
                     viewBox="0 0 24 24"
                     fill="none"
@@ -383,17 +391,17 @@ export default function Page() {
                   </svg>
                 </span>
                 <div>
-                  <strong className="block text-[15px] font-bold sm:text-[18px]">Creative Minds</strong>
-                  <em className="text-[13px] font-medium not-italic text-[#FFE600] sm:text-[16px]">Passionate People</em>
+                  <strong className="block text-[15px] font-bold sm:text-[clamp(14px,1.3vw,18px)]">Creative Minds</strong>
+                  <em className="text-[13px] font-medium not-italic text-[#FFE600] sm:text-[clamp(12px,1.15vw,16px)]">Passionate People</em>
                 </div>
               </div>
 
               {/* RIGHT: Strategic Brand Building + Technology & High Impact Design */}
               <div className="flex flex-wrap gap-2 sm:justify-end sm:gap-3">
-                <span className="flex items-center gap-2 rounded-[11px] bg-[#101012] px-3 py-2 text-[13px] ring-[1.35px] ring-inset ring-white/5 sm:gap-[11px] sm:px-4 sm:text-[16px]">
+                <span className="flex items-center gap-2 rounded-[11px] bg-[#101012] px-3 py-2 text-[13px] ring-[1.35px] ring-inset ring-white/5 sm:gap-[11px] sm:px-[clamp(10px,1.2vw,16px)] sm:text-[clamp(12px,1.15vw,16px)]">
                   <i className="h-[9px] w-[9px] shrink-0 bg-[#FFE600]" />Strategic Brand Building
                 </span>
-                <span className="flex items-center gap-2 rounded-[11px] bg-[#101012] px-3 py-2 text-[13px] ring-[1.35px] ring-inset ring-white/5 sm:gap-[11px] sm:px-4 sm:text-[16px]">
+                <span className="flex items-center gap-2 rounded-[11px] bg-[#101012] px-3 py-2 text-[13px] ring-[1.35px] ring-inset ring-white/5 sm:gap-[11px] sm:px-[clamp(10px,1.2vw,16px)] sm:text-[clamp(12px,1.15vw,16px)]">
                   <i className="h-[9px] w-[9px] shrink-0 bg-[#FFE600]" />Technology &amp; High Impact Design
                 </span>
               </div>
@@ -508,7 +516,7 @@ export default function Page() {
             <br className="max-[640px]:hidden" />
             MindCarve
           </h2>
-          <div className="mt-[clamp(28px,4vw,64px)] grid grid-cols-1 overflow-hidden rounded-[clamp(20px,2vw,24px)] bg-black text-left text-white lg:min-h-[735px] lg:grid-cols-2">
+          <div className="mt-[clamp(28px,4vw,64px)] grid grid-cols-1 overflow-hidden rounded-[clamp(20px,2vw,24px)] bg-black text-left text-white lg:grid-cols-2">
             <div className="flex flex-col justify-center gap-[clamp(28px,4vw,76px)] px-[clamp(20px,7.5vw,118px)] py-[clamp(28px,7.5vw,134px)]">
               <div>
                 <div className="mb-5 flex items-center gap-[15px] text-[13px] font-semibold sm:mb-7 sm:text-[15px]">
@@ -528,15 +536,19 @@ export default function Page() {
                 </div>
               </div>
             </div>
-            {/* ratio: 4:5 on phones, 16:10 on tablets, fills the row from 1024px */}
-            <div className="relative aspect-[4/5] bg-black before:absolute before:inset-y-0 before:left-0 before:z-[1] before:hidden before:w-[72px] before:bg-[linear-gradient(90deg,#000,transparent)] before:content-[''] sm:aspect-[16/10] lg:aspect-auto lg:min-h-[420px] lg:before:block">
+            {/* Full photo on every screen: one fixed ratio (FOUNDER_RATIO), never cropped.
+                Stacks under the text on phones/tablets, sits on the right from 1024px. */}
+            <div
+              className="relative w-full bg-black before:absolute before:inset-y-0 before:left-0 before:z-[1] before:hidden before:w-[72px] before:bg-[linear-gradient(90deg,#000,transparent)] before:content-[''] lg:self-center lg:before:block"
+              style={{ aspectRatio: FOUNDER_RATIO }}
+            >
               <Image
-                className="object-cover"
+                className="object-contain"
                 src="/Founder/Aaruth.png"
                 alt="Aaruth Rajendra"
                 fill
                 sizes="(max-width: 1024px) 100vw, 50vw"
-                style={{ objectFit: 'cover' }}
+                style={{ objectFit: 'contain' }}
               />
             </div>
           </div>
@@ -639,7 +651,7 @@ export default function Page() {
               <div className="mt-8 flex w-full flex-col items-center gap-3 sm:mt-10 sm:w-auto sm:flex-row sm:justify-center sm:gap-4 xl:mt-12">
                 <Link
                   href="/Contactus"
-                  className={`group inline-flex w-full max-w-[340px] items-center justify-center gap-1 no-underline sm:w-auto sm:max-w-none ${FOCUS}`}
+                  className={`gap-2 group inline-flex w-full max-w-[340px] items-center justify-center gap-1 no-underline sm:w-auto sm:max-w-none ${FOCUS}`}
                 >
                   <span className="grid h-[48px] w-[48px] shrink-0 place-items-center rounded-full bg-[#FEED01] transition-transform duration-300 will-change-transform group-hover:rotate-90 xl:h-[50px] xl:w-[50px]">
                     <svg

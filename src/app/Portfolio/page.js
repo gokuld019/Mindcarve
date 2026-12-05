@@ -141,7 +141,7 @@ export default function PortfolioPage() {
                     the pill fades white -> yellow. */}
                 <Link
                   href={`/Portfolio/${p.id}`}
-                  className={`group/btn inline-flex items-center no-underline ${FOCUS}`}
+                  className={`gap-2 group/btn inline-flex items-center no-underline ${FOCUS}`}
                 >
                   <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#FEED01] transition-[transform,translate,scale,rotate,background-color] duration-300 will-change-transform group-hover/btn:rotate-90 group-hover/btn:bg-white sm:h-[45px] sm:w-[45px]">
                     <svg
@@ -237,7 +237,7 @@ export default function PortfolioPage() {
               <a
                 href={PORTFOLIO_PDF}
                 download
-                className={`group/btn flex w-full items-center no-underline lg:inline-flex lg:w-auto ${FOCUS}`}
+                className={`gap-2 group/btn flex w-full items-center no-underline lg:inline-flex lg:w-auto ${FOCUS}`}
               >
                 <span className="grid h-[52px] w-[52px] shrink-0 place-items-center rounded-full bg-[#FEED01] transition-colors duration-300 group-hover/btn:bg-white lg:h-16 lg:w-16">
                   <Download />
@@ -285,7 +285,7 @@ export default function PortfolioPage() {
                     The + circle rotates 90deg and fades yellow -> white; the pill fades white -> yellow. */}
                 <Link
                   href="/Contactus"
-                  className={`group/btn flex w-full items-center no-underline sm:inline-flex sm:w-auto ${FOCUS}`}
+                  className={`gap-2 group/btn flex w-full items-center no-underline sm:inline-flex sm:w-auto ${FOCUS}`}
                 >
                   <span className="grid h-[52px] w-[52px] shrink-0 place-items-center rounded-full bg-[#FEED01] transition-[transform,translate,scale,rotate,background-color] duration-300 will-change-transform group-hover/btn:rotate-90 group-hover/btn:bg-white">
                     <svg

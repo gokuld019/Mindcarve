@@ -95,7 +95,7 @@ export const PROJECTS = [
         title: "Homes With a Distinct Identity",
         description:
           "A refined brand and website that presents Staar Homes projects with the quality and confidence buyers look for. We focused on architectural elegance, clean typography, and a seamless digital experience.",
-        image: "/Staar-homes.png", // Big image path (update this)
+        image: "/staar-homes.png", // Big image path (update this)
       },
       gallery: [
         "/Staar-Homes/Staar-Homes1.webp", // Added your specific image here

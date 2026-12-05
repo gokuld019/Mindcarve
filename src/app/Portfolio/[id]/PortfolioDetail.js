@@ -199,7 +199,7 @@ export default function PortfolioDetail({ id }) {
                 The + circle rotates 90deg and fades yellow -> white; the pill fades white -> yellow. */}
             <Link
               href="/Contactus"
-              className={`group inline-flex w-full items-center no-underline sm:w-auto ${FOCUS}`}
+              className={`gap-2 group inline-flex w-full items-center no-underline sm:w-auto ${FOCUS}`}
             >
               <span className="grid h-[52px] w-[52px] shrink-0 place-items-center rounded-full bg-[#FEED01] transition-[transform,translate,scale,rotate,background-color] duration-300 will-change-transform group-hover:rotate-90 group-hover:bg-white">
                 <svg

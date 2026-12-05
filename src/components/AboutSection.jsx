@@ -46,7 +46,7 @@ export default function AboutSection() {
             the pill fades white -> yellow. */}
         <Link
           href={ABOUT_PAGE}
-          className="group mt-[clamp(24px,3vw,48px)] inline-flex items-center no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FEED01]"
+          className="gap-2 group mt-[clamp(24px,3vw,48px)] inline-flex items-center no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FEED01]"
         >
           <span className="grid h-[44px] w-[44px] shrink-0 place-items-center rounded-full bg-[#FEED01] transition-[transform,translate,scale,rotate,background-color] duration-300 will-change-transform group-hover:rotate-90 group-hover:bg-white xl:h-[46px] xl:w-[46px]">
             <svg

@@ -56,7 +56,7 @@ export default function CtaBannerSection() {
               {/* CHANGED: gap-1 -> gap-0 (no space between the + circle and the pill) */}
               <Link
                 href="/Contactus"
-                className={`group inline-flex w-full max-w-[340px] items-center justify-center gap-0 no-underline sm:w-auto sm:max-w-none ${FOCUS}`}
+                className={`gap-2 group inline-flex w-full max-w-[340px] items-center justify-center gap-0 no-underline sm:w-auto sm:max-w-none ${FOCUS}`}
               >
                 <span className="grid h-[48px] w-[48px] shrink-0 place-items-center rounded-full bg-[#FEED01] transition-transform duration-300 will-change-transform group-hover:rotate-90 xl:h-[50px] xl:w-[50px]">
                   <svg

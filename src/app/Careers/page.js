@@ -117,6 +117,7 @@ const BTN = `inline-flex cursor-pointer items-center justify-center gap-[10px] w
    Button: exact copy of the AboutSection "Discover Our Story" button
    - yellow circle with "+" (rotates 90deg + fades to white on hover)
    - white pill that fades to yellow on hover
+   - gap-2 between the circle and the pill
    `onYellow` is only used on the yellow CTA strip, where a yellow
    circle would be invisible, so the circle is black there.
    ============================================================ */
@@ -124,7 +125,7 @@ function PlusButton({ href, children, onYellow = false, className = "" }) {
   return (
     <a
       href={href}
-      className={`group inline-flex items-center no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FEED01] ${className}`}
+      className={`group inline-flex items-center gap-2 no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FEED01] ${className}`}
     >
       <span
         className={`grid h-[44px] w-[44px] shrink-0 place-items-center rounded-full transition-[transform,translate,scale,rotate,background-color] duration-300 will-change-transform group-hover:rotate-90 group-hover:bg-white xl:h-[46px] xl:w-[46px] ${

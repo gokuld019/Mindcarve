@@ -265,7 +265,7 @@ function LetsBtn({ href, label, size, full, plus = false }) {
         ...LINK,
         ...(full ? { display: "flex", width: "100%" } : { display: "inline-flex" }),
         alignItems: "center",
-        gap: 0,
+        gap: 8,
       }}
     >
       <span

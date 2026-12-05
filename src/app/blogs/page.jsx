@@ -5,6 +5,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { Outfit, Rethink_Sans, Plus_Jakarta_Sans } from "next/font/google";
 
+// articles.js lives in the same folder as this file: src/app/blogs/articles.js
+import { ARTICLES } from "./articles";
+
 const outfit = Outfit({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--f-outfit" });
 const rethink = Rethink_Sans({ subsets: ["latin"], weight: ["400", "700"], variable: "--f-rethink" });
 const jakarta = Plus_Jakarta_Sans({ subsets: ["latin"], weight: ["400", "500", "700", "800"], variable: "--f-jakarta" });
@@ -13,78 +16,36 @@ const PER_PAGE = 6;
 
 const FILTERS = ["Brand Strategy", "Conversion & UX", "Performance Marketing", "Web Design", "Content Strategy"];
 
-const FEATURED = {
-  slug: "brand-not-representing-business",
-  badge: "★ Featured Long-Form Read",
-  before: "When Your Brand Does Not Represent the Quality of Your",
-  highlight: "Business ?",
-  read: "12 min read",
-  published: "Published January 2026",
-  image: "https://placehold.co/1568x720",
-};
+/* ---------- Build listing from ARTICLES so new articles appear automatically ---------- */
+const POSTS = Object.entries(ARTICLES).map(([slug, a]) => {
+  const metaMatch = a.meta?.match(/Published\s+(.+?)\s*•\s*(.+)/i) || [];
+  return {
+    slug,
+    label: a.badge,
+    date: metaMatch[1] ?? "",
+    read: metaMatch[2] ?? "",
+    titleText: (a.title ?? "").trim(),
+    accent: (a.accent ?? "").trim(),
+    title: `${a.title} ${a.accent}`.replace(/\s+/g, " ").trim(),
+    text: a.summary,
+    categories: a.categories ?? [],
+    image: a.coverImage,
+  };
+});
 
-const POSTS = [
-  {
-    slug: "brand-not-representing-business",
-    label: "Brand Evolution",
-    date: "June 9, 2026",
-    read: "4 min read",
-    title: "When Your Brand Does Not Represent the Quality of Your Business ?",
-    text: "Discover how evolving your brand identity, visual consistency and messaging can align your brand with your business growth and market position.",
-    categories: ["Brand Strategy"],
-    image: "https://placehold.co/430x242",
-  },
-  {
-    slug: "website-drives-customers-away",
-    label: "User Experience",
-    date: "June 9, 2026",
-    read: "5 min read",
-    title: "A Website Can Look Great but Still Drive Customers Away",
-    text: "Discover how poor navigation, unclear messaging and weak user experience can drive visitors away, even from visually attractive websites, and learn how to create a website that keeps users engaged.",
-    categories: ["Conversion & UX", "Web Design"],
-    image: "https://placehold.co/453x255",
-  },
-  {
-    slug: "traffic-but-no-enquiries",
-    label: "Lead Conversion",
-    date: "June 9, 2026",
-    read: "4 min read",
-    title: "Your Website Gets Traffic, But Where Are the Enquiries?",
-    text: "Discover why website visitors aren't converting into enquiries and how better design, user experience and clear calls to action can turn traffic into valuable business leads.",
-    categories: ["Conversion & UX", "Web Design"],
-    image: "https://placehold.co/430x242",
-  },
-  {
-    slug: "customers-can-find-you",
-    label: "Digital Visibility",
-    date: "June 9, 2026",
-    read: "5 min read",
-    title: "Your Customers Are Looking for You. Can They Find You?",
-    text: "Discover why having a website isn't enough and how search visibility, relevant content and brand discoverability help the right customers find your business when they are searching.",
-    categories: ["Performance Marketing"],
-    image: "https://placehold.co/454x255",
-  },
-  {
-    slug: "marketing-activity-business-success",
-    label: "Strategic Marketing",
-    date: "May 28, 2026",
-    read: "6 min read",
-    title: "When Marketing Activity Doesn't Translate Into Business Success",
-    text: "Understand why marketing activity doesn't always deliver business results and how strategic planning, clear objectives and meaningful performance metrics can turn marketing efforts into measurable business growth.",
-    categories: ["Performance Marketing"],
-    image: "https://placehold.co/458x258",
-  },
-  {
-    slug: "good-looking-content-not-enough",
-    label: "Content Strategy",
-    date: "June 9, 2026",
-    read: "5 min read",
-    title: "Good-Looking Content Isn't Enough to Make People Remember Your Brand",
-    text: "Discover how strategic storytelling, consistent brand identity and meaningful content help businesses move beyond likes and views to build lasting brand recognition and audience connections.",
-    categories: ["Content Strategy"],
-    image: "https://placehold.co/453x255",
-  },
-];
+/* ---------- Featured = the FIRST blog (it also stays in the grid below) ---------- */
+const first = POSTS[0];
+const FEATURED = first
+  ? {
+      slug: first.slug,
+      badge: "★ Featured Long-Form Read",
+      before: first.titleText,
+      highlight: first.accent,
+      read: first.read,
+      published: first.date ? `Published ${first.date}` : "",
+      image: first.image,
+    }
+  : null;
 
 /* ---------- icons ---------- */
 const Svg = ({ size, color = "currentColor", sw = 2, children, fill = "none" }) => (
@@ -123,14 +84,12 @@ function pageList(current, total) {
   return out;
 }
 
-/* ---------- About Us button (exact copy of "Discover Our Story") ----------
-   yellow + circle: rotates 90deg and fades yellow -> white on hover
-   white pill: fades white -> yellow on hover */
+/* ---------- About Us button (gap-2 between the circle and the pill) ---------- */
 function AboutBtn({ href, as: Tag = "a", className = "", children }) {
   return (
     <Tag
       href={href}
-      className={`group inline-flex items-center no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FEED01] ${className}`}
+      className={`group inline-flex items-center gap-2 no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FEED01] ${className}`}
     >
       <span className="grid h-[44px] w-[44px] shrink-0 place-items-center rounded-full bg-[#FEED01] transition-[transform,translate,scale,rotate,background-color] duration-300 will-change-transform group-hover:rotate-90 group-hover:bg-white xl:h-[46px] xl:w-[46px]">
         <svg viewBox="0 0 24 24" fill="none" stroke="#000" strokeWidth="2" aria-hidden="true" className="h-[18px] w-[18px]">
@@ -181,6 +140,7 @@ export default function BlogPage() {
   };
 
   const onShare = async () => {
+    if (!FEATURED) return;
     const url = `${window.location.origin}/blogs/${FEATURED.slug}`;
     try {
       if (navigator.share) await navigator.share({ title: "Mind Carve", url });
@@ -219,59 +179,61 @@ export default function BlogPage() {
             Discover More
           </AboutBtn>
 
-          {/* Featured article */}
-          <article className="relative mt-[clamp(60px,7.2vw,125px)] flex min-h-[720px] flex-col justify-between overflow-hidden rounded-[18px] p-[52px] max-[1100px]:min-h-[620px] max-[1100px]:p-8 max-[640px]:min-h-[560px] max-[640px]:p-5">
-            <Image className="object-cover" src={FEATURED.image} alt="" fill sizes="(max-width: 1728px) 100vw, 1568px" />
-            <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(0,0,0,.8)_0%,rgba(0,0,0,.3)_59%,rgba(0,0,0,0)_100%)]" />
+          {/* Featured article = first blog (also shown in the grid below) */}
+          {FEATURED && (
+            <article className="relative mt-[clamp(60px,7.2vw,125px)] flex min-h-[720px] flex-col justify-between overflow-hidden rounded-[18px] p-[52px] max-[1100px]:min-h-[620px] max-[1100px]:p-8 max-[640px]:min-h-[560px] max-[640px]:p-5">
+              <Image className="object-cover" src={FEATURED.image} alt="" fill sizes="(max-width: 1728px) 100vw, 1568px" />
+              <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(0,0,0,.8)_0%,rgba(0,0,0,.3)_59%,rgba(0,0,0,0)_100%)]" />
 
-            <div className="relative flex flex-wrap items-start justify-between gap-4">
-              <span className="mt-2 rounded-full bg-white px-[12.62px] py-1 text-[13.5px] font-semibold uppercase leading-[16.83px] tracking-[.63px] text-black outline outline-1 -outline-offset-1 outline-[#FFE600]/30">
-                {FEATURED.badge}
-              </span>
-              <div className="flex items-center gap-[11.22px]">
-                <button
-                  type="button"
-                  onClick={() => setSaved((s) => !s)}
-                  aria-pressed={saved}
-                  className={`flex cursor-pointer items-center gap-2 rounded-[11.22px] bg-[#0D0D12] px-[16.83px] py-[8.42px] text-[16px] leading-[22.44px] text-white outline outline-[1.4px] -outline-offset-[1.4px] outline-[#23232F] ${FOCUS}`}
-                >
-                  <BookmarkIcon filled={saved} />
-                  {saved ? "Saved" : "Bookmark"}
-                </button>
-                <button
-                  type="button"
-                  onClick={onShare}
-                  className={`flex cursor-pointer items-center gap-2 rounded-[11.22px] bg-[#0D0D12] px-[16.83px] py-[8.42px] text-[16.83px] leading-[22.44px] text-white outline outline-[1.4px] -outline-offset-[1.4px] outline-[#23232F] ${FOCUS}`}
-                >
-                  <ShareIcon />
-                  Share
-                </button>
-              </div>
-            </div>
-
-            <div className="relative">
-              <h2 className="max-w-[727px] font-[family-name:var(--f-rethink)] text-[clamp(28px,2.66vw,46px)] font-normal leading-[1.13]">
-                {FEATURED.before} <b className={`font-bold ${Y}`}>{FEATURED.highlight}</b>
-              </h2>
-
-              <div className="mt-[22px] flex flex-wrap items-center justify-between gap-6 border-t border-[#272726] pt-[22px]">
-                <div className="flex flex-wrap items-center gap-x-[33px] gap-y-2 text-[clamp(16px,1.27vw,22px)]">
-                  <span className={`flex items-center gap-[5px] text-[clamp(15px,1.13vw,19.58px)] font-medium ${Y}`}>
-                    <BookmarkIcon size={14} />
-                    Recommended Read
-                  </span>
-                  <span className="text-[20px] leading-none">•</span>
-                  <span>{FEATURED.read}</span>
-                  <span className="text-[20px] leading-none">•</span>
-                  <span>{FEATURED.published}</span>
+              <div className="relative flex flex-wrap items-start justify-between gap-4">
+                <span className="mt-2 rounded-full bg-white px-[12.62px] py-1 text-[13.5px] font-semibold uppercase leading-[16.83px] tracking-[.63px] text-black outline outline-1 -outline-offset-1 outline-[#FFE600]/30">
+                  {FEATURED.badge}
+                </span>
+                <div className="flex items-center gap-[11.22px]">
+                  <button
+                    type="button"
+                    onClick={() => setSaved((s) => !s)}
+                    aria-pressed={saved}
+                    className={`flex cursor-pointer items-center gap-2 rounded-[11.22px] bg-[#0D0D12] px-[16.83px] py-[8.42px] text-[16px] leading-[22.44px] text-white outline outline-[1.4px] -outline-offset-[1.4px] outline-[#23232F] ${FOCUS}`}
+                  >
+                    <BookmarkIcon filled={saved} />
+                    {saved ? "Saved" : "Bookmark"}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={onShare}
+                    className={`flex cursor-pointer items-center gap-2 rounded-[11.22px] bg-[#0D0D12] px-[16.83px] py-[8.42px] text-[16.83px] leading-[22.44px] text-white outline outline-[1.4px] -outline-offset-[1.4px] outline-[#23232F] ${FOCUS}`}
+                  >
+                    <ShareIcon />
+                    Share
+                  </button>
                 </div>
-
-                <AboutBtn as={Link} href={`/blogs/${FEATURED.slug}`}>
-                  Read Full Article
-                </AboutBtn>
               </div>
-            </div>
-          </article>
+
+              <div className="relative">
+                <h2 className="max-w-[727px] font-[family-name:var(--f-rethink)] text-[clamp(28px,2.66vw,46px)] font-normal leading-[1.13]">
+                  {FEATURED.before} <b className={`font-bold ${Y}`}>{FEATURED.highlight}</b>
+                </h2>
+
+                <div className="mt-[22px] flex flex-wrap items-center justify-between gap-6 border-t border-[#272726] pt-[22px]">
+                  <div className="flex flex-wrap items-center gap-x-[33px] gap-y-2 text-[clamp(16px,1.27vw,22px)]">
+                    <span className={`flex items-center gap-[5px] text-[clamp(15px,1.13vw,19.58px)] font-medium ${Y}`}>
+                      <BookmarkIcon size={14} />
+                      Recommended Read
+                    </span>
+                    <span className="text-[20px] leading-none">•</span>
+                    <span>{FEATURED.read}</span>
+                    <span className="text-[20px] leading-none">•</span>
+                    <span>{FEATURED.published}</span>
+                  </div>
+
+                  <AboutBtn as={Link} href={`/blogs/${FEATURED.slug}`}>
+                    Read Full Article
+                  </AboutBtn>
+                </div>
+              </div>
+            </article>
+          )}
         </div>
       </section>
 

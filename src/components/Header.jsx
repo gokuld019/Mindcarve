@@ -17,7 +17,7 @@ const SERVICES = SERVICE_SLUGS.map((slug, i) => ({
 // Change the hrefs here if your route folders are named differently.
 // NOTE: folder names are case-sensitive on Vercel. "/Carrers" and "/blogs" must match your app/ folders exactly.
 const COMPANY = [
-  { label: "Career", href: "/Carrers" },
+  { label: "Career", href: "/Careers" },
   // { label: "Technologies", href: "/Technology" },
   { label: "Blogs", href: "/blogs" },
 ].map((c, i) => ({ ...c, no: String(i + 1).padStart(2, "0") }));

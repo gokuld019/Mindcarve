@@ -78,7 +78,7 @@ export default function WhatWeDo({
           The pill fades white -> yellow. All transitions run at 300ms. */}
       <Link
         href="/Contactus"
-        className="group mt-[clamp(24px,3vw,50px)] flex w-fit items-center no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FEED01]"
+        className="group mt-[clamp(24px,3vw,50px)] flex w-fit items-center no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FEED01] gap-2"
       >
         <span className="grid h-[52px] w-[52px] shrink-0 place-items-center rounded-full bg-[#FEED01] transition-[transform,translate,scale,rotate,background-color] duration-300 will-change-transform group-hover:rotate-90 group-hover:bg-white sm:h-[56px] sm:w-[56px] min-[1101px]:h-[60px] min-[1101px]:w-[60px]">
           <svg

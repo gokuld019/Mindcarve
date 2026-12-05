@@ -4,7 +4,7 @@ export default function ServicesIntro() {
   return (
     <div className="flex flex-col pr-[clamp(0px,3vw,60px)] max-[1100px]:col-span-full max-[1100px]:max-w-[640px] max-[1100px]:pr-0">
       <span className="mt-[clamp(6px,1.4vw,26px)] text-[clamp(13px,3.6vw,15px)] tracking-[0.04em] text-[#FEED01] min-[1101px]:text-[clamp(14px,1vw,17px)]">
-        [Our Services]
+        Our Services
       </span>
 
       <h2 className="mt-[clamp(12px,1.4vw,24px)] text-[clamp(26px,7.4vw,34px)] font-semibold leading-[1.2] tracking-[-0.01em] text-white min-[1101px]:text-[clamp(26px,2.05vw,36px)] min-[1101px]:leading-[1.25]">
@@ -20,7 +20,7 @@ export default function ServicesIntro() {
       <div className="mt-auto border-t-[1.5px] border-[#555] pt-[clamp(20px,2vw,34px)] max-[1100px]:mt-6">
         <Link
           href="/Portfolio"
-          className="group inline-flex items-center no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FEED01]"
+          className="group inline-flex items-center no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FEED01] gap-2"
         >
           <span className="grid h-[46px] w-[46px] shrink-0 place-items-center rounded-full bg-[#FEED01] transition-transform duration-300 will-change-transform group-hover:rotate-90 min-[1101px]:h-[clamp(46px,3vw,52px)] min-[1101px]:w-[clamp(46px,3vw,52px)]">
             <svg

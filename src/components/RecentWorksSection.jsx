@@ -112,7 +112,7 @@ export default function RecentWorksSection() {
             The + circle still rotates 90deg and fades yellow -> white on hover; the pill fades white -> yellow. */}
         <Link
           href="/Portfolio"
-          className="group mt-[clamp(12px,1.2vw,22px)] inline-flex items-center no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FEED01]"
+          className="gap-2 group mt-[clamp(12px,1.2vw,22px)] inline-flex items-center no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FEED01]"
         >
           <span className="grid h-[clamp(36px,2.8vw,48px)] w-[clamp(36px,2.8vw,48px)] place-items-center rounded-full bg-[#FEED01] transition-[transform,translate,scale,rotate,background-color] duration-300 group-hover:rotate-90 group-hover:bg-white">
             <svg

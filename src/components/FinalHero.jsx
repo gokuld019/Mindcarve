@@ -546,7 +546,7 @@ export default function FinalHero({ settled }) {
       <Link
         href="/Contactus"
         tabIndex={settled ? undefined : -1}
-        className="group mt-[clamp(36px,4.5vw,78px)] flex items-center"
+        className="group mt-[clamp(36px,4.5vw,78px)] flex items-center gap-2"
       >
         <span className="grid h-[clamp(44px,3vw,52px)] w-[clamp(44px,3vw,52px)] place-items-center rounded-full bg-[#FEED01] transition-transform duration-300 group-hover:rotate-90">
           <svg

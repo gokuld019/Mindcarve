@@ -180,7 +180,7 @@ export const PROCESS_CARDS = [
     title: "DIGITAL CRAFT",
     description:
       "We understand your business, audience, challenges and opportunities before defining the right direction.",
-    image: "Process/digital-craft.png",
+    image: "/Process/digital-craft.png",
     gradient: "from-[#2C2C2C] via-[#1C1C1C] to-[#080808]",
     accentBg: "bg-[#FEED01]/15",
   },
