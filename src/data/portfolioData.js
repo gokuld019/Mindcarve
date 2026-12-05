@@ -7,6 +7,12 @@ const ph = (w, h) => `https://placehold.co/${w}x${h}`;
 // Athma images: public/Athma/Athma1.png ... Athma32.png
 const a = (n) => `/Athma/Athma${n}.png`;
 
+// Builds a gallery list: seq("Icp", "Icp", 13) -> /Icp/Icp-1.png ... /Icp/Icp-13.png
+// When you add more images to a folder, just raise the count.
+// File names are case-sensitive on hosts like Vercel, so they must match exactly.
+const seq = (folder, prefix, count, ext = "png") =>
+  Array.from({ length: count }, (_, i) => `/${folder}/${prefix}-${i + 1}.${ext}`);
+
 export const DEFAULT_DETAIL = {
   overview: {
     eyebrow: "Overview",
@@ -61,18 +67,16 @@ export const PROJECTS = [
     tags: ["Branding", "Printing"],
     image: "/Clients/chettinad-cement.png",
 
-    // ---- UPDATED CHETTINAD CEMENT TEMPLATE ----
     detail: {
       overview: {
         eyebrow: "Brand System",
         title: "Built on a Strong Foundation",
         description:
           "A complete brand system and print collateral that carry the strength and reliability of Chettinad Cement across every touchpoint. We focused on a bold visual language, consistent typography, and collateral that keeps the brand recognisable on site and in print.",
-        image: "/chettinad1.png", // Big image path (update this)
+        image: "/chettinad1.png", // Big image path
       },
-      gallery: [
-        "/Chettinad/chettinad1.png", // Added your specific image here
-      ],
+      // public/Chettinad/Chettinad-1.png ... Chettinad-20.png
+      gallery: seq("Chettinad", "Chettinad", 20),
     },
   },
   {
@@ -88,18 +92,16 @@ export const PROJECTS = [
     tags: ["Branding", "Website Design", "Printing"],
     image: "/Clients/Staar-Homes.png",
 
-    // ---- UPDATED STAAR HOMES TEMPLATE ----
     detail: {
       overview: {
         eyebrow: "Real Estate Identity",
         title: "Homes With a Distinct Identity",
         description:
           "A refined brand and website that presents Staar Homes projects with the quality and confidence buyers look for. We focused on architectural elegance, clean typography, and a seamless digital experience.",
-        image: "/staar-homes.png", // Big image path (update this)
+        image: "/staar-homes.png", // Big image path
       },
-      gallery: [
-        "/Staar-Homes/Staar-Homes1.webp", // Added your specific image here
-      ],
+      // public/Staar-Homes/StaarHomes-1.png ... StaarHomes-9.png
+      gallery: seq("Staar-Homes", "StaarHomes", 9),
     },
   },
   {
@@ -115,18 +117,16 @@ export const PROJECTS = [
     tags: ["Branding", "Printing"],
     image: "/Clients/Madura-inners.png",
 
-    // ---- UPDATED MADHURA INNERS TEMPLATE ----
     detail: {
       overview: {
         eyebrow: "Packaging & Collateral",
         title: "A Brand Story You Can Hold",
         description:
           "Thoughtful packaging and printed collateral that carry the Madhura Inners personality from shelf to customer. The design combines tactile materials with a vibrant visual language to create an unforgettable unboxing experience.",
-        image: "/Madura-Inners1.png", // Big image path (update this)
+        image: "/Madura-Inners1.png", // Big image path
       },
-      gallery: [
-        "/Madura-Inners/Madura1.png", // Added your specific image here
-      ],
+      // public/Madura-Inners/MaduraInners-1.png ... MaduraInners-10.png
+      gallery: seq("Madura-Inners", "MaduraInners", 10),
     },
   },
   {
@@ -142,22 +142,20 @@ export const PROJECTS = [
     tags: ["Branding", "Website Design", "Printing"],
     image: "/Clients/Icp.png",
 
-    // ---- UPDATED ICP MASCRETE TEMPLATE ----
     detail: {
       overview: {
         eyebrow: "Industrial Identity",
         title: "Engineered to Stand Out",
         description:
           "A confident industrial identity, website and print set that positions ICP Mascrete as a trusted name in its field. We focused on a strong visual presence, clear communication of products and capabilities, and a consistent look across digital and print.",
-        image: "/icp.png", // Big image path (update this)
+        image: "/icp.png", // Big image path
       },
-      gallery: [
-        "/Icp/Icp1.png", // Added your specific image here
-      ],
+      // public/Icp/Icp-1.png ... Icp-13.png
+      gallery: seq("Icp", "Icp", 13),
     },
   },
 
-  // ---- NEW: KUNDAPURAM ----
+  // ---- KUNDAPURAM ----
   // Edit industry / duration / deliverables / texts below to match the real project.
   {
     id: "kundapuram",
@@ -180,10 +178,10 @@ export const PROJECTS = [
         title: "A Brand Built to Be Remembered",
         description:
           "A cohesive brand identity and collateral set that gives Kundapuram a confident, recognisable presence. We focused on a strong visual language, consistent typography and thoughtfully designed touchpoints across print and digital.",
-        image: "/kundapuram.png", 
+        image: "/kundapuram.png",
       },
-      // Gallery images are defined in PortfolioDetail.jsx (KUNDAPURAM_GALLERY)
-      gallery: [],
+      // public/Kundapuram/kundapuram-1.png ... kundapuram-7.png (file names are lowercase)
+      gallery: seq("Kundapuram", "kundapuram", 7),
     },
   },
 ];
