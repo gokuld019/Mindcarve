@@ -257,7 +257,7 @@ export default function CareersPage() {
               <div className="relative bg-[#171717] lg:aspect-[16/9] xl:aspect-[16/7]">
                 <div className="relative aspect-[4/3] overflow-hidden after:absolute after:inset-0 after:bg-[linear-gradient(0deg,rgba(0,0,0,.55),rgba(0,0,0,0)_55%)] after:content-[''] sm:aspect-[16/9] lg:absolute lg:inset-0 lg:aspect-auto lg:after:bg-[linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,0)_55%)]">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img className="absolute inset-0 block h-full w-full object-cover" src="/Career1.png" alt="" />
+                  <img className="absolute inset-0 block h-full w-full object-cover" src="/Career2.png" alt="" />
                 </div>
                 <div className="relative z-[2] grid grid-cols-1 gap-3 p-3 sm:p-4 md:grid-cols-3 lg:absolute lg:inset-x-[clamp(20px,3.4vw,60px)] lg:bottom-[clamp(18px,2.2vw,38px)] lg:gap-[clamp(14px,1.4vw,24px)] lg:p-0">
                   {FEATURES.map((f) => (
@@ -297,7 +297,7 @@ export default function CareersPage() {
             {/* photo card: 4:3 phone, 16:10 tablet, 1:1 laptop/desktop */}
             <div className="relative aspect-[4/3] overflow-hidden rounded-[clamp(16px,1.4vw,21px)] bg-[#0D0E14] outline outline-1 -outline-offset-1 outline-[#1F1F27] after:absolute after:inset-0 after:bg-[linear-gradient(0deg,rgba(0,0,0,.8),rgba(0,0,0,.2)_50%,rgba(0,0,0,0))] after:content-[''] sm:aspect-[16/10] lg:aspect-square">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="absolute inset-0 block h-full w-full object-cover" src="/Career2.png" alt="" />
+              <img className="absolute inset-0 block h-full w-full object-cover" src="/Career1.png" alt="" />
               <div className="absolute inset-x-4 bottom-4 z-[1] flex flex-col items-start gap-[10px] sm:inset-x-6 sm:bottom-6 lg:inset-x-[clamp(16px,1.6vw,26px)] lg:bottom-[clamp(16px,1.6vw,26px)]">
                 <span className="rounded-full bg-[#FFE600] px-3 py-[4px] text-[12px] font-semibold uppercase leading-[1.2] text-black sm:px-[14px] sm:text-[14px] lg:text-[clamp(12px,1.05vw,18px)]">
                   Culture First

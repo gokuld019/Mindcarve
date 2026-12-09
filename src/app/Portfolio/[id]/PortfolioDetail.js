@@ -55,12 +55,6 @@ const getLocalGallery = (p) => {
   return hit ? hit[1] : null;
 };
 
-const NEXT_BG = [
-  "bg-[linear-gradient(45deg,#F76503,#FC7205)]",
-  "bg-[linear-gradient(45deg,#042461,#0C48C4)]",
-  "bg-[linear-gradient(45deg,#F76503,#FC7205)]",
-];
-
 /* ============================================================
    Responsive system (mobile-first Tailwind, fluid clamp() sizes)
    ------------------------------------------------------------
@@ -70,7 +64,10 @@ const NEXT_BG = [
    Desktops   1280+     : 4-col meta row, 2-col contact, max 1760px
    (clamp() uses `_` for spaces so Tailwind v3 and v4 both parse it)
    ============================================================ */
-const WRAP = "mx-auto w-full max-w-[1760px] px-4 sm:px-6 md:px-10 lg:px-12 min-[1440px]:px-16 min-[1700px]:px-20";
+const WRAP = "mx-auto w-full max-w-[1660px] px-4 sm:px-6 md:px-10 lg:px-12 min-[1440px]:px-16 min-[1700px]:px-20";
+/* Everything below the meta row uses this: on large screens it runs exactly from the logo's left edge
+   to the Get Started button's right edge (1576px, centred, no side padding). Change 1576 if it's a few px off. */
+const WRAP_LOGO = "mx-auto w-full max-w-[1676px] px-4 sm:px-6 md:px-10 lg:px-12 min-[1640px]:px-0";
 const Y = "text-[#FEED01]";
 const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[#FEED01]";
 const CIRCLE = "flex shrink-0 items-center justify-center rounded-full bg-[#FEED01] transition-transform duration-300";
@@ -78,6 +75,10 @@ const BTN = "inline-flex items-center justify-center gap-[10px] whitespace-nowra
 const PANEL = "rounded-[clamp(22px,2.2vw,30px)] bg-[#111216] outline outline-1 -outline-offset-1 outline-white/[.08]";
 const LABEL = "text-[13px] font-medium uppercase leading-5 tracking-[.08em] text-[#71717A] sm:text-[14px] lg:text-[15px]";
 const VALUE = "mt-2 text-[clamp(16px,15px_+_.3vw,18px)] leading-[1.4] text-[#E4E4E7] sm:mt-3";
+/* Divider lines: exactly the same style as the About Us stats (thin line that fades out at both ends).
+   LINE_V = vertical on the left of a cell, LINE_H = horizontal on top of a cell (used on phones when cells are stacked). */
+const LINE_V = "pointer-events-none absolute bottom-[8%] left-0 top-[8%] w-px bg-gradient-to-b from-transparent via-[#D9D8CB]/45 to-transparent";
+const LINE_H = "pointer-events-none absolute left-[8%] right-[8%] top-0 h-px bg-gradient-to-r from-transparent via-[#D9D8CB]/45 to-transparent";
 const INPUT =
   "w-full rounded-2xl border border-[#E4E4E7] bg-white px-4 py-[14px] text-[16px] text-black outline-none transition-colors placeholder:text-[#6B7280] focus:border-black focus:ring-4 focus:ring-[#FEED01]/40 sm:px-5 sm:py-4 sm:text-[17px]";
 const FLABEL = "mb-2 block text-[15px] font-medium text-black sm:text-[16px]";
@@ -225,21 +226,30 @@ export default function PortfolioDetail({ id }) {
             </Link>
           </div>
 
-          {/* META: 2 col phone, 3 col tablet/laptop, 4 col desktop (Tools removed) */}
-          <div className="mt-12 grid grid-cols-2 gap-x-6 gap-y-7 border-t border-white/10 pt-8 sm:mt-14 sm:grid-cols-3 sm:gap-x-8 sm:gap-y-8 sm:pt-10 lg:mt-[60px] xl:grid-cols-[1fr_1fr_1fr_1.8fr]">
-            <div className="min-w-0">
+          {/* META: centred text. 2 col phone, 3 col tablet/laptop, 4 col desktop.
+              Divider lines are the same fading lines as the About Us stats:
+              vertical between columns on one row, horizontal on top of full-width rows on phones. */}
+          <div className="mt-12 grid grid-cols-2 border-t border-white/10 pt-6 text-center sm:mt-14 sm:grid-cols-3 sm:pt-8 lg:mt-[60px] xl:grid-cols-[1fr_1fr_1fr_1.8fr]">
+            <div className="relative min-w-0 px-4 py-4">
               <div className={LABEL}>Client</div>
               <div className={VALUE}>{project.title}</div>
             </div>
-            <div className="min-w-0">
+            <div className="relative min-w-0 px-4 py-4">
+              <span aria-hidden="true" className={LINE_V} />
               <div className={LABEL}>Industry</div>
               <div className={VALUE}>{project.industry}</div>
             </div>
-            <div className="col-span-2 min-w-0 sm:col-span-1">
+            <div className="relative col-span-2 min-w-0 px-4 py-4 sm:col-span-1">
+              {/* phone: full row -> horizontal line | 640px+: vertical line */}
+              <span aria-hidden="true" className={`${LINE_H} sm:hidden`} />
+              <span aria-hidden="true" className={`${LINE_V} max-sm:hidden`} />
               <div className={LABEL}>Duration</div>
               <div className={VALUE}>{project.duration}</div>
             </div>
-            <div className="col-span-2 min-w-0 sm:col-span-3 xl:col-span-1">
+            <div className="relative col-span-2 min-w-0 px-4 py-4 sm:col-span-3 xl:col-span-1">
+              {/* phone: horizontal line | tablet: own row, no line | desktop (xl): vertical line */}
+              <span aria-hidden="true" className={`${LINE_H} sm:hidden`} />
+              <span aria-hidden="true" className={`${LINE_V} hidden xl:block`} />
               <div className={LABEL}>Deliverables</div>
               <div className={VALUE}>{project.deliverables}</div>
             </div>
@@ -247,15 +257,15 @@ export default function PortfolioDetail({ id }) {
         </div>
       </section>
 
-      {/* BIG IMAGE & DESCRIPTION SECTION */}
+      {/* BIG IMAGE & DESCRIPTION SECTION (no background box; image runs from the logo's left edge to the Get Started button's right edge) */}
       <section className="pt-[clamp(56px,6vw,100px)]">
-        <div className={WRAP}>
+        <div className={WRAP_LOGO}>
           <div className="flex flex-col items-center">
-            <div className="relative flex w-full justify-center overflow-hidden rounded-[clamp(20px,2.4vw,32px)] bg-[#111216] p-3 shadow-2xl outline outline-1 -outline-offset-1 outline-white/[.08] sm:p-6 md:p-10 lg:p-14 xl:p-20">
+            <div className="flex w-full justify-center">
               <Img
                 src={overview.image}
                 alt={`${project.title} overview`}
-                className="w-full max-w-[1200px] rounded-lg object-contain sm:rounded-xl"
+                className="w-full rounded-2xl object-contain sm:rounded-3xl"
               />
             </div>
 
@@ -277,7 +287,7 @@ export default function PortfolioDetail({ id }) {
       {/* GALLERY: single column (1 per row), in array order. Missing images hide themselves. */}
       {gallery.length > 0 && (
         <section className="pt-[clamp(56px,6vw,100px)]">
-          <div className={`${WRAP} flex flex-col gap-4 sm:gap-6 lg:gap-[30px]`}>
+          <div className={`${WRAP_LOGO} flex flex-col gap-4 sm:gap-6 lg:gap-[30px]`}>
             {gallery.map((src, i) => (
               <Img key={src} src={src} alt={`${project.title} design ${i + 1}`} className="rounded-2xl bg-[#111216] sm:rounded-3xl" />
             ))}
@@ -288,7 +298,7 @@ export default function PortfolioDetail({ id }) {
       {/* WHAT NEXT */}
       {nextProjects.length > 0 && (
         <section className="pt-[clamp(72px,9vw,150px)]">
-          <div className={WRAP}>
+          <div className={WRAP_LOGO}>
             <div className="border-t border-[#272726] pt-10 sm:pt-12">
               <div className="flex items-center gap-2 text-[14px] font-semibold uppercase tracking-[.06em] text-[#A1A1AA] sm:text-[18px]">
                 <i className="h-[6px] w-[6px] rounded-full bg-[#FEED01]" />Next Project
@@ -298,12 +308,17 @@ export default function PortfolioDetail({ id }) {
 
             {/* phone 1 col | tablet 2 col (last card centred) | laptop+ 3 col */}
             <div className="mt-7 grid grid-cols-1 gap-5 sm:mt-8 md:grid-cols-2 md:gap-6 lg:grid-cols-3 lg:gap-[clamp(20px,2vw,30px)]">
-              {nextProjects.map((p, i) => (
+              {nextProjects.map((p) => (
                 <div
                   key={p.id}
                   className={`${PANEL} group flex flex-col justify-between p-4 transition-all duration-300 hover:-translate-y-1 hover:outline-[#FEED01]/40 sm:p-6 lg:min-h-[clamp(520px,40vw,608px)] lg:p-[clamp(20px,1.8vw,30px)] md:max-lg:last:col-span-2 md:max-lg:last:mx-auto md:max-lg:last:w-[calc(50%-12px)]`}
                 >
-                  <div className={`${NEXT_BG[i % NEXT_BG.length]} flex items-center justify-center overflow-hidden rounded-[16px] p-5 sm:rounded-[20px] sm:p-[30px]`}>
+                  {/* image box: black by default, the yellow gradient fades in only when the card is hovered */}
+                  <div className="relative isolate flex items-center justify-center overflow-hidden rounded-[16px] bg-[linear-gradient(151deg,#1B1C20,#0A0A0C)] p-5 sm:rounded-[20px] sm:p-[30px]">
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(179deg,#FEED01,#000)] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                    />
                     <Img src={p.image} alt={p.title} className="aspect-[348/260] rounded-lg object-contain transition-transform duration-500 group-hover:scale-[1.03]" />
                   </div>
                   <div className="mt-5 sm:mt-6">
@@ -325,7 +340,7 @@ export default function PortfolioDetail({ id }) {
 
       {/* CONTACT */}
       <section id="contact" className="scroll-mt-24 pt-[clamp(72px,9vw,150px)]">
-        <div className={WRAP}>
+        <div className={WRAP_LOGO}>
           <div className="border-t border-[#272726] pt-12 sm:pt-16 lg:pt-20" />
           <div className="grid grid-cols-1 items-start gap-10 sm:gap-12 xl:grid-cols-[minmax(0,548px)_minmax(0,1fr)] xl:gap-[clamp(32px,5vw,84px)]">
             {/* left */}
@@ -460,7 +475,7 @@ export default function PortfolioDetail({ id }) {
 
       {/* CTA: panel with the dotted background image (same as CtaBannerSection, /public/cta-bg.png) */}
       <section className="pt-[clamp(56px,6vw,100px)] text-center">
-        <div className={WRAP}>
+        <div className={WRAP_LOGO}>
           <div className="border-t border-[#272726] pb-[clamp(24px,3.2vw,60px)] pt-[clamp(24px,3.2vw,60px)]">
             <div className="relative isolate flex min-h-[clamp(420px,110vw,520px)] items-center justify-center overflow-hidden rounded-[clamp(20px,2.4vw,40px)] bg-black px-5 py-[clamp(48px,6vw,100px)] outline outline-1 -outline-offset-1 outline-white/[.08] sm:min-h-[clamp(440px,56vw,540px)] sm:px-8 lg:min-h-[clamp(460px,42vw,640px)] 2xl:min-h-[clamp(560px,38vw,720px)]">
               <Image

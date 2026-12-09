@@ -38,6 +38,14 @@ function Whatsapp({ size = 24 }) {
   );
 }
 
+function Plus({ className = "h-[18px] w-[18px]" }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="#000" strokeWidth="2" aria-hidden="true" className={className}>
+      <path d="M12 4v16M4 12h16" />
+    </svg>
+  );
+}
+
 // 1 2 3 ... last, sliding around the current page
 function pageList(current, total) {
   if (total <= 7) return Array.from({ length: total }, (_, i) => i + 1);
@@ -64,6 +72,19 @@ const WRAP = "mx-auto w-full max-w-[1680px] px-4 sm:px-6 md:px-10 lg:px-12 min-[
 const Y = "text-[#FEED01]";
 const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[#FEED01]";
 const BTN = "inline-flex items-center justify-center gap-[10px] whitespace-nowrap rounded-full border font-medium no-underline transition-colors duration-200";
+
+/* ---------- Circle + outlined pill button (shared design) ----------
+   Yellow circle  +  transparent pill with a thin white border, white text.
+   GAP between the two is controlled by BTN_GAP_PX (12 = 12px, change to 16 for more space).
+   Hover (hovering the button itself via group/btn):
+     - circle fades yellow -> white (and the + rotates 90deg)
+     - pill fills yellow, border + text switch to yellow / black */
+const BTN_GAP_PX = 12; // gap between circle and pill (inline style so nothing can override it)
+const CIRCLE_BASE =
+  "grid shrink-0 place-items-center rounded-full bg-[#FEED01] transition-[transform,translate,scale,rotate,background-color] duration-300 will-change-transform group-hover/btn:bg-white";
+const CIRCLE_ROTATE = "group-hover/btn:rotate-90";
+const PILL_BASE =
+  "inline-flex items-center justify-center whitespace-nowrap rounded-full border border-white/60 bg-transparent font-medium text-white transition-colors duration-300 group-hover/btn:border-[#FEED01] group-hover/btn:bg-[#FEED01] group-hover/btn:text-black";
 
 export default function PortfolioPage() {
   const [page, setPage] = useState(1);
@@ -108,13 +129,17 @@ export default function PortfolioPage() {
                   aria-label={`View ${p.title}`}
                   className={`block rounded-[clamp(16px,1.5vw,21px)] no-underline ${FOCUS}`}
                 >
+                  {/* Black background for every project. The yellow gradient layer below
+                      sits behind the image (-z-10 inside this isolated box) and fades in on hover. */}
                   <div
-                    className={`relative overflow-hidden rounded-[clamp(16px,1.5vw,21px)] p-3 outline outline-1 -outline-offset-1 outline-white/5 transition-all duration-300 sm:p-4 lg:p-[clamp(16px,1.7vw,30px)] group-hover:-translate-y-1 group-hover:outline-[#FEED01]/40 ${
-                      p.featured
-                        ? "bg-[linear-gradient(179deg,#FEED01,#000)]"
-                        : "bg-[linear-gradient(151deg,#1B1C20,#0A0A0C)]"
-                    }`}
+                    className="relative isolate overflow-hidden rounded-[clamp(16px,1.5vw,21px)] bg-[linear-gradient(151deg,#1B1C20,#0A0A0C)] p-3 outline outline-1 -outline-offset-1 outline-white/5 transition-all duration-300 sm:p-4 lg:p-[clamp(16px,1.7vw,30px)] group-hover:-translate-y-1 group-hover:outline-[#FEED01]/40"
                   >
+                    {/* yellow gradient: hidden by default, shown on hover */}
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute inset-0 -z-10 bg-[linear-gradient(179deg,#FEED01,#000)] opacity-0 transition-opacity duration-300 group-hover:opacity-100"
+                    />
+
                     {/* eslint-disable-next-line @next/next/no-img-element */}
                     <img
                       className="block aspect-[16/11] w-full rounded-[10px] object-cover transition-transform duration-500 ease-out group-hover:scale-[1.03] sm:aspect-[411/307] sm:rounded-xl"
@@ -135,30 +160,23 @@ export default function PortfolioPage() {
                 </h2>
                 <p className="mb-5 text-[clamp(15px,14px_+_.25vw,18px)] leading-[1.65] text-[#A3A3A3] [text-wrap:pretty] sm:mb-6">{p.text}</p>
 
-                {/* Explore Our Work: same design + hover as the About Us button.
+                {/* Explore Our Work: yellow + circle and an outlined pill, with a gap between them.
                     Named group (group/btn) so it reacts to hovering the button itself,
-                    not the whole card. The + circle rotates 90deg and fades yellow -> white;
-                    the pill fades white -> yellow. */}
-                <Link
-                  href={`/Portfolio/${p.id}`}
-                  className={`gap-2 group/btn inline-flex items-center no-underline ${FOCUS}`}
-                >
-                  <span className="grid h-11 w-11 shrink-0 place-items-center rounded-full bg-[#FEED01] transition-[transform,translate,scale,rotate,background-color] duration-300 will-change-transform group-hover/btn:rotate-90 group-hover/btn:bg-white sm:h-[45px] sm:w-[45px]">
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="#000"
-                      strokeWidth="2"
-                      aria-hidden="true"
-                      className="h-[18px] w-[18px]"
-                    >
-                      <path d="M12 4v16M4 12h16" />
-                    </svg>
-                  </span>
-                  <span className="inline-flex h-11 items-center whitespace-nowrap rounded-full bg-white px-5 text-[14.5px] font-medium text-black transition-colors duration-300 group-hover/btn:bg-[#FEED01] sm:h-[45px] sm:px-[21px] sm:text-[15px]">
-                    Explore Our Work
-                  </span>
-                </Link>
+                    not the whole card. */}
+                <div className="flex justify-end">
+                  <Link
+                    href={`/Portfolio/${p.id}`}
+                    style={{ columnGap: BTN_GAP_PX }}
+                    className={`group/btn inline-flex items-center no-underline ${FOCUS}`}
+                  >
+                    <span className={`${CIRCLE_BASE} ${CIRCLE_ROTATE} h-11 w-11 sm:h-[45px] sm:w-[45px]`}>
+                      <Plus />
+                    </span>
+                    <span className={`${PILL_BASE} h-11 px-5 text-[14.5px] sm:h-[45px] sm:px-[21px] sm:text-[15px]`}>
+                      Explore Our Work
+                    </span>
+                  </Link>
+                </div>
               </article>
             ))}
           </div>
@@ -231,18 +249,19 @@ export default function PortfolioPage() {
                 </p>
               </div>
 
-              {/* Download Portfolio: same design + hover as the About Us button.
+              {/* Download Portfolio: same circle + outlined pill design, with a gap.
                   The circle fades yellow -> white (download icon stays upright);
-                  the pill fades white -> yellow. */}
+                  the pill fills yellow on hover. */}
               <a
                 href={PORTFOLIO_PDF}
                 download
-                className={`gap-2 group/btn flex w-full items-center no-underline lg:inline-flex lg:w-auto ${FOCUS}`}
+                style={{ columnGap: BTN_GAP_PX }}
+                className={`group/btn flex w-full items-center no-underline lg:inline-flex lg:w-auto ${FOCUS}`}
               >
-                <span className="grid h-[52px] w-[52px] shrink-0 place-items-center rounded-full bg-[#FEED01] transition-colors duration-300 group-hover/btn:bg-white lg:h-16 lg:w-16">
+                <span className={`${CIRCLE_BASE} h-[52px] w-[52px] lg:h-16 lg:w-16`}>
                   <Download />
                 </span>
-                <span className="inline-flex h-[52px] min-w-0 flex-1 items-center justify-center whitespace-nowrap rounded-full bg-white px-5 text-[17px] font-medium text-black transition-colors duration-300 group-hover/btn:bg-[#FEED01] lg:h-16 lg:flex-none lg:px-[31px] lg:text-[clamp(18px,1.25vw,21.5px)]">
+                <span className={`${PILL_BASE} h-[52px] min-w-0 flex-1 px-5 text-[17px] lg:h-16 lg:flex-none lg:px-[31px] lg:text-[clamp(18px,1.25vw,21.5px)]`}>
                   Download Portfolio
                 </span>
               </a>
@@ -281,25 +300,17 @@ export default function PortfolioPage() {
               </p>
 
               <div className="mt-8 flex w-full max-w-[420px] flex-col gap-3 sm:mt-12 sm:w-auto sm:max-w-none sm:flex-row sm:items-center sm:justify-center sm:gap-4">
-                {/* Contact Us: same design + hover as the About Us button.
-                    The + circle rotates 90deg and fades yellow -> white; the pill fades white -> yellow. */}
+                {/* Contact Us: same circle + outlined pill design, with a gap.
+                    The + circle rotates 90deg and fades yellow -> white; the pill fills yellow. */}
                 <Link
                   href="/Contactus"
-                  className={`gap-2 group/btn flex w-full items-center no-underline sm:inline-flex sm:w-auto ${FOCUS}`}
+                  style={{ columnGap: BTN_GAP_PX }}
+                  className={`group/btn flex w-full items-center no-underline sm:inline-flex sm:w-auto ${FOCUS}`}
                 >
-                  <span className="grid h-[52px] w-[52px] shrink-0 place-items-center rounded-full bg-[#FEED01] transition-[transform,translate,scale,rotate,background-color] duration-300 will-change-transform group-hover/btn:rotate-90 group-hover/btn:bg-white">
-                    <svg
-                      viewBox="0 0 24 24"
-                      fill="none"
-                      stroke="#000"
-                      strokeWidth="2"
-                      aria-hidden="true"
-                      className="h-[20px] w-[20px]"
-                    >
-                      <path d="M12 4v16M4 12h16" />
-                    </svg>
+                  <span className={`${CIRCLE_BASE} ${CIRCLE_ROTATE} h-[52px] w-[52px]`}>
+                    <Plus className="h-[20px] w-[20px]" />
                   </span>
-                  <span className="inline-flex h-[52px] flex-1 items-center justify-center whitespace-nowrap rounded-full bg-white px-6 text-[16px] font-medium text-black transition-colors duration-300 group-hover/btn:bg-[#FEED01] sm:flex-none">
+                  <span className={`${PILL_BASE} h-[52px] flex-1 px-6 text-[16px] sm:flex-none`}>
                     Contact Us
                   </span>
                 </Link>

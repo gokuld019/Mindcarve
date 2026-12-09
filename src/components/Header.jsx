@@ -172,9 +172,9 @@ function MenuPanel({ menu, open, onClose }) {
         </div>
 
         {/* ITEMS */}
-        <ul className="m-0 flex list-none flex-col gap-[7px] p-0 px-[clamp(12px,2.6vw,35px)] pb-[clamp(20px,2.6vw,30px)]">
+        <ul className="m-0 flex list-none flex-col p-0 px-[clamp(12px,2.6vw,35px)] pb-[clamp(20px,2.6vw,30px)]">
           {menu.items.map((s) => (
-            <li key={s.no}>
+            <li key={s.no} className="border-b border-black/10 last:border-b-0">
               <Link
                 href={s.href}
                 role="menuitem"
@@ -195,7 +195,6 @@ function MenuPanel({ menu, open, onClose }) {
                     <circle cx="1.5" cy="8.5" r="1.1" />
                     <circle cx="8.5" cy="8.5" r="1.1" />
                   </svg>
-                  <span>{s.no}</span>
                   <span>{s.label}</span>
                 </span>
                 <DottedArrow />

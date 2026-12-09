@@ -38,7 +38,7 @@ export const PROJECTS = [
     deliverables: "Branding, Website Design, Mobile Design, SEO, Printing",
     tools: ["Vs Code", "Semrush", "Photoshop", "Illustrator", "CorelDraw", "Premiere pro", "After effects"],
     tags: ["Website Design", "SEO", "Printing", "Branding"],
-    image: "/Clients/Athma.png",
+    image: "/Athma.png",
     featured: true,
 
     detail: {
@@ -65,7 +65,7 @@ export const PROJECTS = [
     deliverables: "Branding, Printing",
     tools: ["Photoshop", "Illustrator", "CorelDraw"],
     tags: ["Branding", "Printing"],
-    image: "/Clients/chettinad-cement.png",
+    image: "/chettinad.png",
 
     detail: {
       overview: {
@@ -90,7 +90,7 @@ export const PROJECTS = [
     deliverables: "Branding, Website Design, Printing",
     tools: ["Vs Code", "Photoshop", "Illustrator"],
     tags: ["Branding", "Website Design", "Printing"],
-    image: "/Clients/Staar-Homes.png",
+    image: "/staar-homes-new.png",
 
     detail: {
       overview: {
@@ -115,7 +115,7 @@ export const PROJECTS = [
     deliverables: "Branding, Printing",
     tools: ["Photoshop", "Illustrator", "CorelDraw"],
     tags: ["Branding", "Printing"],
-    image: "/Clients/Madura-inners.png",
+    image: "/Madura.png",
 
     detail: {
       overview: {
@@ -140,7 +140,7 @@ export const PROJECTS = [
     deliverables: "Branding, Website Design, Printing",
     tools: ["Vs Code", "Photoshop", "Illustrator"],
     tags: ["Branding", "Website Design", "Printing"],
-    image: "/Clients/Icp.png",
+    image: "/Icp-new.png",
 
     detail: {
       overview: {
@@ -170,7 +170,7 @@ export const PROJECTS = [
     tags: ["Branding", "Printing"],
     // Card thumbnail on /Portfolio. Uses the big image for now;
     // later you can drop a dedicated one in public/Clients/ and change this path.
-    image: "/kundapuram.png",
+    image: "/kundapuram-new.png",
 
     detail: {
       overview: {
@@ -182,6 +182,35 @@ export const PROJECTS = [
       },
       // public/Kundapuram/kundapuram-1.png ... kundapuram-7.png (file names are lowercase)
       gallery: seq("Kundapuram", "kundapuram", 7),
+    },
+  },
+
+  // ---- ANCIPS ----
+  // Edit industry / duration / deliverables / texts below to match the real project.
+  {
+    id: "ancips",
+    title: "Ancips",
+    badge: "Brand Identity & Collateral",
+    text: "Creating a Brand With Purpose",
+    description: "A distinctive brand identity and creative collateral crafted for Ancips.",
+    industry: "Branding",
+    duration: "4 weeks",
+    deliverables: "Branding, Printing",
+    tools: ["Photoshop", "Illustrator", "CorelDraw"],
+    tags: ["Branding", "Printing"],
+    // Card thumbnail on /Portfolio: put the file in public/Clients/Ancips.png
+    image: "/Ancips.png",
+
+    detail: {
+      overview: {
+        eyebrow: "Brand Identity",
+        title: "An Identity That Stands Out",
+        description:
+          "A cohesive brand identity and collateral set that gives Ancips a confident, recognisable presence. We focused on a strong visual language, consistent typography and thoughtfully designed touchpoints across print and digital.",
+        image: "/Ancips/Ancips.png", // Big image path: public/ancips.png
+      },
+      // public/Ancips/Ancips-1.png ... Ancips-10.png (raise the count to match your files)
+      gallery: seq("Ancips", "Ancips", 10),
     },
   },
 ];

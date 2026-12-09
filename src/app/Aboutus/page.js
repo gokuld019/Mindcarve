@@ -321,7 +321,7 @@ export default function Page() {
                 className={`relative ${
                   i === 0
                     ? 'pl-0'
-                    : "pl-5 before:absolute before:left-0 before:top-1/2 before:h-[72px] before:w-px before:-translate-y-1/2 before:bg-[linear-gradient(180deg,transparent,rgba(255,255,255,.3)_50%,transparent)] before:content-[''] sm:pl-[clamp(24px,5vw,89px)] lg:before:h-[110px] max-lg:[&:nth-child(odd)]:pl-0 max-lg:[&:nth-child(odd)]:before:hidden"
+                    : "pl-5 before:absolute before:left-0 before:top-1/2 before:h-[72px] before:w-[2px] before:-translate-y-1/2 before:bg-[linear-gradient(180deg,transparent,rgba(255,255,255,.8)_50%,transparent)] before:content-[''] sm:pl-[clamp(24px,5vw,89px)] lg:before:h-[110px] max-lg:[&:nth-child(odd)]:pl-0 max-lg:[&:nth-child(odd)]:before:hidden"
                 }`}
               >
                 <div className="text-[clamp(38px,3.6vw,62px)] font-semibold leading-[1.3] tabular-nums">
@@ -473,12 +473,12 @@ export default function Page() {
               >
                 {/* divider: same height on every step, sits in the gap just left of this column.
                     Its bottom = previous step's offset, so the lines climb up like the steps.
-                    Gradient fades to transparent at both ends for the sharp tapered tips.
+                    Same line style as the stats section: 2px, white at 80% in the middle, tapering to sharp transparent tips.
                     The column's right padding keeps the previous column's text away from the line. */}
                 {i > 0 && (
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute left-[calc(clamp(20px,2.4vw,40px)*-1)] bottom-[calc(var(--po)-14px)] hidden h-[clamp(200px,15vw,290px)] w-px bg-[linear-gradient(180deg,rgba(255,255,255,0)_0%,rgba(255,255,255,.65)_35%,rgba(254,237,1,.6)_75%,rgba(254,237,1,0)_100%)] lg:block"
+                    className="pointer-events-none absolute left-[calc(clamp(20px,2.4vw,40px)*-1)] bottom-[calc(var(--po)-14px)] hidden h-[clamp(200px,15vw,290px)] w-[2px] bg-[linear-gradient(180deg,transparent,rgba(255,255,255,.8)_50%,transparent)] lg:block"
                   />
                 )}
                 <h3
