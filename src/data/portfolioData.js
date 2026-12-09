@@ -213,6 +213,33 @@ export const PROJECTS = [
       gallery: seq("Ancips", "Ancips", 10),
     },
   },
+
+  {
+  id: "carvespace",
+  title: "Carvespace",
+  badge: "Brand Identity & Collateral",
+  text: "Creating a Brand With Purpose",
+  description: "A distinctive brand identity and creative collateral crafted for Carvespace.",
+  industry: "Branding",
+  duration: "4 weeks",
+  deliverables: "Branding, Printing",
+  tools: ["Photoshop", "Illustrator", "CorelDraw"],
+  tags: ["Branding", "Printing"],
+  // Card thumbnail on /Portfolio: put the file in public/Carvespace.png
+  image: "/carvespace-thumb.png",
+
+  detail: {
+    overview: {
+      eyebrow: "Brand Identity",
+      title: "An Identity That Stands Out",
+      description:
+        "A cohesive brand identity and collateral set that gives Carvespace a confident, recognisable presence. We focused on a strong visual language, consistent typography and thoughtfully designed touchpoints across print and digital.",
+      image: "/carvespace.png", // Big image path: public/Carvespace/Carvespace.png
+    },
+    // public/Carvespace/Carvespace-1.png ... Carvespace-10.png (raise the count to match your files)
+    gallery: seq("Carvespace", "Carvespace", 10),
+  },
+},
 ];
 
 export const getProject = (id) => PROJECTS.find((p) => p.id === id);

@@ -129,10 +129,12 @@ export default function PortfolioPage() {
                   aria-label={`View ${p.title}`}
                   className={`block rounded-[clamp(16px,1.5vw,21px)] no-underline ${FOCUS}`}
                 >
-                  {/* Black background for every project. The yellow gradient layer below
+                  {/* Card padding is a % of the card width (sides 8.4%, top/bottom 6%) so the image
+                      inset scales with the card. Badge sits 18px from the card's top-left corner,
+                      overlapping the image corner. Black background for every project. The yellow gradient layer below
                       sits behind the image (-z-10 inside this isolated box) and fades in on hover. */}
                   <div
-                    className="relative isolate overflow-hidden rounded-[clamp(16px,1.5vw,21px)] bg-[linear-gradient(151deg,#1B1C20,#0A0A0C)] p-3 outline outline-1 -outline-offset-1 outline-white/5 transition-all duration-300 sm:p-4 lg:p-[clamp(16px,1.7vw,30px)] group-hover:-translate-y-1 group-hover:outline-[#FEED01]/40"
+                    className="relative isolate overflow-hidden rounded-[clamp(16px,1.5vw,21px)] bg-[linear-gradient(151deg,#1B1C20,#0A0A0C)] p-3 outline outline-1 -outline-offset-1 outline-white/5 transition-all duration-300 sm:px-[8.4%] sm:py-[6%] group-hover:-translate-y-1 group-hover:outline-[#FEED01]/40"
                   >
                     {/* yellow gradient: hidden by default, shown on hover */}
                     <span
@@ -147,7 +149,7 @@ export default function PortfolioPage() {
                       alt={p.title}
                       loading="lazy"
                     />
-                    <span className="absolute left-5 top-5 rounded-full bg-black/60 px-3 py-1 text-[11px] font-bold uppercase leading-[1.5] tracking-[.05em] text-[#D4D4D4] outline outline-1 -outline-offset-1 outline-white/10 backdrop-blur-[16px] sm:left-7 sm:top-7 sm:px-[14px] sm:text-[12px] lg:left-[clamp(24px,2vw,34px)] lg:top-[clamp(24px,2vw,34px)] lg:text-[13px]">
+                    <span className="absolute left-[18px] top-[18px] rounded-full bg-black/60 px-3 py-1 text-[11px] font-bold uppercase leading-[1.5] tracking-[.05em] text-[#D4D4D4] outline outline-1 -outline-offset-1 outline-white/10 backdrop-blur-[16px] sm:px-[14px] sm:text-[12px] lg:text-[13px]">
                       {p.badge}
                     </span>
                   </div>
