@@ -48,6 +48,11 @@ const COL_TITLE =
 const LINK =
   "inline-flex min-h-[36px] items-center text-[15.5px] font-normal text-white/90 no-underline transition-colors duration-200 hover:text-[#FEED01] sm:text-[16px] xl:min-h-0 xl:text-[17px]";
 
+/* Get In Touch rows: icon column + text column, all rows aligned the same way.
+   Icon is 18px wide, gap is 14px, so every text line starts at the same left edge. */
+const TOUCH_ROW = "flex items-center gap-3.5 no-underline transition-colors hover:text-[#FEED01]";
+const TOUCH_ICON = "h-[18px] w-[18px] shrink-0";
+
 export default function Footer() {
   return (
     <footer
@@ -271,57 +276,61 @@ export default function Footer() {
             </ul>
           </nav>
 
-          {/* Column 5: Get In Touch box */}
+          {/* Column 5: Get In Touch box.
+              Same alignment as the reference image: title, then three rows with the icons in one
+              column and the text in one column (rows ~36px apart). The address wraps to two lines
+              and the pin icon lines up with its first line. */}
           <div className="relative col-span-full overflow-hidden rounded-[clamp(16px,1.3vw,20px)] border border-[#D9D9D9]/40 bg-gradient-to-br from-white/[.05] to-transparent p-5 sm:p-6 xl:col-span-1">
-            <h3 className="text-[20px] font-semibold text-[#FEED01] sm:text-[22px]">
+            <h3 className="text-[20px] font-semibold leading-7 text-[#FEED01] sm:text-[22px]">
               Get In Touch
             </h3>
 
-            <ul className="m-0 mt-4 flex list-none flex-col gap-3 p-0 text-[15.5px] text-white sm:mt-5 sm:gap-4 sm:text-[16px]">
+            <ul className="m-0 mt-[18px] flex list-none flex-col gap-3 p-0 text-[15.5px] leading-6 text-white sm:text-[16px]">
               <li>
                 <a
                   href="tel:+917305940914"
-                  className={`flex min-h-[44px] items-center gap-3 no-underline transition-colors hover:text-[#FEED01] ${FOCUS}`}
+                  className={`${TOUCH_ROW} ${FOCUS}`}
                 >
                   <svg
                     viewBox="0 0 24 24"
                     fill="#FEED01"
-                    className="h-[18px] w-[18px] shrink-0"
+                    className={TOUCH_ICON}
                     aria-hidden="true"
                   >
                     <path d="M6.62 10.79a15.05 15.05 0 006.59 6.59l2.2-2.2a1 1 0 011.01-.24c1.12.37 2.33.57 3.58.57a1 1 0 011 1V20a1 1 0 01-1 1C10.61 21 3 13.39 3 4a1 1 0 011-1h3.5a1 1 0 011 1c0 1.25.2 2.46.57 3.58a1 1 0 01-.24 1.01l-2.21 2.2z" />
                   </svg>
-                  +91 7 305 940 914
+                  <span>+91 7 305 940 914</span>
                 </a>
               </li>
 
               <li>
                 <a
                   href="mailto:info@mindcarve.in"
-                  className={`flex min-h-[44px] items-center gap-3 break-all no-underline transition-colors hover:text-[#FEED01] ${FOCUS}`}
+                  className={`${TOUCH_ROW} break-all ${FOCUS}`}
                 >
                   <svg
                     viewBox="0 0 24 24"
                     fill="#FEED01"
-                    className="h-[18px] w-[18px] shrink-0"
+                    className={TOUCH_ICON}
                     aria-hidden="true"
                   >
                     <path d="M20 4H4a2 2 0 00-2 2v12a2 2 0 002 2h16a2 2 0 002-2V6a2 2 0 00-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z" />
                   </svg>
-                  info@mindcarve.in
+                  <span>info@mindcarve.in</span>
                 </a>
               </li>
 
-              <li className="flex items-start gap-3">
+              {/* items-start + 22px line height: the 18px pin sits 2px down, centred on the first address line */}
+              <li className="flex items-start gap-3.5">
                 <svg
                   viewBox="0 0 24 24"
                   fill="#FEED01"
-                  className="mt-1 h-[18px] w-[18px] shrink-0"
+                  className={`${TOUCH_ICON} mt-[2px]`}
                   aria-hidden="true"
                 >
                   <path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5a2.5 2.5 0 110-5 2.5 2.5 0 010 5z" />
                 </svg>
-                <span className="text-[14.5px] leading-[1.6] text-white/85 sm:text-[14.7px]">
+                <span className="text-[14.5px] leading-[22px] text-white/85 sm:text-[14.7px]">
                   308, 3rd Floor, Kaveri Complex, Sterling Road, Nungambakkam,
                   Chennai - 600034.
                 </span>

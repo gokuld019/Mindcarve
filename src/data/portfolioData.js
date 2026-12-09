@@ -237,7 +237,7 @@ export const PROJECTS = [
       image: "/carvespace.png", // Big image path: public/Carvespace/Carvespace.png
     },
     // public/Carvespace/Carvespace-1.png ... Carvespace-10.png (raise the count to match your files)
-    gallery: seq("Carvespace", "Carvespace", 10),
+    gallery: seq("carvespace", "carvespace", 8),
   },
 },
 ];

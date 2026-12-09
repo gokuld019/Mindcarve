@@ -390,6 +390,9 @@ function GetInTouch() {
               </div>
             </div>
 
+            {/* HEAD OFFICE: label, name, then pin + address side by side.
+                The pin sits in its own column, so every address line starts
+                at the same left edge (hanging indent). */}
             <div className="mt-[clamp(28px,3.4vw,56px)] flex flex-col gap-3">
               <div className="flex flex-col gap-[5px]">
                 <span className="font-outfit text-[clamp(16px,1.3vw,22.5px)] font-semibold uppercase tracking-[0.043em] text-[#FFE600]">
@@ -399,14 +402,20 @@ function GetInTouch() {
                   MindCarve
                 </span>
               </div>
-              <PinIcon className="h-[21px] w-[21px]" />
-              <p className="max-w-[470px] font-outfit text-[clamp(16px,1.3vw,22.5px)] leading-[1.63] text-[#D1D5DB]">
-                3rd Floor, KAVERI COMPLEX, 308,
-                <br className="max-[480px]:hidden" />{" "}
-                Nungambakkam High Rd, Subba Road Avenue,
-                <br className="max-[480px]:hidden" />{" "}
-                Nungambakkam, Chennai, Tamil Nadu 600034
-              </p>
+
+              <div className="flex items-start gap-3 sm:gap-4">
+                {/* box is exactly one text line tall, so the pin centres on line 1 */}
+                <span className="flex h-[1.63em] shrink-0 items-center text-[clamp(16px,1.3vw,22.5px)]">
+                  <PinIcon className="h-[21px] w-[21px]" />
+                </span>
+                <p className="max-w-[470px] font-outfit text-[clamp(16px,1.3vw,22.5px)] leading-[1.63] text-[#D1D5DB]">
+                  3rd Floor, KAVERI COMPLEX, 308,
+                  <br className="max-[480px]:hidden" />{" "}
+                  Nungambakkam High Rd, Subba Road Avenue,
+                  <br className="max-[480px]:hidden" />{" "}
+                  Nungambakkam, Chennai, Tamil Nadu 600034
+                </p>
+              </div>
             </div>
 
             <div className="mt-[clamp(28px,3.4vw,54px)] w-full max-w-[548px] border-t-[1.7px] border-[#272736] pt-[clamp(24px,3vw,54px)]">

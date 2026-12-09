@@ -130,6 +130,32 @@ function Img({ src, alt = "", className = "" }) {
   );
 }
 
+/* ============================================================
+   "View Project" button (What next? cards)
+   - yellow circle with "+" on the left
+   - outlined white pill with the label on the right (almost touching the circle)
+   - hover: the + rotates 90deg and the circle fades to white, the pill fills yellow
+   Uses a NAMED group (group/btn) because the whole card is already a `group`
+   (for the image hover), so the button reacts only when the button itself is hovered.
+   ============================================================ */
+function ViewProjectButton({ href, children }) {
+  return (
+    <Link
+      href={href}
+      className="group/btn mt-5 inline-flex items-center gap-[2px] self-end no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FEED01] sm:mt-6"
+    >
+      <span className="grid h-[34px] w-[34px] shrink-0 place-items-center rounded-full bg-[#FEED01] transition-[transform,translate,scale,rotate,background-color] duration-300 will-change-transform group-hover/btn:rotate-90 group-hover/btn:bg-white sm:h-[38px] sm:w-[38px]">
+        <svg viewBox="0 0 24 24" fill="none" stroke="#000" strokeWidth="2" aria-hidden="true" className="h-[16px] w-[16px] sm:h-[18px] sm:w-[18px]">
+          <path d="M12 4v16M4 12h16" />
+        </svg>
+      </span>
+      <span className="inline-flex h-[34px] items-center whitespace-nowrap rounded-full border border-white/80 px-4 text-[13px] font-medium text-white transition-colors duration-300 group-hover/btn:border-[#FEED01] group-hover/btn:bg-[#FEED01] group-hover/btn:text-black sm:h-[38px] sm:px-5 sm:text-[14px]">
+        {children}
+      </span>
+    </Link>
+  );
+}
+
 export default function PortfolioDetail({ id }) {
   const project = getProject(id);
 
@@ -325,12 +351,7 @@ export default function PortfolioDetail({ id }) {
                     <h3 className="text-[clamp(1.2rem,1.1rem_+_.4vw,1.5rem)] leading-[1.4]">{p.title}</h3>
                     <p className="mt-2 text-[15px] leading-[1.75] text-[#A3A3A3] sm:text-[16px]">{p.description}</p>
                   </div>
-                  <Link
-                    href={`/Portfolio/${p.id}`}
-                    className={`mt-5 inline-flex items-center justify-center gap-[10px] rounded-full border border-[#FEED01] px-[26px] py-[10px] text-[15px] font-medium text-white no-underline transition-colors hover:bg-[#FEED01] hover:text-black sm:mt-6 sm:self-end sm:text-[16px] ${FOCUS}`}
-                  >
-                    View Project <Arrow size={14} color="currentColor" sw={2} />
-                  </Link>
+                  <ViewProjectButton href={`/Portfolio/${p.id}`}>View Project</ViewProjectButton>
                 </div>
               ))}
             </div>
