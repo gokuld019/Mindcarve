@@ -234,7 +234,7 @@ export const SERVICES_DATA = {
     ],
   },
 
-  /* ===================== 3. SEO ===================== */
+ /* ===================== 3. SEO ===================== */
   seo: {
     label: "SEO",
     meta: {
@@ -266,6 +266,10 @@ export const SERVICES_DATA = {
         ["AEO", "Be the answer in voice and AI search.", "Aeo.png"],
         ["GEO", "Get found in generative AI search results.", "Geo.png"],
       ]),
+    },
+    strategy: {
+      heading: "SEO Strategy & Execution",
+      text: "From keyword research and on-page optimisation to technical SEO, content strategy and performance analysis, we build focused SEO strategies that help businesses improve organic visibility, attract relevant traffic and generate quality enquiries.",
     },
     partners: PARTNERS,
     stats: STATS,
@@ -318,7 +322,6 @@ export const SERVICES_DATA = {
       { q: "How do you measure SEO performance?", a: "We evaluate organic traffic, keyword visibility, search impressions, clicks, user engagement and conversions to understand progress and identify improvements." },
     ],
   },
-
   /* ===================== 2. MARKETING ===================== */
   marketing: {
     label: "Marketing",

@@ -187,27 +187,28 @@ export const PROJECTS = [
 
   // ---- ANCIPS ----
   // Edit industry / duration / deliverables / texts below to match the real project.
-  {
+   {
     id: "ancips",
-    title: "Ancips",
+    title: "ANCIPS",
     badge: "Brand Identity & Collateral",
-    text: "Creating a Brand With Purpose",
-    description: "A distinctive brand identity and creative collateral crafted for Ancips.",
+    text: "Annual National Conference of the Indian Psychiatric Society",
+    description:
+      "We brought the vision of ANCIPS to life through thoughtful creative direction, building a distinctive visual identity that reflects its academic legacy and progressive outlook.",
     industry: "Branding",
     duration: "4 weeks",
     deliverables: "Branding, Printing",
     tools: ["Photoshop", "Illustrator", "CorelDraw"],
     tags: ["Branding", "Printing"],
-    // Card thumbnail on /Portfolio: put the file in public/Clients/Ancips.png
+    // Card thumbnail on /Portfolio: put the file in public/Ancips.png
     image: "/Ancips.png",
 
     detail: {
       overview: {
-        eyebrow: "Brand Identity",
-        title: "An Identity That Stands Out",
+        eyebrow: "ANCIPS",
+        title: "Creative Concept & Design Systems",
         description:
-          "A cohesive brand identity and collateral set that gives Ancips a confident, recognisable presence. We focused on a strong visual language, consistent typography and thoughtfully designed touchpoints across print and digital.",
-        image: "/Ancips/Ancips.png", // Big image path: public/ancips.png
+          "Our creative process blends strategic thinking, visual storytelling and purposeful design to create an identity that captures the essence of the conference.",
+        image: "/Ancips/Ancips.png", // Big image path: public/Ancips/Ancips.png
       },
       // public/Ancips/Ancips-1.png ... Ancips-10.png (raise the count to match your files)
       gallery: seq("Ancips", "Ancips", 10),
@@ -215,31 +216,32 @@ export const PROJECTS = [
   },
 
   {
-  id: "carvespace",
-  title: "Carvespace",
-  badge: "Brand Identity & Collateral",
-  text: "Creating a Brand With Purpose",
-  description: "A distinctive brand identity and creative collateral crafted for Carvespace.",
-  industry: "Branding",
-  duration: "4 weeks",
-  deliverables: "Branding, Printing",
-  tools: ["Photoshop", "Illustrator", "CorelDraw"],
-  tags: ["Branding", "Printing"],
-  // Card thumbnail on /Portfolio: put the file in public/Carvespace.png
-  image: "/carvespace-thumb.png",
+    id: "carvespace",
+    title: "CarveSpace",
+    badge: "Brand Identity & Collateral",
+    text: "Interior Design & Construction",
+    description:
+      "We gave CarveSpace a stronger voice in the digital space, bringing its design philosophy and construction expertise into the spotlight through thoughtful storytelling and a distinct online presence.",
+    industry: "Branding",
+    duration: "4 weeks",
+    deliverables: "Branding, Printing",
+    tools: ["Photoshop", "Illustrator", "CorelDraw"],
+    tags: ["Branding", "Printing"],
+    // Card thumbnail on /Portfolio: put the file in public/carvespace-thumb.png
+    image: "/carvespace-thumb.png",
 
-  detail: {
-    overview: {
-      eyebrow: "Brand Identity",
-      title: "An Identity That Stands Out",
-      description:
-        "A cohesive brand identity and collateral set that gives Carvespace a confident, recognisable presence. We focused on a strong visual language, consistent typography and thoughtfully designed touchpoints across print and digital.",
-      image: "/carvespace.png", // Big image path: public/Carvespace/Carvespace.png
+    detail: {
+      overview: {
+        eyebrow: "CarveSpace",
+        title: "Creative Storytelling & Audience Connection",
+        description:
+          "Our work centred on uncovering what makes CarveSpace distinctive and translating its craftsmanship, design sensibility and vision into stories that resonate with the right audience.",
+        image: "/carvespace.png", // Big image path: public/carvespace.png
+      },
+      // public/carvespace/carvespace-1.png ... carvespace-8.png (raise the count to match your files)
+      gallery: seq("carvespace", "carvespace", 8),
     },
-    // public/Carvespace/Carvespace-1.png ... Carvespace-10.png (raise the count to match your files)
-    gallery: seq("carvespace", "carvespace", 8),
   },
-},
 ];
 
 export const getProject = (id) => PROJECTS.find((p) => p.id === id);

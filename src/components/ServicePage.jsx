@@ -603,7 +603,7 @@ function FaqContactLink() {
    PAGE
    ============================================================ */
 export default function ServicePage({ data }) {
-  const { hero, services, partners, stats, process, values, cta, faqs } = data;
+  const { hero, services, strategy, partners, stats, process, values, cta, faqs } = data;
 
   const [step, setStep] = useState(1);
   const [faq, setFaq] = useState(2);
@@ -1056,6 +1056,23 @@ export default function ServicePage({ data }) {
           {values.items.map((v, idx) => (
             <ValueCard key={v.title} v={v} idx={idx} cols={bentoCols} phone={phone} />
           ))}
+
+          {/* ✅ INJECTED 5TH CARD HERE (ONLY RENDERS IF `strategy` DATA EXISTS) */}
+          {strategy && (
+            <ValueCard
+              v={{
+                title: strategy.heading,
+                text: strategy.text,
+                tag: "05 / Integration",
+                wide: true,
+                highlight: true,
+                right: "Long-term value",
+              }}
+              idx={4}
+              cols={bentoCols}
+              phone={phone}
+            />
+          )}
         </div>
       </section>
 

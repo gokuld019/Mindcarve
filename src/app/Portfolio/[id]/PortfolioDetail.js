@@ -142,7 +142,7 @@ function ViewProjectButton({ href, children }) {
   return (
     <Link
       href={href}
-      className="group/btn mt-5 inline-flex items-center gap-[2px] self-end no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FEED01] sm:mt-6"
+            className="group/btn mt-5 inline-flex items-center gap-2 self-end no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FEED01] sm:mt-6"
     >
       <span className="grid h-[34px] w-[34px] shrink-0 place-items-center rounded-full bg-[#FEED01] transition-[transform,translate,scale,rotate,background-color] duration-300 will-change-transform group-hover/btn:rotate-90 group-hover/btn:bg-white sm:h-[38px] sm:w-[38px]">
         <svg viewBox="0 0 24 24" fill="none" stroke="#000" strokeWidth="2" aria-hidden="true" className="h-[16px] w-[16px] sm:h-[18px] sm:w-[18px]">
@@ -176,6 +176,7 @@ export default function PortfolioDetail({ id }) {
   // Athma / Chettinad / ICP / Staar Homes / Madura Inners / Kundapuram use the images from /public; every other project keeps its own gallery from portfolioData
   const gallery = getLocalGallery(project) || (Array.isArray(detail.gallery) ? detail.gallery : []);
   const [first, ...rest] = project.title.split(" ");
+  const isAthma = /athma/i.test(`${project.id} ${project.title}`);
 
   const idx = PROJECTS.findIndex((p) => p.id === project.id);
   const nextProjects = PROJECTS.length > 1
@@ -311,11 +312,17 @@ export default function PortfolioDetail({ id }) {
       </section>
 
       {/* GALLERY: single column (1 per row), in array order. Missing images hide themselves. */}
+           {/* GALLERY: single column (1 per row), in array order. Missing images hide themselves. */}
       {gallery.length > 0 && (
         <section className="pt-[clamp(56px,6vw,100px)]">
           <div className={`${WRAP_LOGO} flex flex-col gap-4 sm:gap-6 lg:gap-[30px]`}>
             {gallery.map((src, i) => (
-              <Img key={src} src={src} alt={`${project.title} design ${i + 1}`} className="rounded-2xl bg-[#111216] sm:rounded-3xl" />
+              <Img
+                key={src}
+                src={src}
+                alt={`${project.title} design ${i + 1}`}
+                className={`rounded-2xl sm:rounded-3xl ${src === "/Athma-Mental/Athma3.png" ? "mx-auto max-w-[1100px]" : ""}`}
+              />
             ))}
           </div>
         </section>

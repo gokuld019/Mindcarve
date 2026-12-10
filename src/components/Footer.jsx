@@ -345,7 +345,7 @@ export default function Footer() {
 
           <div className="flex items-center gap-3.5 font-medium">
             <a
-              href="#"
+              href="/Terms&conditions"
               className={`inline-flex min-h-[32px] items-center transition-colors hover:text-[#FEED01] ${FOCUS}`}
             >
               Terms &amp; Conditions
@@ -354,7 +354,7 @@ export default function Footer() {
               |
             </span>
             <a
-              href="#"
+              href="/Privacy-policy"
               className={`inline-flex min-h-[32px] items-center transition-colors hover:text-[#FEED01] ${FOCUS}`}
             >
               Privacy Policy
