@@ -716,7 +716,7 @@ export default function Page() {
                 Still have questions?
               </h4>
               <p className="relative mt-2 text-[14px] leading-[1.65] text-white/80 sm:text-[15px]">
-                Whether it&apos;s about the program, accommodation, or anything in between — we&apos;re happy to help.
+                Have questions about our services or process? We're always happy to guide you.
               </p>
               <a
                 href="#about-contact"

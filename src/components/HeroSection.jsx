@@ -130,14 +130,12 @@ export default function HeroSection({
             Tablets: lifted above the Trusted Clients strip (TABLET_BOTTOM).
             Phones: normal flow (relative), spacing comes from PHONE_CLEARANCE on the container. */}
         <p
-          className={`absolute bottom-[clamp(30px,3.6vw,64px)] right-[clamp(20px,4.6vw,80px)] z-[3] w-max text-[clamp(17px,1.55vw,27px)] font-extralight leading-[1.38] text-[#e6e6e6] ${FADE} ${TABLET_BOTTOM} max-[720px]:relative max-[720px]:bottom-auto max-[720px]:right-auto max-[720px]:mt-7 max-[720px]:w-auto max-[720px]:max-w-[36ch] max-[720px]:text-[clamp(16px,4.6vw,20px)] max-[720px]:leading-relaxed ${hideOnSettled}`}
-        >
-          What others might call a random thought,{" "}
-          <br className="max-[720px]:hidden" />
-          our <b className="font-medium text-white">Creative Agency in Chennai</b> might call{" "}
-          <br className="max-[720px]:hidden" />
-          tomorrow&apos;s masterpiece.
-        </p>
+  className={`absolute bottom-[clamp(30px,3.6vw,64px)] right-[clamp(20px,4.6vw,80px)] z-[3] w-max text-[clamp(17px,1.55vw,27px)] font-extralight leading-[1.38] text-[#e6e6e6] ${FADE} ${TABLET_BOTTOM} max-[720px]:relative max-[720px]:bottom-auto max-[720px]:right-auto max-[720px]:mt-7 max-[720px]:w-auto max-[720px]:max-w-[36ch] max-[720px]:text-[clamp(16px,4.6vw,20px)] max-[720px]:leading-relaxed ${hideOnSettled}`}
+>
+  What others might call a random thought,{" "}
+  <br className="max-[720px]:hidden" />
+  We might call tomorrow&apos;s masterpiece.
+</p>
 
         {/* SCROLL CUE (desktop and tablet only) */}
         <div

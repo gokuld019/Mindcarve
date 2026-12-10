@@ -14,7 +14,7 @@ export default function ServicesIntro() {
       </h2>
 
       <p className="mt-[clamp(14px,1.8vw,30px)] max-w-[56ch] text-[clamp(15px,4.2vw,17px)] font-light leading-[1.6] text-[#f0f0f0] min-[1101px]:text-[clamp(16px,1.2vw,21px)]">
-        Every identity, campaign and digital experience has a role to play. We bring them together through one connected creative approach.
+       We believe every creative idea should lead somewhere. Whether it's building an identity, shaping a campaign or developing a digital experience, our work as a creative agency in Chennai brings every piece together with purpose.
       </p>
 
       <div className="mt-auto border-t-[1.5px] border-[#555] pt-[clamp(20px,2vw,34px)] max-[1100px]:mt-6">

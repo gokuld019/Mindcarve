@@ -1241,7 +1241,7 @@ export default function ServicePage({ data }) {
             <div style={{ width: 57, height: 57, borderRadius: "50%", background: "#F1F3F9", display: "grid", placeItems: "center", fontSize: 22 }}>👋</div>
             <h4 style={{ ...T, fontSize: fl(18, 22), fontWeight: 600, marginTop: 24 }}>Still have questions?</h4>
             <p style={{ ...T, fontSize: 15, lineHeight: 1.65, marginTop: 12, textWrap: "pretty" }}>
-              Whether it's about the program, accommodation, or anything in between — we're happy to help.
+              Have questions about our services or process? We're always happy to guide you.
             </p>
             <FaqContactLink />
           </div>
