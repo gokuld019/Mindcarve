@@ -78,13 +78,13 @@ export default function Footer() {
 
           <Link
             href="/"
-            aria-label="mindcarve home"
+            aria-label="Mind Carve home"
             className={`shrink-0 ${FOCUS}`}
           >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/assets/mindcarve.png"
-              alt="mindcarve"
+              alt="Mind Carve"
               className="block h-[30px] w-auto max-w-none sm:h-[36px] lg:h-[40px] 2xl:h-[46px]"
             />
           </Link>
@@ -98,7 +98,7 @@ export default function Footer() {
           {/* Column 1: summary, socials, Google rating */}
           <div className="col-span-full flex flex-col gap-7 xl:col-span-1 xl:gap-8 xl:pr-4">
             <p className="max-w-[46ch] text-[15.5px] font-normal leading-[1.65] text-white/90 sm:text-[17px] xl:max-w-[420px] xl:text-[18px] xl:leading-[1.62]">
-              MindCarve is a creative digital agency helping businesses build
+              Mind Carve is a creative digital agency helping businesses build
               strong brands, powerful websites and result-driven digital growth.
             </p>
 

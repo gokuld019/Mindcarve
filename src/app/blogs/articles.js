@@ -1,6 +1,6 @@
 const p = (text) => ({ type: "p", text });
 
-const AUTHOR = { initials: "MC", name: "Mindcarve Design Team" };
+const AUTHOR = { initials: "MC", name: "Mind Carve Design Team" };
 const HERO = "https://placehold.co/1872x1070";
 const COVER = "https://placehold.co/1438x810";
 

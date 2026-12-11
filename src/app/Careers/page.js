@@ -224,7 +224,7 @@ export default function CareersPage() {
             Build Your Career Create <b className={`font-bold ${Y}`}>Something Amazing!</b>
           </h1>
           <p className="mb-8 mt-5 max-w-[830px] text-[clamp(16px,14px_+_.6vw,22px)] leading-[1.65] text-[#B3B3B3] [text-wrap:pretty] sm:mt-6">
-            Bring your ideas to life at MindCarve, where creative minds think beyond the obvious. Explore possibilities and create impactful brands, campaigns and experiences.
+            Bring your ideas to life at Mind Carve, where creative minds think beyond the obvious. Explore possibilities and create impactful brands, campaigns and experiences.
           </p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
             <PlusButton href="#apply">Join Our Team</PlusButton>
@@ -247,7 +247,7 @@ export default function CareersPage() {
                   <span className="truncate pl-2 text-[#D1D5DB] lg:pl-[18px]">mindcarve://careers/creative-studio-culture</span>
                 </div>
                 <div className="flex items-center gap-2 font-medium sm:gap-3">
-                  <i className="h-[10px] w-[10px] shrink-0 rounded-full bg-[#34A853] lg:h-3 lg:w-3" />Mindcarve Creative Agency • Open for Talent
+                  <i className="h-[10px] w-[10px] shrink-0 rounded-full bg-[#34A853] lg:h-3 lg:w-3" />Mind Carve Creative Agency • Open for Talent
                 </div>
               </div>
 

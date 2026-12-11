@@ -2,7 +2,7 @@ import Link from "next/link";
 import { SERVICES_DATA, SERVICE_SLUGS } from "@/data/servicesData";
 
 export const metadata = {
-  title: "Our Services | MindCarve",
+  title: "Our Services | Mind Carve",
   description:
     "Branding, marketing, SEO, creative works, development and advertising from one integrated team in Chennai.",
 };

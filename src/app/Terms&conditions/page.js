@@ -118,7 +118,7 @@ export default function TermsAndConditionsPage() {
         <div className="flex flex-col gap-[clamp(16px,3.3vw,57px)]">
           <Card title="Introduction">
             <p>
-              Welcome to Mindcarve (&quot;Mindcarve,&quot; &quot;we,&quot;
+              Welcome to Mind Carve (&quot;Mind Carve,&quot; &quot;we,&quot;
               &quot;us,&quot; or &quot;our&quot;), a creative and marketing
               agency offering branding, advertising, digital marketing and web
               solutions.
@@ -132,7 +132,7 @@ export default function TermsAndConditionsPage() {
           </Card>
 
           <Card title="Definitions">
-            <p><Y>Agency</Y> refers to Mindcarve and its authorised representatives.</p>
+            <p><Y>Agency</Y> refers to Mind Carve and its authorised representatives.</p>
             <p><Y>Client</Y> refers to any individual, business or organisation engaging our services.</p>
             <p><Y>Services</Y> refers to branding, advertising, marketing, SEO, social media marketing, website development and creative services.</p>
             <p><Y>Website</Y> refers to mindcarve.in and its associated digital platforms.</p>
@@ -140,7 +140,7 @@ export default function TermsAndConditionsPage() {
           </Card>
 
           <Card title="Scope of Services">
-            <p>Mindcarve provides creative and marketing solutions, including:</p>
+            <p>Mind Carve provides creative and marketing solutions, including:</p>
             <p><Y>Marketing Strategy</Y> – Brand positioning and marketing planning.</p>
             <p><Y>Creative Advertising</Y> – Advertising concepts and campaign development.</p>
             <p><Y>Digital Marketing</Y> – SEO, social media marketing and paid campaigns.</p>
@@ -201,11 +201,11 @@ export default function TermsAndConditionsPage() {
           <Card title="Intellectual Property Rights">
             <p>
               All original content, designs, graphics, branding and materials on
-              the Mindcarve website belong to Mindcarve or their respective
+              the Mind Carve website belong to Mind Carve or their respective
               owners. Unauthorised reproduction or commercial use is prohibited.
               Ownership of final project deliverables will be transferred
               according to the agreed project terms, generally after full
-              payment. Mindcarve retains ownership of its existing tools,
+              payment. Mind Carve retains ownership of its existing tools,
               methods, resources and unused creative concepts.
             </p>
             <p className="mt-2 lg:mt-0">
@@ -216,7 +216,7 @@ export default function TermsAndConditionsPage() {
 
           <Card title="Portfolio & Project Showcasing">
             <p>
-              Mindcarve may display completed projects, designs, campaigns and
+              Mind Carve may display completed projects, designs, campaigns and
               other publicly released work in its portfolio, website and social
               media platforms to showcase its capabilities.
             </p>
@@ -228,7 +228,7 @@ export default function TermsAndConditionsPage() {
 
           <Card title="Digital Marketing Disclaimer">
             <p>
-              Mindcarve provides SEO, social media marketing, advertising and
+              Mind Carve provides SEO, social media marketing, advertising and
               other digital marketing services to improve online visibility and
               brand performance.
             </p>
@@ -247,7 +247,7 @@ export default function TermsAndConditionsPage() {
               advertising platforms and hosting providers.
             </p>
             <p className="mt-2 lg:mt-0">
-              Mindcarve is not responsible for third-party service
+              Mind Carve is not responsible for third-party service
               interruptions, policy changes, account restrictions or technical
               issues beyond our control.
             </p>
@@ -255,7 +255,7 @@ export default function TermsAndConditionsPage() {
 
           <Card title="Confidentiality & Data Protection">
             <p>
-              Mindcarve takes reasonable steps to protect confidential business
+              Mind Carve takes reasonable steps to protect confidential business
               information shared during project engagements. Client information
               will be used for the agreed professional purposes and will not be
               disclosed without authorisation, except where required by law.
@@ -281,7 +281,7 @@ export default function TermsAndConditionsPage() {
 
           <Card title="Limitation of Liability">
             <p>
-              Mindcarve shall not be held responsible for indirect losses,
+              Mind Carve shall not be held responsible for indirect losses,
               business interruptions or damages arising from the use of our
               website or services, including issues caused by third-party
               platforms or circumstances beyond our reasonable control, to the
@@ -312,7 +312,7 @@ export default function TermsAndConditionsPage() {
                 Amendments &amp; <Y>Contact Information</Y>
               </h2>
               <p className="mt-[clamp(10px,0.7vw,12px)] max-w-[830px] text-[#D1D5DB] text-[clamp(15px,1.39vw,24px)] leading-[1.45]">
-                Mindcarve reserves the right to update these Terms &amp;
+                Mind Carve reserves the right to update these Terms &amp;
                 Conditions whenever necessary. Changes will be published on this
                 page with the revised date.
               </p>

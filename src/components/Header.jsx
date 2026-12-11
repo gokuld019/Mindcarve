@@ -422,11 +422,11 @@ export default function Header() {
           className={`mx-auto flex max-w-[1728px] items-center justify-between gap-4 px-[clamp(16px,4vw,80px)] ${HEADER_H}`}
         >
           {/* LEFT: logo */}
-          <Link href="/" aria-label="mindcarve home" className="shrink-0">
+          <Link href="/" aria-label="Mind Carve home" className="shrink-0">
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/assets/mindcarve.png"
-              alt="mindcarve — Integrated Branding & Communication Agency"
+              alt="Mind Carve — Integrated Branding & Communication Agency"
               className="block h-[26px] w-auto max-w-none sm:h-[30px] lg:h-[33px] 2xl:h-[38px]"
             />
           </Link>

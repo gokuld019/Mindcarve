@@ -65,7 +65,7 @@ export const SERVICES_DATA = {
   branding: {
     label: "Branding",
     meta: {
-      title: "Branding Company in Chennai | MindCarve",
+      title: "Branding Company in Chennai | Mind Carve",
       description:
         "We shape meaningful brand identities through thoughtful strategy, distinctive design and creative storytelling.",
     },
@@ -135,7 +135,7 @@ export const SERVICES_DATA = {
     faqImage: FAQ_IMAGE,
     faqs: [
       {
-        q: "What branding services does MindCarve offer?",
+        q: "What branding services does Mind Carve offer?",
         a: "We offer brand strategy, visual identity, brand communication and creative collateral to help businesses build a consistent brand presence.",
       },
       {
@@ -161,7 +161,7 @@ export const SERVICES_DATA = {
   development: {
     label: "Development",
     meta: {
-      title: "Software Development Company in Chennai | MindCarve",
+      title: "Software Development Company in Chennai | Mind Carve",
       description:
         "We turn ideas into purposeful digital solutions through thoughtful design and reliable technology.",
     },
@@ -226,7 +226,7 @@ export const SERVICES_DATA = {
     },
     faqImage: FAQ_IMAGE,
     faqs: [
-      { q: "What software development services does MindCarve offer?", a: "We develop business websites, custom software, e-commerce platforms and mobile applications based on individual business requirements." },
+      { q: "What software development services does Mind Carve offer?", a: "We develop business websites, custom software, e-commerce platforms and mobile applications based on individual business requirements." },
       { q: "Can you build a website based on my business needs?", a: "Yes. We understand your goals, audience and required features before planning and developing a website around your business." },
       { q: "Do you develop custom software solutions?", a: "Yes. We develop customised software solutions around your business requirements, helping simplify complex workflows, address operational challenges, improve efficiency and support your day-to-day business processes." },
       { q: "Can you develop an e-commerce website for my business?", a: "Yes. We build online stores with organised product displays, intuitive navigation and essential shopping features for a smooth buying experience." },
@@ -238,7 +238,7 @@ export const SERVICES_DATA = {
   seo: {
     label: "SEO",
     meta: {
-      title: "SEO Services in Chennai | MindCarve",
+      title: "SEO Services in Chennai | Mind Carve",
       description:
         "Strategic SEO campaigns that improve search visibility, attract relevant audiences and drive sustainable business growth.",
     },
@@ -326,7 +326,7 @@ export const SERVICES_DATA = {
   marketing: {
     label: "Marketing",
     meta: {
-      title: "Marketing Agency in Chennai | MindCarve",
+      title: "Marketing Agency in Chennai | Mind Carve",
       description:
         "We bring ideas, creativity and marketing together to give businesses a voice that stands out and a presence that stays.",
     },
@@ -334,7 +334,7 @@ export const SERVICES_DATA = {
       pill: "Marketing",
       highlight: "Best Marketing Agency",
       rest: "in Chennai",
-      text: "Some brands get noticed. Others give people something to remember. At MindCarve, we bring ideas, creativity and marketing together to give businesses a voice that stands out and a presence that stays.",
+      text: "Some brands get noticed. Others give people something to remember. At Mind Carve, we bring ideas, creativity and marketing together to give businesses a voice that stands out and a presence that stays.",
     },
     services: {
       folder: "/Marketing-agency",
@@ -406,7 +406,7 @@ export const SERVICES_DATA = {
   "creative-works": {
     label: "Creative Works",
     meta: {
-      title: "Creative Works & Design Agency in Chennai | MindCarve",
+      title: "Creative Works & Design Agency in Chennai | Mind Carve",
       description:
         "We turn ideas into visual experiences through original concepts, thoughtful design and creative communication.",
     },
@@ -469,10 +469,10 @@ export const SERVICES_DATA = {
     },
     faqImage: FAQ_IMAGE,
     faqs: [
-      { q: "What creative services does MindCarve offer?", a: "At MindCarve, we offer creative concepts, graphic design, brochure designing, print materials, flyer designs and promotional creatives that help businesses communicate their ideas effectively." },
+      { q: "What creative services does Mind Carve offer?", a: "At Mind Carve, we offer creative concepts, graphic design, brochure designing, print materials, flyer designs and promotional creatives that help businesses communicate their ideas effectively." },
       { q: "Why should businesses work with a traditional marketing agency?", a: "A traditional marketing agency helps businesses connect with audiences through print advertisements, brochures, flyers and other physical promotional materials that create visibility beyond digital platforms." },
       { q: "How does brochure designing help promote a business?", a: "A well-designed brochure presents your business, services and offerings in an engaging format, making it easier for potential customers to understand what you bring to the table." },
-      { q: "Does MindCarve provide flyers printing in Chennai?", a: "Yes. We handle creative flyer design and printing, bringing together engaging layouts, clear messaging and professional print execution for business promotions." },
+      { q: "Does Mind Carve provide flyers printing in Chennai?", a: "Yes. We handle creative flyer design and printing, bringing together engaging layouts, clear messaging and professional print execution for business promotions." },
       { q: "How can offline marketing help a brand reach its audience?", a: "Offline marketing creates direct opportunities to connect with people through printed materials, promotional campaigns and physical brand experiences, helping businesses build recognition beyond online channels." },
     ],
   },
@@ -481,7 +481,7 @@ export const SERVICES_DATA = {
   advertising: {
     label: "Advertising",
     meta: {
-      title: "Advertising Agency in Chennai | MindCarve",
+      title: "Advertising Agency in Chennai | Mind Carve",
       description:
         "Impactful advertising through creative ideas, thoughtful media planning and communication that connects brands with the right audiences.",
     },

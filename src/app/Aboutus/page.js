@@ -242,23 +242,23 @@ const TEAM = [
 /* [question, answer] */
 const FAQS = [
   [
-    'What services does Mindcarve offer?',
-    'Mindcarve brings six services under one roof: creative works, branding, SEO, development, marketing, and advertising, all built to help your business stand out and grow.',
+    'What services does Mind Carve offer?',
+    'Mind Carve brings six services under one roof: creative works, branding, SEO, development, marketing, and advertising, all built to help your business stand out and grow.',
   ],
   [
     'Do I have to take all the services together?',
-    'Not at all. Pick one service or mix several. Mindcarve builds a plan around what your business needs right now and grows it as you do.',
+    'Not at all. Pick one service or mix several. Mind Carve builds a plan around what your business needs right now and grows it as you do.',
   ],
   [
-    'Can Mindcarve help my business get noticed online?',
-    "Yes. Mindcarve's SEO and development teams work together, so everything we build is made to look sharp, load fast, and attract the right audience from day one.",
+    'Can Mind Carve help my business get noticed online?',
+    "Yes. Mind Carve's SEO and development teams work together, so everything we build is made to look sharp, load fast, and attract the right audience from day one.",
   ],
   [
-    'Can Mindcarve take care of my project from idea to launch?',
-    "Yes. Mindcarve's creative, branding, development, and marketing teams work together, so your idea is shaped, built, and launched without you juggling different vendors.",
+    'Can Mind Carve take care of my project from idea to launch?',
+    "Yes. Mind Carve's creative, branding, development, and marketing teams work together, so your idea is shaped, built, and launched without you juggling different vendors.",
   ],
   [
-    'How will Mindcarve bring me customers?',
+    'How will Mind Carve bring me customers?',
     'Through marketing and advertising that reach the right audience, plus SEO that keeps bringing people in long after a campaign ends.',
   ],
 ];
@@ -308,7 +308,7 @@ export default function Page() {
             Good <b className={Y}>Creative work</b> begins with a Different Perspective
           </h1>
           <p className="mt-5 max-w-[756px] text-[clamp(16px,1.3vw,22px)] leading-[1.7] text-[#B3B3B3] sm:mt-7">
-            MindCarve brings a fresh way of thinking to how businesses present themselves, communicate their ideas and shape the way people see them.
+            Mind Carve brings a fresh way of thinking to how businesses present themselves, communicate their ideas and shape the way people see them.
           </p>
         </div>
 
@@ -433,7 +433,7 @@ export default function Page() {
             Who <b className={Y}>We Are</b> and Why <b className={Y}>We Exist</b>
           </h2>
           <p className={`${SUB} mt-5 max-w-[710px] text-[#7A7A7A] sm:mt-6`}>
-            Somewhere beyond the obvious, Aaruth Rajendra discovered a thought worth exploring. In 2011, that thought became the beginning of MindCarve.
+            Somewhere beyond the obvious, Aaruth Rajendra discovered a thought worth exploring. In 2011, that thought became the beginning of Mind Carve.
           </p>
           <div className="mt-[clamp(28px,4vw,64px)] grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:grid-cols-3 lg:gap-[clamp(16px,2vw,40px)]">
             {SERVICES.map(([t, d, ic], i) => (
@@ -514,7 +514,7 @@ export default function Page() {
             <b className={GRAD}>Mind</b>{' '}
             Beyond{' '}
             <br className="max-[640px]:hidden" />
-            MindCarve
+            Mind Carve
           </h2>
           <div className="mt-[clamp(28px,4vw,64px)] grid grid-cols-1 overflow-hidden rounded-[clamp(20px,2vw,24px)] bg-black text-left text-white lg:grid-cols-2">
             <div className="flex flex-col justify-center gap-[clamp(28px,4vw,76px)] px-[clamp(20px,7.5vw,118px)] py-[clamp(28px,7.5vw,134px)]">
@@ -526,7 +526,7 @@ export default function Page() {
                   “Marketing today isn’t about visibility. It’s about relevance.”
                 </blockquote>
                 <p className="mt-5 max-w-[627px] text-[clamp(16px,1.5vw,22px)] leading-[1.6] text-[#A8A8A6] sm:mt-7">
-                  At MindCarve, we combine strategy, creativity and innovation to build brands that connect with people and drive measurable growth. Our success is measured by the businesses we help grow.
+                  At Mind Carve, we combine strategy, creativity and innovation to build brands that connect with people and drive measurable growth. Our success is measured by the businesses we help grow.
                 </p>
               </div>
               <div>
@@ -562,7 +562,7 @@ export default function Page() {
             Meet The <b className={Y}>Team</b>
           </h2>
           <p className={`${SUB} mx-auto mt-4 max-w-[29em] text-[#777]`}>
-            Discover the people, perspectives and passion that make MindCarve what it is.
+            Discover the people, perspectives and passion that make Mind Carve what it is.
           </p>
         </div>
 

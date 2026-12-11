@@ -8,7 +8,7 @@ const FAQS = [
     id: "presence",
     question: "What services can help a business build a strong market presence?",
     answer:
-      "Creative works, branding, SEO, development, marketing and advertising each play an important role in business growth. Mindcarve brings these services together to help businesses build their identity, strengthen their digital presence and reach the right audience.",
+      "Creative works, branding, SEO, development, marketing and advertising each play an important role in business growth. Mind Carve brings these services together to help businesses build their identity, strengthen their digital presence and reach the right audience.",
   },
   {
     id: "branding",
@@ -32,7 +32,7 @@ const FAQS = [
     id: "integrated",
     question: "How can an integrated creative and marketing strategy improve business results?",
     answer:
-      "When creative communication, branding, SEO, marketing and advertising work towards the same business goals, they create a more consistent customer experience. Mindcarve focuses on connecting these efforts to strengthen brand recognition, audience engagement and business growth.",
+      "When creative communication, branding, SEO, marketing and advertising work towards the same business goals, they create a more consistent customer experience. Mind Carve focuses on connecting these efforts to strengthen brand recognition, audience engagement and business growth.",
   },
 ];
 

@@ -399,7 +399,7 @@ function GetInTouch() {
                   Head Office
                 </span>
                 <span className="pt-3 font-outfit text-[clamp(20px,1.45vw,25px)] font-bold leading-[1.55] text-white">
-                  MindCarve
+                  Mind Carve
                 </span>
               </div>
 

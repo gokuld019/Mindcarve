@@ -23,7 +23,7 @@ const jakarta = Plus_Jakarta_Sans({
 });
 
 export const metadata = {
-  title: "mindcarve — Carving Brands",
+  title: "Mind Carve — Carving Brands",
   description:
     "Integrated Branding & Communication Agency — Carving Brands That People Believe In.",
 };

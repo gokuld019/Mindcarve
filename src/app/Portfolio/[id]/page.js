@@ -10,7 +10,7 @@ export async function generateMetadata({ params }) {
   const { id } = await params;
   const project = getProject(id);
   return project
-    ? { title: `${project.title} | MindCarve`, description: project.description }
+    ? { title: `${project.title} | Mind Carve`, description: project.description }
     : {};
 }
 

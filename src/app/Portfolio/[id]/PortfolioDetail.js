@@ -404,14 +404,14 @@ export default function PortfolioDetail({ id }) {
 
               <div className="mt-9 max-w-[521px] sm:mt-10">
                 <div className="text-[clamp(16px,14px_+_.6vw,22px)] font-semibold uppercase tracking-[.043em] text-[#FFE600]">Head Office</div>
-                <div className="mt-3 text-[clamp(20px,18px_+_.6vw,25px)] font-bold">MindCarve</div>
+                <div className="mt-3 text-[clamp(20px,18px_+_.6vw,25px)] font-bold">Mind Carve</div>
                 <div className="mt-3"><InfoIcon type="pin" /></div>
                 <p className="mt-3 text-[clamp(16px,14px_+_.6vw,20px)] leading-[1.6] text-[#D1D5DB]">{ADDRESS}</p>
               </div>
 
               <div className="mt-9 max-w-[548px] border-t border-[#272736] pt-9 sm:mt-10 sm:pt-10">
                 <a
-                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Mindcarve " + ADDRESS)}`}
+                  href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent("Mind Carve " + ADDRESS)}`}
                   target="_blank"
                   rel="noopener noreferrer"
                   className={`flex items-center justify-between gap-4 rounded-[20px] border border-[#272736] bg-[#171722] p-5 text-[clamp(16px,14px_+_.6vw,20px)] font-bold text-white no-underline transition-colors hover:border-[#FEED01]/50 sm:p-6 ${FOCUS}`}

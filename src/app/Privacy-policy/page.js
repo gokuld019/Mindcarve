@@ -78,7 +78,7 @@ const GlobeIcon = () => (
 export const metadata = {
   title: "Privacy Policy | Mind Carve",
   description:
-    "Learn how Mindcarve collects, uses, stores and protects your personal and business information.",
+    "Learn how Mind Carve collects, uses, stores and protects your personal and business information.",
 };
 
 export default function PrivacyPolicyPage() {
@@ -121,7 +121,7 @@ export default function PrivacyPolicyPage() {
         <div className="flex flex-col gap-[clamp(16px,3.3vw,57px)]">
           <Card title="Introduction">
             <P>
-              At Mindcarve, we respect your privacy and are committed to
+              At Mind Carve, we respect your privacy and are committed to
               protecting the personal and business information you share with
               us. This Privacy Policy explains how we collect, use, store and
               protect information when you visit our website, submit an enquiry
@@ -135,8 +135,8 @@ export default function PrivacyPolicyPage() {
 
           <Card title="Definitions">
             <P>
-              <Y>Company</Y> – &quot;Mindcarve&quot;, &quot;we&quot;,
-              &quot;us&quot; or &quot;our&quot; refers to Mindcarve and its
+              <Y>Company</Y> – &quot;Mind Carve&quot;, &quot;we&quot;,
+              &quot;us&quot; or &quot;our&quot; refers to Mind Carve and its
               authorised representatives.
             </P>
             <P>
@@ -152,7 +152,7 @@ export default function PrivacyPolicyPage() {
               <Y>Services</Y> – &quot;Services&quot; refers to branding,
               creative advertising, marketing strategy, digital marketing, SEO,
               social media marketing, website design and development, and other
-              creative solutions offered by Mindcarve.
+              creative solutions offered by Mind Carve.
             </P>
           </Card>
 
@@ -199,7 +199,7 @@ export default function PrivacyPolicyPage() {
           <Card title="Consent">
             <P>
               By submitting your information through our website or
-              communicating with Mindcarve, you consent to the collection and
+              communicating with Mind Carve, you consent to the collection and
               use of your information for the purposes described in this Privacy
               Policy.
             </P>
@@ -248,7 +248,7 @@ export default function PrivacyPolicyPage() {
           </Card>
 
           <Card title="Information Sharing & Third-Party Services">
-            <P>Mindcarve does not sell personal information to third parties.</P>
+            <P>Mind Carve does not sell personal information to third parties.</P>
             <P>
               We may share relevant information with trusted service providers
               who assist us in operating our website, managing projects,
@@ -298,7 +298,7 @@ export default function PrivacyPolicyPage() {
           <Card title="Third-Party Links">
             <P>
               Our website may contain links to external websites, social media
-              platforms or third-party services. Mindcarve is not responsible
+              platforms or third-party services. Mind Carve is not responsible
               for the privacy practices, content or security of these external
               platforms.
             </P>
@@ -323,7 +323,7 @@ export default function PrivacyPolicyPage() {
 
           <Card title="Changes to This Privacy Policy">
             <P>
-              Mindcarve reserves the right to update this Privacy Policy
+              Mind Carve reserves the right to update this Privacy Policy
               whenever necessary. Any changes will be published on this page
               with the revised date.
             </P>
@@ -368,7 +368,7 @@ export default function PrivacyPolicyPage() {
 
             <div>
               <h3 className="mb-[clamp(14px,1.2vw,20px)] font-semibold text-[#FEED01] text-[clamp(20px,1.79vw,30.86px)]">
-                Mindcarve
+                Mind Carve
               </h3>
               <ul className="space-y-[clamp(12px,1vw,18px)] text-white text-[clamp(15px,1.2vw,20.75px)] leading-[1.6]">
                 <li className="flex items-center gap-3">

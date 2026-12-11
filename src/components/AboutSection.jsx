@@ -94,7 +94,7 @@ export default function AboutSection() {
       <div className="mx-auto mt-[clamp(36px,5vw,90px)] max-w-[1010px] text-center">
         <p className="text-[clamp(16px,4.3vw,18px)] font-light leading-[1.75] text-[#B3B3B3] sm:text-[clamp(18px,2.4vw,22px)] sm:leading-[1.8] xl:text-[clamp(20px,1.55vw,26px)]">
           Some ideas deserve more than a passing glance.{" "}
-          <span className="text-[#FEED01]">Since 2011, MindCarve</span> has been
+          <span className="text-[#FEED01]">Since 2011, Mind Carve</span> has been
           giving those ideas shape through{" "}
           <span className="text-[#FEED01]">
             Creativity, Design and thoughtful Communication.
