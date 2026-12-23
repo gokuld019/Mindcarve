@@ -32,26 +32,33 @@ const MENUS = {
 const HEADER_H = "h-[64px] sm:h-[72px] lg:h-[84px] 2xl:h-[96px]";
 const DRAWER_PT = "pt-[64px] sm:pt-[72px]";
 
+// Links like "#about" or "/#about" point to a section, not a separate page
+const isSectionLink = (href) => Boolean(href && href.includes("#"));
+
 // "Services" stays highlighted on /Services and every /Services/<slug> page.
 // "Our Company" stays highlighted on any of its dropdown pages.
-function isItemActive(item, pathname) {
+// "About Us" stays highlighted on any /about... page, or after clicking its section link.
+function isItemActive(item, pathname, sectionLabel) {
   const path = pathname.toLowerCase();
+
+  // A clicked section link wins, so "Home" and "About Us" are never both active
+  if (sectionLabel) return item.label === sectionLabel;
+
   if (item.label === "Our Company") {
     return COMPANY.some((c) => {
       const base = c.href.toLowerCase();
       return path === base || path.startsWith(`${base}/`);
     });
   }
+  if (item.label.toLowerCase().startsWith("about") && path.startsWith("/about")) {
+    return true;
+  }
   if (item.href === "/") return pathname === "/";
   if (item.href?.toLowerCase() === "/services") {
     return path === "/services" || path.startsWith("/services/");
   }
-  return Boolean(
-    item.href &&
-      item.href !== "#" &&
-      !item.href.startsWith("/#") &&
-      path === item.href.toLowerCase()
-  );
+  if (!item.href || isSectionLink(item.href)) return false;
+  return path === item.href.toLowerCase().replace(/\/$/, "");
 }
 
 function Chevron({ open, className = "" }) {
@@ -208,7 +215,7 @@ function MenuPanel({ menu, open, onClose }) {
 }
 
 /* ---------------- Mobile / tablet drawer (below lg) ---------------- */
-function MobileDrawer({ open, pathname, section, setSection, onNavigate }) {
+function MobileDrawer({ open, pathname, sectionLabel, section, setSection, onNavigate }) {
   return (
     <div
       id="mobile-menu"
@@ -232,7 +239,7 @@ function MobileDrawer({ open, pathname, section, setSection, onNavigate }) {
       >
         <ul className="m-0 flex list-none flex-col p-0">
           {NAV_LINKS.map((item) => {
-            const active = isItemActive(item, pathname);
+            const active = isItemActive(item, pathname, sectionLabel);
             const baseText =
               "text-[clamp(24px,6.4vw,32px)] font-medium leading-tight tracking-[-0.01em]";
 
@@ -268,7 +275,7 @@ function MobileDrawer({ open, pathname, section, setSection, onNavigate }) {
                           <li key={s.no}>
                             <Link
                               href={s.href}
-                              onClick={onNavigate}
+                              onClick={() => onNavigate(s)}
                               tabIndex={expanded ? 0 : -1}
                               className="flex min-h-[48px] items-center gap-4 rounded-xl px-3 text-[17px] text-white/75 no-underline transition-colors duration-200 active:bg-white/5 hover:text-[#FEED01]"
                             >
@@ -283,7 +290,7 @@ function MobileDrawer({ open, pathname, section, setSection, onNavigate }) {
                           <li>
                             <Link
                               href={menu.footer.href}
-                              onClick={onNavigate}
+                              onClick={() => onNavigate(menu.footer)}
                               tabIndex={expanded ? 0 : -1}
                               className="flex min-h-[48px] items-center gap-2 rounded-xl px-3 text-[14px] font-semibold uppercase tracking-[.06em] text-[#FEED01] no-underline"
                             >
@@ -303,7 +310,8 @@ function MobileDrawer({ open, pathname, section, setSection, onNavigate }) {
               <li key={item.label} className="border-b border-white/10">
                 <Link
                   href={item.href}
-                  onClick={onNavigate}
+                  onClick={() => onNavigate(item)}
+                  aria-current={active ? "page" : undefined}
                   className={`flex min-h-[64px] items-center justify-between no-underline ${baseText} ${
                     active ? "text-[#FEED01]" : "text-white"
                   }`}
@@ -319,7 +327,7 @@ function MobileDrawer({ open, pathname, section, setSection, onNavigate }) {
         <div className="mt-auto pt-8">
           <Link
             href="/Contactus"
-            onClick={onNavigate}
+            onClick={() => onNavigate({ href: "/Contactus" })}
             className="flex h-[54px] w-full items-center justify-center rounded-full bg-[#FEED01] text-[16px] font-semibold text-black no-underline transition-transform duration-200 active:scale-[.98]"
           >
             Get Started
@@ -336,8 +344,28 @@ export default function Header() {
   const [openMenu, setOpenMenu] = useState(null); // desktop dropdown label, or null
   const [mobileOpen, setMobileOpen] = useState(false);
   const [mobileSection, setMobileSection] = useState(null);
+  const [clicked, setClicked] = useState(null); // last clicked section link: { label, path }
   const headerRef = useRef(null);
   const pathname = usePathname();
+
+  const sectionLabel = clicked && clicked.path === pathname ? clicked.label : null;
+
+  // Remember section links (e.g. "/#about"); any other link clears it
+  const selectLink = (item) => {
+    if (!isSectionLink(item.href)) {
+      setClicked(null);
+      return;
+    }
+    setClicked({ label: item.label, path: item.href.split("#")[0] || pathname });
+  };
+
+  // Highlight the right item when the page is opened directly on a #section
+  useEffect(() => {
+    const { hash, pathname: path } = window.location;
+    if (!hash) return;
+    const match = NAV_LINKS.find((item) => item.href?.endsWith(hash));
+    if (match) setClicked({ label: match.label, path });
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 20);
@@ -351,6 +379,7 @@ export default function Header() {
     setOpenMenu(null);
     setMobileOpen(false);
     setMobileSection(null);
+    setClicked((c) => (c && c.path === pathname ? c : null));
   }, [pathname]);
 
   // Desktop dropdown: close on outside click / Escape
@@ -422,7 +451,12 @@ export default function Header() {
           className={`mx-auto flex max-w-[1728px] items-center justify-between gap-4 px-[clamp(16px,4vw,80px)] ${HEADER_H}`}
         >
           {/* LEFT: logo */}
-          <Link href="/" aria-label="Mind Carve home" className="shrink-0">
+          <Link
+            href="/"
+            onClick={() => selectLink({ href: "/" })}
+            aria-label="Mind Carve home"
+            className="shrink-0"
+          >
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src="/assets/mindcarve.png"
@@ -437,7 +471,7 @@ export default function Header() {
             <ul className="m-0 hidden list-none items-center gap-[clamp(16px,1.9vw,34px)] p-0 text-[14px] font-normal lg:flex xl:text-[15px] 2xl:text-[16px]">
               {NAV_LINKS.map((item) => {
                 const isThisOpen = openMenu === item.label;
-                const isActive = isItemActive(item, pathname);
+                const isActive = isItemActive(item, pathname, sectionLabel);
                 const colour = isThisOpen || isActive ? "text-[#FEED01]" : "text-white";
                 const underline = `after:absolute after:-bottom-[7px] after:left-0 after:h-[2px] after:w-full after:origin-left after:rounded-full after:bg-[#FEED01] after:transition-transform after:duration-300 ${
                   isThisOpen || isActive
@@ -468,6 +502,8 @@ export default function Header() {
                   <li key={item.label}>
                     <Link
                       href={item.href}
+                      onClick={() => selectLink(item)}
+                      aria-current={isActive ? "page" : undefined}
                       className={`relative inline-flex items-center whitespace-nowrap no-underline opacity-95 transition-colors duration-200 hover:text-[#FEED01] ${colour} ${underline}`}
                     >
                       {item.label}
@@ -480,6 +516,7 @@ export default function Header() {
             {/* Get Started: hidden on small phones (it lives inside the drawer there) */}
             <Link
               href="/Contactus"
+              onClick={() => selectLink({ href: "/Contactus" })}
               className="hidden h-[40px] shrink-0 items-center justify-center whitespace-nowrap rounded-full bg-[#FEED01] px-[20px] text-[14px] font-medium text-black no-underline transition-[transform,box-shadow] duration-200 hover:-translate-y-px hover:shadow-[0_8px_30px_rgba(254,237,1,0.25)] sm:inline-flex lg:h-[42px] lg:px-[22px] xl:h-[46px] xl:px-[26px] xl:text-[15px] 2xl:h-[50px] 2xl:px-[30px] 2xl:text-[16px]"
             >
               Get Started
@@ -531,9 +568,13 @@ export default function Header() {
       <MobileDrawer
         open={mobileOpen}
         pathname={pathname}
+        sectionLabel={sectionLabel}
         section={mobileSection}
         setSection={setMobileSection}
-        onNavigate={() => setMobileOpen(false)}
+        onNavigate={(item) => {
+          selectLink(item);
+          setMobileOpen(false);
+        }}
       />
     </>
   );

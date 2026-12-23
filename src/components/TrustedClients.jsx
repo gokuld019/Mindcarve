@@ -19,6 +19,20 @@ const css = `
 .tc-in  { animation: tc-in 700ms cubic-bezier(0.22, 1, 0.36, 1) both; }
 .tc-out { animation: tc-out 450ms cubic-bezier(0.64, 0, 0.78, 0) both; }
 
+/* Thin lines that fade out at both ends */
+.tc-line-v, .tc-line-h { display: block; flex-shrink: 0; }
+.tc-line-v {
+  width: 1px;
+  height: 100%;
+  background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.45) 50%, transparent);
+}
+.tc-line-h {
+  width: 48px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, rgba(255,255,255,0.45) 50%, transparent);
+}
+@media (min-width: 640px) { .tc-line-h { width: 80px; } }
+
 /* reduced motion: fade only, no movement or blur */
 @media (prefers-reduced-motion: reduce) {
   @keyframes tc-in  { from { opacity: 0; } to { opacity: 1; } }
@@ -109,18 +123,12 @@ export default function TrustedClients() {
         id="trusted-clients-heading"
         className="mb-[clamp(6px,0.7vw,12px)] flex items-center justify-center gap-3 text-center text-[12px] font-semibold uppercase tracking-[0.2em] text-[#9a9a9a] sm:text-[13px] lg:text-[14px] 2xl:text-[15px]"
       >
-        <span
-          aria-hidden="true"
-          className="h-px w-6 bg-gradient-to-r from-transparent to-[#555] sm:w-10"
-        />
+        <span aria-hidden="true" className="tc-line-h" />
         Our Trusted Clients
-        <span
-          aria-hidden="true"
-          className="h-px w-6 bg-gradient-to-l from-transparent to-[#555] sm:w-10"
-        />
+        <span aria-hidden="true" className="tc-line-h" />
       </h4>
 
-      {/* Phones: 3 + 2 centered. From 640px: one row of 5 with soft dividers. */}
+      {/* Phones: 3 + 2 centered. From 640px: one row of 5 with fading dividers. */}
       <ul className="m-0 mx-auto flex max-w-[1200px] list-none flex-wrap justify-center gap-y-2 p-0 px-[clamp(16px,4.6vw,80px)] sm:gap-y-0">
         {visible.map((client, i) => (
           <li
@@ -135,8 +143,10 @@ export default function TrustedClients() {
             {i > 0 && (
               <span
                 aria-hidden="true"
-                className="absolute left-0 top-1/2 hidden h-9 w-px -translate-y-1/2 bg-gradient-to-b from-transparent via-white/25 to-transparent sm:block"
-              />
+                className="absolute inset-y-0 left-0 hidden sm:block"
+              >
+                <span className="tc-line-v" />
+              </span>
             )}
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img

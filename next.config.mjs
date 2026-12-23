@@ -1,11 +1,14 @@
 /** @type {import('next').NextConfig} */
 const nextConfig = {
-  /* config options here */
+  // Static export: `npm run build` creates the `out` folder
+  output: "export",
+  // Writes /Contactus/index.html instead of /Contactus.html, which most hosts serve directly
+  trailingSlash: true,
+
   experimental: {
     agentFeedback: true,
   },
-  cacheComponents: true,
-  partialPrefetching: true,
+  // cacheComponents and partialPrefetching are not supported with static export
   reactCompiler: true,
   turbopack: {
     rules: {
@@ -16,20 +19,13 @@ const nextConfig = {
     },
   },
   images: {
+    unoptimized: true, // there is no image optimization server in a static export
     remotePatterns: [
       { protocol: "https", hostname: "placehold.co" },
     ],
   },
 
-  // Old / wrong URLs now forward to the correct pages instead of showing a 404.
-  async redirects() {
-    return [
-      { source: "/contact", destination: "/Contactus", permanent: true },
-      // Add this one ONLY after you rename app/Carrers to app/Careers,
-      // otherwise it sends people to a page that doesn't exist yet.
-      { source: "/Carrers", destination: "/Careers", permanent: true },
-    ];
-  },
+  // redirects() does not work with static export. Set redirects on your web server.
 };
 
 export default nextConfig;

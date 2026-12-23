@@ -225,18 +225,18 @@ const STEPS = [
 ];
 const TEAM = [
   { name: 'Bhoomika Bharathi', role: 'Junior SEO Analyst', image: '/team/Boomika.png' },
-  { name: 'Subashree', role: 'HR & SM Manager', image: '/team/suba.png' },
-  { name: 'Vijaya Lakshmi', role: 'Junior SEO Analyst', image: '/team/viji.png' },
+  { name: 'Subashree', role: 'HR & SM Manager', image: '/team/Suba.png' },
+  { name: 'Vijaya Lakshmi', role: 'Junior SEO Analyst', image: '/team/Viji.png' },
   { name: 'Sujitha', role: 'Visualizer', image: '/team/suji.png' },
 
   { name: 'Harish', role: 'Junior Developer', image: '/team/Harry.png' },
-  { name: 'Vasanth', role: 'Senior Developer', image: '/team/vasanth.jpg' },
+  { name: 'Vasanth', role: 'Senior Developer', image: '/team/vasanth.png' },
   { name: 'Gokul', role: 'Senior Developer', image: '/team/Gokul.jpg' },
   { name: 'Naveen Raviendran', role: 'Senior Video Editor', image: '/team/Naveen.png' },
   { name: 'Sahaya Asha', role: 'Junior Developer', image: '/team/Asha.png' },
   { name: 'Abarna', role: 'Junior Developer', image: '/team/Abarna.png' },
   { name: 'Asline Jenieshya', role: 'Junior UI/UX Designer', image: '/team/Asline.png' },
-  { name: 'Kaviya', role: 'UI/UX Designer', image: '/team/kavya.png' },
+  { name: 'Kaviya', role: 'UI/UX Designer', image: '/team/Kavya.webp' },
 ];
 
 /* [question, answer] */

@@ -303,11 +303,11 @@ export const FAQ_ITEMS = [
    The href must match your route:  /Services/<slug>  */
 export const FOOTER_SERVICES = [
   { label: "Branding", href: "/Services/branding" },
-  { label: "Marketing", href: "/Services/marketing" },
-  { label: "Development", href: "/Services/development" },
-  { label: "SEO", href: "/Services/seo" },
-  { label: "Creative Works", href: "/Services/creative-works" },
-  { label: "Advertising", href: "/Services/advertising" },
+  { label: "Marketing", href: "/Services/Marketing" },
+  { label: "Development", href: "/Services/Development" },
+  { label: "SEO", href: "/Services/Seo" },
+  { label: "Creative Works", href: "/Services/Creative-Works" },
+  { label: "Advertising", href: "/Services/Advertising" },
 ];
 
 export const FOOTER_BUSINESSES = [

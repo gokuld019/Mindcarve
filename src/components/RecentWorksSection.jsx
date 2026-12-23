@@ -105,28 +105,25 @@ export default function RecentWorksSection() {
           Recent <span className="text-[#FEED01]">Works</span>
         </h2>
 
-        {/* FIX 1: was <a href="#contact"> (jumped to the contact form). "View All Projects"
-                  now opens the Portfolio page.
-            FIX 2: text 11px -> 13px minimum on phones (still 16px max), and the button is
-                  36px tall on phones instead of 28px so it is easier to tap.
-            The + circle still rotates 90deg and fades yellow -> white on hover; the pill fades white -> yellow. */}
+        {/* Button: opens the Portfolio page. Same sizes as the ServicesIntro button.
+            Default: yellow circle + white pill. Hover / focus: the colours swap. */}
         <Link
           href="/Portfolio"
-          className="gap-2 group mt-[clamp(12px,1.2vw,22px)] inline-flex items-center no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FEED01]"
+          className="group mt-[clamp(12px,1.2vw,22px)] inline-flex items-center gap-2 no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FEED01]"
         >
-          <span className="grid h-[clamp(36px,2.8vw,48px)] w-[clamp(36px,2.8vw,48px)] place-items-center rounded-full bg-[#FEED01] transition-[transform,translate,scale,rotate,background-color] duration-300 group-hover:rotate-90 group-hover:bg-white">
+          <span className="grid h-[46px] w-[46px] shrink-0 place-items-center rounded-full bg-[#FEED01] transition-[transform,rotate,background-color] duration-300 will-change-transform group-hover:rotate-90 group-hover:bg-white group-focus-visible:bg-white min-[1101px]:h-[clamp(46px,3vw,52px)] min-[1101px]:w-[clamp(46px,3vw,52px)]">
             <svg
-              viewBox="0 0 24 24"
+              viewBox="0 0 22 22"
               fill="none"
               stroke="#000"
-              strokeWidth="2.2"
+              strokeWidth="1.6"
               aria-hidden="true"
-              className="h-[45%] w-[45%]"
+              className="h-5 w-5 sm:h-[22px] sm:w-[22px]"
             >
-              <path d="M12 4v16M4 12h16" />
+              <path d="M11 3v16M3 11h16" />
             </svg>
           </span>
-          <span className="inline-flex h-[clamp(32px,2.3vw,40px)] items-center rounded-full bg-white px-[clamp(14px,1.2vw,22px)] text-[clamp(13px,0.7vw_+_8px,16px)] font-semibold text-black transition-colors duration-300 group-hover:bg-[#FEED01]">
+          <span className="flex h-[46px] items-center whitespace-nowrap rounded-full bg-white px-5 text-[15px] font-medium text-black transition-colors duration-300 group-hover:bg-[#FEED01] group-focus-visible:bg-[#FEED01] min-[1101px]:h-[clamp(46px,3vw,52px)] min-[1101px]:px-[clamp(20px,1.8vw,30px)] min-[1101px]:text-[clamp(15px,1.05vw,18px)]">
             View All Projects
           </span>
         </Link>

@@ -41,26 +41,25 @@ export default function AboutSection() {
           Creativity With Purpose. Digital With Impact.
         </p>
 
-        {/* Button: opens the About Us page.
-            The + circle keeps its smooth 90deg rotation AND fades yellow -> white on hover;
-            the pill fades white -> yellow. */}
+        {/* Button: opens the About Us page. Same sizes as the ServicesIntro button.
+            Default: yellow circle + white pill. Hover / focus: the colours swap. */}
         <Link
           href={ABOUT_PAGE}
-          className="gap-2 group mt-[clamp(24px,3vw,48px)] inline-flex items-center no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FEED01]"
+          className="group mt-[clamp(24px,3vw,48px)] inline-flex items-center gap-2 no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FEED01]"
         >
-          <span className="grid h-[44px] w-[44px] shrink-0 place-items-center rounded-full bg-[#FEED01] transition-[transform,translate,scale,rotate,background-color] duration-300 will-change-transform group-hover:rotate-90 group-hover:bg-white xl:h-[46px] xl:w-[46px]">
+          <span className="grid h-[46px] w-[46px] shrink-0 place-items-center rounded-full bg-[#FEED01] transition-[transform,rotate,background-color] duration-300 will-change-transform group-hover:rotate-90 group-hover:bg-white group-focus-visible:bg-white min-[1101px]:h-[clamp(46px,3vw,52px)] min-[1101px]:w-[clamp(46px,3vw,52px)]">
             <svg
-              viewBox="0 0 24 24"
+              viewBox="0 0 22 22"
               fill="none"
               stroke="#000"
-              strokeWidth="2"
+              strokeWidth="1.6"
               aria-hidden="true"
-              className="h-[18px] w-[18px]"
+              className="h-5 w-5 sm:h-[22px] sm:w-[22px]"
             >
-              <path d="M12 4v16M4 12h16" />
+              <path d="M11 3v16M3 11h16" />
             </svg>
           </span>
-          <span className="inline-flex h-[44px] items-center whitespace-nowrap rounded-full bg-white px-5 text-[14px] font-medium text-black transition-colors duration-300 group-hover:bg-[#FEED01] sm:text-[15px] xl:h-[46px] xl:px-6 xl:text-[16px]">
+          <span className="flex h-[46px] items-center whitespace-nowrap rounded-full bg-white px-5 text-[15px] font-medium text-black transition-colors duration-300 group-hover:bg-[#FEED01] group-focus-visible:bg-[#FEED01] min-[1101px]:h-[clamp(46px,3vw,52px)] min-[1101px]:px-[clamp(20px,1.8vw,30px)] min-[1101px]:text-[clamp(15px,1.05vw,18px)]">
             Discover Our Story
           </span>
         </Link>
