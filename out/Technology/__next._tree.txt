@@ -1,0 +1,11 @@
+:HL["/_next/static/chunks/000ztgdm0huqb.css","style"]
+:HL["/_next/static/chunks/1vyg3n96gmfg8.css","style"]
+:HL["/_next/static/media/1161364fd42bb995-s.p.38eumgkwyr26c.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/c0680f1bdb3a2e90-s.p.1gsd1jahc5dg_.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/d8aeca813a9ab546-s.p.18rizl4rsrl42.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/media/f4dab2659b8f35d1-s.p.0dhp2_wm7tc69.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
+:HL["/_next/static/chunks/3ozj4wxq391jr.css","style"]
+:HL["/assets/mindcarve.png","image"]
+2:[["children",{"s":"__PAGE__","h":160}]]
+1:[["children",{"s":"Technology","h":64,"c":"$Q2"}]]
+0:{"b":"op-1gvEEIzdY6zVakAH-1","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
