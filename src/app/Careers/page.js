@@ -1,6 +1,9 @@
 "use client";
 
 import { useRef, useState } from "react";
+import { MdOutlineTipsAndUpdates } from "react-icons/md";
+import { FaUsersGear } from "react-icons/fa6";
+import { TbTargetArrow } from "react-icons/tb";
 import { Outfit, Rethink_Sans, Plus_Jakarta_Sans, Space_Grotesk } from "next/font/google";
 
 const outfit = Outfit({ subsets: ["latin"], weight: ["400", "500", "600", "700"], variable: "--f-outfit" });
@@ -21,10 +24,11 @@ const ROLES = [
 
 const EXPERIENCE = ["Fresher", "1-2 Years", "3-5 Years", "5+ Years"];
 
+/* icons come from react-icons: npm install react-icons */
 const FEATURES = [
-  { title: "Creative Growth & Learning", text: "Explore new skills and creative possibilities.", icon: "spark" },
-  { title: "Collaborative Work Culture", text: "Work alongside talented creative minds.", icon: "users" },
-  { title: "Opportunities to Make an Impact", text: "Contribute ideas to exciting projects.", icon: "target" },
+  { title: "Creative Growth & Learning", text: "Explore opportunities to develop your skills,", icon: MdOutlineTipsAndUpdates },
+  { title: "Collaborative Work Culture", text: "Work alongside passionate designers", icon: FaUsersGear },
+  { title: "Opportunities to Make an Impact", text: "Contribute to exciting projects", icon: TbTargetArrow },
 ];
 
 const STATS = [
@@ -57,10 +61,9 @@ const ICONS = {
     </>
   ),
   trend: <path d="M3 17l6-6 4 4 8-8M15 7h6v6" />,
-  arrow: <path d="M5 12h14m0 0l-6-6m6 6l-6 6" />,
   upload: <path d="M12 16V4m0 0L7 9m5-5l5 5M4 20h16" />,
   plus: <path d="M12 5v14M5 12h14" />,
-  rocket: <path d="M5 19c0-3 2-5 4-6m-1 3l-3 1m8-10c2-3 5-4 8-4 0 3-1 6-4 8l-4-4zm-3 7l-2-2" />,
+  bolt: <path d="M17.8 1.8L12.2 10.1L18.9 12.1L6.2 22.2L11.6 14L5 12z" />,
 };
 
 function Icon({ name, size = 22, color = "#000", sw = 2, className }) {
@@ -88,6 +91,14 @@ const Chevron = ({ className = "h-4 w-4" }) => (
     <path d="M6 9l6 6 6-6" />
   </svg>
 );
+
+/* ---------- Banner grid lines ----------
+   Cell size 65 x 67px, 2px faint white lines on black. */
+const GRID_LINE = "rgba(255,255,255,0.07)";
+const GRID_BG = {
+  backgroundImage: `linear-gradient(to right, ${GRID_LINE} 2px, transparent 2px), linear-gradient(to bottom, ${GRID_LINE} 2px, transparent 2px)`,
+  backgroundSize: "65px 67px",
+};
 
 /* ============================================================
    Layout
@@ -212,9 +223,13 @@ export default function CareersPage() {
     <main
       className={`${outfit.variable} ${rethink.variable} ${jakarta.variable} ${grotesk.variable} overflow-x-hidden bg-black font-[family-name:var(--f-outfit)] text-white antialiased [-webkit-text-size-adjust:100%]`}
     >
-      {/* HERO */}
-      <section className="relative pt-[clamp(104px,10vw,170px)]">
-        <div aria-hidden="true" className="pointer-events-none absolute -top-10 left-1/2 h-[clamp(220px,30vw,420px)] w-[min(1100px,100%)] -translate-x-1/2 rounded-full bg-[#FEED01]/[.07] blur-[100px]" />
+      {/* BANNER (grid lines background) */}
+      <section className="relative pb-[clamp(56px,7vw,134px)] pt-[clamp(128px,11vw,163px)]">
+        <div
+          aria-hidden="true"
+          style={GRID_BG}
+          className="pointer-events-none absolute bottom-0 left-1/2 top-[72px] w-[calc(100%-32px)] -translate-x-1/2 sm:w-[90.6%] lg:top-24"
+        />
 
         <div className={`${WRAP} relative`}>
           <span className="inline-flex items-center gap-[10px] rounded-full bg-white/[.04] px-4 py-[5px] text-[clamp(12px,11px_+_.3vw,16px)] font-semibold uppercase leading-[1.5] tracking-[.08em] outline outline-1 -outline-offset-1 outline-white/10 backdrop-blur">
@@ -228,49 +243,56 @@ export default function CareersPage() {
           </p>
           <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
             <PlusButton href="#apply">Join Our Team</PlusButton>
-            {/* UNCHANGED original button */}
+            {/* Explore button with yellow down arrow */}
             <a href="#roles" className={`${BTN} h-[52px] w-full border-[#242634] bg-[#111217] px-[34px] font-semibold text-[#D1D5DB] hover:border-[#FEED01] hover:text-white sm:h-[56px] sm:w-auto`}>
               Explore Culture &amp; Roles
-              <Icon name="arrow" size={17} color="#FEED01" sw={1.6} />
+              <Chevron className="h-5 w-5 shrink-0 text-[#FEED01]" />
             </a>
           </div>
+        </div>
+      </section>
 
-          {/* Browser-style showcase */}
-          <div className="relative mt-12 pt-5 sm:mt-14 sm:pt-[30px] lg:mt-[60px] before:absolute before:-bottom-2 before:-inset-x-1.5 before:top-6 before:rounded-[37px] before:bg-[linear-gradient(90deg,rgba(255,230,0,.2),rgba(234,179,8,.1)_50%,rgba(234,179,8,0))] before:opacity-60 before:blur-[37px] before:content-['']">
-            <div className="relative overflow-hidden rounded-[clamp(20px,2.4vw,37px)] bg-[#0C0D12] shadow-[0_38px_77px_-18px_rgba(0,0,0,.25)] outline outline-1 -outline-offset-1 outline-[#1F1F27]">
+      {/* SHOWCASE */}
+      <section className="relative">
+        <div className={`${WRAP} relative`}>
+          {/* Browser-style showcase.
+              From 1024px every size is in cqw (% of the window width), so it keeps the
+              design proportions on any screen. Below 1024px the cards stack under the photo. */}
+          <div className="relative mt-12 sm:mt-14 lg:mt-[60px] before:absolute before:-inset-2 before:rounded-[37px] before:bg-[#FEED01]/10 before:blur-[37px] before:content-['']">
+            <div className="relative overflow-hidden rounded-[clamp(20px,2.1vw,35px)] bg-[#121218] shadow-[0_38px_77px_-18px_rgba(0,0,0,.25)] outline outline-1 -outline-offset-1 outline-[#1F1F27] [container-type:inline-size]">
               {/* title bar */}
-              <div className="flex flex-col items-start gap-2 border-b border-[rgba(31,31,39,.7)] bg-[rgba(17,18,24,.9)] px-4 py-3 text-[13px] sm:flex-row sm:items-center sm:justify-between sm:gap-4 sm:px-6 sm:py-4 sm:text-[15px] lg:px-[37px] lg:py-6 lg:text-[18px]">
-                <div className="flex min-w-0 items-center gap-2 sm:gap-3">
-                  <i className="h-3 w-3 shrink-0 rounded-full bg-[rgba(239,68,68,.8)] lg:h-[18px] lg:w-[18px]" />
-                  <i className="h-3 w-3 shrink-0 rounded-full bg-[rgba(234,179,8,.8)] lg:h-[18px] lg:w-[18px]" />
-                  <i className="h-3 w-3 shrink-0 rounded-full bg-[rgba(34,197,94,.8)] lg:h-[18px] lg:w-[18px]" />
-                  <span className="truncate pl-2 text-[#D1D5DB] lg:pl-[18px]">mindcarve://careers/creative-studio-culture</span>
+              <div className="flex flex-col items-start gap-2 bg-[#121218] px-4 py-3 text-[13px] text-white sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:py-4 lg:h-[4.97cqw] lg:py-0 lg:pl-[2.36cqw] lg:pr-[2.4cqw] lg:text-[1.11cqw]">
+                <div className="flex min-w-0 max-w-full items-center gap-2 lg:gap-[.81cqw]">
+                  {["#C73C3C", "#C3940C", "#1FA24E"].map((c) => (
+                    <i key={c} style={{ backgroundColor: c }} className="h-3 w-3 shrink-0 rounded-full lg:h-[1.16cqw] lg:w-[1.16cqw]" />
+                  ))}
+                  <span className="truncate pl-2 lg:pl-[1.19cqw]">mindcarve://careers/creative-studio-culture</span>
                 </div>
-                <div className="flex items-center gap-2 font-medium sm:gap-3">
-                  <i className="h-[10px] w-[10px] shrink-0 rounded-full bg-[#34A853] lg:h-3 lg:w-3" />Mind Carve Creative Agency • Open for Talent
+                <div className="flex items-center gap-2 font-medium lg:gap-[.77cqw]">
+                  <i className="h-[10px] w-[10px] shrink-0 rounded-full bg-[#34A853] lg:h-[.81cqw] lg:w-[.81cqw]" />
+                  Mindcarve Creative Agency • Open for Talent
                 </div>
               </div>
 
-              {/* image + feature cards
-                  phone/tablet: image on top (4:3 -> 16:9), cards below
-                  laptop 16:9, desktop 16:7: cards float over the image */}
-              <div className="relative bg-[#171717] lg:aspect-[16/9] xl:aspect-[16/7]">
-                <div className="relative aspect-[4/3] overflow-hidden after:absolute after:inset-0 after:bg-[linear-gradient(0deg,rgba(0,0,0,.55),rgba(0,0,0,0)_55%)] after:content-[''] sm:aspect-[16/9] lg:absolute lg:inset-0 lg:aspect-auto lg:after:bg-[linear-gradient(0deg,rgba(0,0,0,.85),rgba(0,0,0,0)_55%)]">
+              {/* photo + floating cards */}
+              <div className="relative lg:aspect-[2334/1004]">
+                <div className="relative aspect-[4/3] sm:aspect-[16/9] lg:absolute lg:inset-0 lg:aspect-auto">
                   {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img className="absolute inset-0 block h-full w-full object-cover" src="/Career2.png" alt="" />
+                  <img className="absolute inset-0 block h-full w-full object-cover" src="/Career2.png" alt="Mindcarve studio team at work" />
                 </div>
-                <div className="relative z-[2] grid grid-cols-1 gap-3 p-3 sm:p-4 md:grid-cols-3 lg:absolute lg:inset-x-[clamp(20px,3.4vw,60px)] lg:bottom-[clamp(18px,2.2vw,38px)] lg:gap-[clamp(14px,1.4vw,24px)] lg:p-0">
+
+                <div className="relative grid grid-cols-1 gap-3 p-3 md:grid-cols-3 lg:absolute lg:bottom-[2.4cqw] lg:left-[3.81cqw] lg:right-[3.95cqw] lg:gap-[1.63cqw] lg:p-0">
                   {FEATURES.map((f) => (
                     <div
                       key={f.title}
-                      className="flex items-center gap-4 rounded-[18px] bg-[rgba(5,5,7,.8)] px-4 py-4 backdrop-blur-[18px] outline outline-1 -outline-offset-1 outline-[rgba(31,31,39,.8)] md:flex-col md:items-start md:gap-3 md:p-5 xl:flex-row xl:items-center xl:gap-[18px] xl:px-6 xl:py-[clamp(20px,2vw,34px)]"
+                      className="flex min-w-0 items-center gap-4 overflow-hidden rounded-[18px] bg-[rgba(10,10,14,.86)] p-4 backdrop-blur-[18px] outline outline-1 -outline-offset-1 outline-[#1F1F27] md:flex-col md:items-start lg:h-[8.53cqw] lg:flex-row lg:items-center lg:gap-[1.24cqw] lg:rounded-[1.29cqw] lg:py-0 lg:pl-[1.63cqw] lg:pr-[1cqw]"
                     >
-                      <span className={`${ICO_YELLOW} h-12 w-12 rounded-xl outline outline-1 -outline-offset-1 outline-[#FFE600]/30 sm:h-[54px] sm:w-[54px] xl:h-[61px] xl:w-[61px]`}>
-                        <Icon name={f.icon} size={26} />
+                      <span className="grid h-14 w-14 shrink-0 place-items-center rounded-[18%] bg-[#FFE600] lg:h-[3.86cqw] lg:w-[3.86cqw]">
+                        <f.icon aria-hidden="true" className="h-7 w-7 text-black lg:h-[2.1cqw] lg:w-[2.1cqw]" />
                       </span>
                       <div className="min-w-0">
-                        <h3 className={`${JK} mb-1 text-[clamp(16px,15px_+_.35vw,21px)] font-semibold leading-[1.35]`}>{f.title}</h3>
-                        <p className="text-[clamp(14px,13px_+_.3vw,18px)] leading-[1.45] text-[#9CA3AF]">{f.text}</p>
+                        <h3 className={`${JK} text-[16px] font-semibold leading-[1.3] text-white lg:whitespace-nowrap lg:text-[1.41cqw]`}>{f.title}</h3>
+                        <p className="mt-1 text-[14px] leading-[1.3] text-[#9CA3AF] lg:mt-[.64cqw] lg:whitespace-nowrap lg:text-[1.11cqw]">{f.text}</p>
                       </div>
                     </div>
                   ))}
@@ -346,8 +368,8 @@ export default function CareersPage() {
               </div>
               <div className="flex flex-col items-start gap-5 rounded-[18px] bg-[#FFE600] p-4 text-black sm:rounded-[21px] sm:p-[26px] md:flex-row md:items-center md:justify-between md:gap-6">
                 <div className="flex items-center gap-[15px]">
-                  <span className={`${CIRCLE} h-[41px] w-[41px] bg-white`}><Icon name="rocket" size={20} /></span>
-                  <span className="text-[clamp(15px,13px_+_.8vw,22px)] font-bold uppercase leading-[1.4] tracking-[.03em]">
+                  <span className={`${CIRCLE} h-[41px] w-[41px] bg-white`}><Icon name="bolt" size={20} sw={1.8} /></span>
+                  <span className="text-[clamp(14px,12px_+_.55vw,19px)] font-bold uppercase leading-[1.4] tracking-[.03em]">
                     Ready to elevate your career &amp; build the extraordinary?
                   </span>
                 </div>
@@ -385,7 +407,7 @@ export default function CareersPage() {
                     </div>
                   </div>
                 ))}
-                <div className={`flex gap-4 rounded-[18px] bg-[#FFFDDD] p-5 text-black sm:gap-[21px] sm:rounded-[21px] sm:p-[31px] ${OUT13} outline-[#FFE600]/30`}>
+                <div className={`mt-[310px] flex gap-4 rounded-[18px] bg-[#FFFDDD] p-5 text-black sm:gap-[21px] sm:rounded-[21px] sm:p-[31px] ${OUT13} outline-[#FFE600]/30`}>
                   <span className={`${CIRCLE} h-[30px] w-[30px] bg-[#FFE600]`}><Icon name="plus" size={16} /></span>
                   <div className="min-w-0">
                     <h3 className="mb-[5px] text-[clamp(17px,16px_+_.4vw,20.6px)] font-semibold leading-[1.4]">Don&apos;t see the right role?</h3>

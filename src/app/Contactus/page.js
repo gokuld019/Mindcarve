@@ -207,21 +207,26 @@ function ContactForm() {
               className={inputBase}
             />
           </Field>
-          <Field label="How Did you here About Us">
-            <select
-              name="source"
-              value={form.source}
-              onChange={update}
-              className={inputBase}
-            >
-              {["LinkedIn", "Google", "Instagram", "Facebook", "Referral", "Other"].map(
-                (o) => (
-                  <option key={o} value={o}>
-                    {o}
-                  </option>
-                )
-              )}
-            </select>
+          <Field label="How Did You Hear About Us">
+            <div className="relative">
+              <select
+                name="source"
+                value={form.source}
+                onChange={update}
+                className={`${inputBase} cursor-pointer appearance-none pr-12 sm:pr-14`}
+              >
+                {["LinkedIn", "Google", "Instagram", "Facebook", "Referral", "Other"].map(
+                  (o) => (
+                    <option key={o} value={o}>
+                      {o}
+                    </option>
+                  )
+                )}
+              </select>
+              <span className="pointer-events-none absolute right-4 top-1/2 -translate-y-1/2 text-black sm:right-5">
+                <Chevron className="h-5 w-5 sm:h-6 sm:w-6" />
+              </span>
+            </div>
           </Field>
         </div>
 
@@ -232,7 +237,7 @@ function ContactForm() {
               value={form.service}
               onChange={update}
               required
-              className={`${inputBase} appearance-none pr-12 sm:pr-14 ${
+              className={`${inputBase} cursor-pointer appearance-none pr-12 sm:pr-14 ${
                 form.service ? "" : "text-[#6B7280]"
               }`}
             >

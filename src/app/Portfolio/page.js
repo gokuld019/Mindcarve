@@ -12,6 +12,14 @@ const rethink = Rethink_Sans({ subsets: ["latin"], weight: ["400", "500", "700"]
 const PER_PAGE = 9; // 3 columns x 3 rows on laptop/desktop
 const PORTFOLIO_PDF = "/Mindcarve-Portfolio.pdf"; // put the file in /public
 
+/* ---------- Banner grid lines ----------
+   Cell size 65 x 67px, 2px faint white lines on black. */
+const GRID_LINE = "rgba(255,255,255,0.07)";
+const GRID_BG = {
+  backgroundImage: `linear-gradient(to right, ${GRID_LINE} 2px, transparent 2px), linear-gradient(to bottom, ${GRID_LINE} 2px, transparent 2px)`,
+  backgroundSize: "65px 67px",
+};
+
 /* ---------- Icons ---------- */
 function Arrow({ size = 24, color = "#000", sw = 2 }) {
   return (
@@ -25,15 +33,6 @@ function Download({ size = 26 }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="#000" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M12 4v11m0 0l-4-4m4 4l4-4M5 20h14" />
-    </svg>
-  );
-}
-
-function Whatsapp({ size = 24 }) {
-  return (
-    <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke="#34A853" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M3 21l1.6-4.6A8.5 8.5 0 1112 20.5a8.4 8.4 0 01-4-1z" />
-      <path d="M9 9c0 3 3 6 6 6l1.2-1.4-2-1-1 .6c-.8-.4-1.6-1.2-2-2l.6-1-1-2z" />
     </svg>
   );
 }
@@ -71,7 +70,6 @@ function pageList(current, total) {
 const WRAP = "mx-auto w-full max-w-[1680px] px-4 sm:px-6 md:px-10 lg:px-12 min-[1440px]:px-16 min-[1700px]:px-20";
 const Y = "text-[#FEED01]";
 const FOCUS = "focus-visible:outline-2 focus-visible:outline-offset-[3px] focus-visible:outline-[#FEED01]";
-const BTN = "inline-flex items-center justify-center gap-[10px] whitespace-nowrap rounded-full border font-medium no-underline transition-colors duration-200";
 
 /* ---------- Circle + outlined pill button (shared design) ----------
    Yellow circle  +  transparent pill with a thin white border, white text.
@@ -99,10 +97,13 @@ export default function PortfolioPage() {
 
   return (
     <main className={`${outfit.variable} ${rethink.variable} overflow-x-hidden bg-black font-[family-name:var(--f-outfit)] text-white antialiased [-webkit-text-size-adjust:100%]`}>
-      {/* HERO */}
-      <section className="relative pt-[clamp(112px,11vw,200px)]">
-        {/* soft glow behind the hero */}
-        <div aria-hidden="true" className="pointer-events-none absolute -top-10 left-1/2 h-[clamp(220px,30vw,420px)] w-[min(1100px,100%)] -translate-x-1/2 rounded-full bg-[#FEED01]/[.07] blur-[100px]" />
+      {/* BANNER (grid lines background) */}
+      <section className="relative pb-[clamp(56px,7vw,134px)] pt-[clamp(128px,11vw,163px)]">
+        <div
+          aria-hidden="true"
+          style={GRID_BG}
+          className="pointer-events-none absolute bottom-0 left-1/2 top-[72px] w-[calc(100%-32px)] -translate-x-1/2 sm:w-[90.6%] lg:top-24"
+        />
 
         <div className={`${WRAP} relative`}>
           <span className="inline-flex items-center gap-[10px] rounded-full bg-white/[.04] px-4 py-[5px] text-[clamp(12px,11px_+_.3vw,16px)] font-semibold uppercase leading-[1.5] tracking-[.07em] outline outline-1 -outline-offset-1 outline-white/10 backdrop-blur">
@@ -113,7 +114,12 @@ export default function PortfolioPage() {
           <h1 className="mt-5 max-w-[960px] font-[family-name:var(--f-rethink)] text-[clamp(2.1rem,1.2rem_+_3.4vw,4.4rem)] font-normal leading-[1.12] tracking-[-0.02em] [text-wrap:balance] sm:mt-6">
             Ideas Made Visible. Take a Look at <b className={`font-bold ${Y}`}>Our Projects.</b>
           </h1>
+        </div>
+      </section>
 
+      {/* PROJECTS */}
+      <section className="relative">
+        <div className={`${WRAP} relative`}>
           {/* GRID: 1 col phone, 2 col tablet, 3 col laptop/desktop */}
           <div
             id="work-grid"
@@ -288,7 +294,7 @@ export default function PortfolioPage() {
             />
 
             {/* Content */}
-            <div className="relative z-10 flex flex-col items-center text-center">
+            <div className="relative z-10 flex w-full flex-col items-center text-center">
               <span className="inline-flex items-center justify-center rounded-full bg-[#FEED01] px-[18px] py-[6px] text-[14px] font-medium text-black sm:text-[16px]">
                 Change starts here!
               </span>
@@ -301,18 +307,18 @@ export default function PortfolioPage() {
                 Have an idea in mind? Let&apos;s turn it into creative designs, meaningful brand experiences and work that makes your business stand out.
               </p>
 
-              <div className="mt-8 flex w-full max-w-[420px] flex-col gap-3 sm:mt-12 sm:w-auto sm:max-w-none sm:flex-row sm:items-center sm:justify-center sm:gap-4">
-                {/* Contact Us: same circle + outlined pill design, with a gap.
-                    The + circle rotates 90deg and fades yellow -> white; the pill fills yellow. */}
+              {/* Action buttons: same design + transitions as the About page */}
+              <div className="mt-8 flex w-full flex-col items-center gap-3 sm:mt-10 sm:w-auto sm:flex-row sm:justify-center sm:gap-4 xl:mt-12">
                 <Link
                   href="/Contactus"
-                  style={{ columnGap: BTN_GAP_PX }}
-                  className={`group/btn flex w-full items-center no-underline sm:inline-flex sm:w-auto ${FOCUS}`}
+                  className={`group inline-flex w-full max-w-[340px] items-center justify-center gap-2 no-underline sm:w-auto sm:max-w-none ${FOCUS}`}
                 >
-                  <span className={`${CIRCLE_BASE} ${CIRCLE_ROTATE} h-[52px] w-[52px]`}>
-                    <Plus className="h-[20px] w-[20px]" />
+                  <span className="grid h-[48px] w-[48px] shrink-0 place-items-center rounded-full bg-[#FEED01] transition-transform duration-300 will-change-transform group-hover:rotate-90 xl:h-[50px] xl:w-[50px]">
+                    <svg viewBox="0 0 22 22" fill="none" stroke="#000" strokeWidth="1.8" aria-hidden="true" className="h-5 w-5">
+                      <path d="M11 3v16M3 11h16" />
+                    </svg>
                   </span>
-                  <span className={`${PILL_BASE} h-[52px] flex-1 px-6 text-[16px] sm:flex-none`}>
+                  <span className="inline-flex h-[48px] flex-1 items-center justify-center whitespace-nowrap rounded-full border border-white bg-black px-6 text-[15px] font-medium text-white transition-colors duration-200 group-hover:bg-white group-hover:text-black sm:flex-none xl:h-[50px] xl:text-[16px]">
                     Contact Us
                   </span>
                 </Link>
@@ -321,10 +327,12 @@ export default function PortfolioPage() {
                   href="https://wa.me/917305940914"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`${BTN} h-[52px] w-full border-[#242634] bg-white px-[30px] text-[15px] font-semibold text-[#34A853] hover:bg-[#f2f2f2] sm:w-auto`}
+                  className={`inline-flex h-[52px] w-full max-w-[340px] items-center justify-center gap-2.5 whitespace-nowrap rounded-full bg-white px-[30px] text-[15px] font-semibold text-[#34A853] no-underline transition-[transform,translate,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(52,168,83,0.22)] sm:w-auto sm:max-w-none xl:h-[54px] xl:text-[15.5px] ${FOCUS}`}
                 >
-                  WhatsApp Us
-                  <Whatsapp />
+                  <svg viewBox="0 0 24 24" fill="#34A853" aria-hidden="true" className="h-5 w-5">
+                    <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.88 11.88 0 005.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92a11.86 11.86 0 00-3.47-8.42zm-8.46 18.33h-.01a9.89 9.89 0 01-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.85 9.85 0 01-1.52-5.27c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 012.89 7c0 5.45-4.44 9.88-9.89 9.88zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z" />
+                  </svg>
+                  <span>WhatsApp Us</span>
                 </a>
               </div>
             </div>

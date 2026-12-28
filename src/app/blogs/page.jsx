@@ -16,6 +16,14 @@ const PER_PAGE = 6;
 
 const FILTERS = ["Brand Strategy", "Conversion & UX", "Performance Marketing", "Web Design", "Content Strategy"];
 
+/* ---------- Banner grid lines ----------
+   Cell size 65 x 67px, 2px faint white lines on black. */
+const GRID_LINE = "rgba(255,255,255,0.07)";
+const GRID_BG = {
+  backgroundImage: `linear-gradient(to right, ${GRID_LINE} 2px, transparent 2px), linear-gradient(to bottom, ${GRID_LINE} 2px, transparent 2px)`,
+  backgroundSize: "65px 67px",
+};
+
 /* ---------- Build listing from ARTICLES so new articles appear automatically ---------- */
 const POSTS = Object.entries(ARTICLES).map(([slug, a]) => {
   const metaMatch = a.meta?.match(/Published\s+(.+?)\s*•\s*(.+)/i) || [];
@@ -53,9 +61,6 @@ const Svg = ({ size, color = "currentColor", sw = 2, children, fill = "none" }) 
     {children}
   </svg>
 );
-const Arrow = ({ size = 24, color = "#000", sw = 2 }) => (
-  <Svg size={size} color={color} sw={sw}><path d="M5 12h14m0 0l-6-6m6 6l-6 6" /></Svg>
-);
 const Chevron = ({ dir = "right", size = 22, color = "#fff" }) => (
   <Svg size={size} color={color} sw={2}><path d={dir === "right" ? "M9 6l6 6-6 6" : "M15 6l-6 6 6 6"} /></Svg>
 );
@@ -84,19 +89,19 @@ function pageList(current, total) {
   return out;
 }
 
-/* ---------- About Us button (gap-2 between the circle and the pill) ---------- */
+/* ---------- Shared button: white "+" circle + yellow pill (swaps colours on hover) ---------- */
 function AboutBtn({ href, as: Tag = "a", className = "", children }) {
   return (
     <Tag
       href={href}
       className={`group inline-flex items-center gap-2 no-underline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#FEED01] ${className}`}
     >
-      <span className="grid h-[44px] w-[44px] shrink-0 place-items-center rounded-full bg-[#FEED01] transition-[transform,translate,scale,rotate,background-color] duration-300 will-change-transform group-hover:rotate-90 group-hover:bg-white xl:h-[46px] xl:w-[46px]">
+      <span className="grid h-[44px] w-[44px] shrink-0 place-items-center rounded-full bg-white transition-[transform,translate,scale,rotate,background-color] duration-300 will-change-transform group-hover:rotate-90 group-hover:bg-[#FEED01] xl:h-[46px] xl:w-[46px]">
         <svg viewBox="0 0 24 24" fill="none" stroke="#000" strokeWidth="2" aria-hidden="true" className="h-[18px] w-[18px]">
           <path d="M12 4v16M4 12h16" />
         </svg>
       </span>
-      <span className="inline-flex h-[44px] items-center whitespace-nowrap rounded-full bg-white px-5 text-[14px] font-medium text-black transition-colors duration-300 group-hover:bg-[#FEED01] sm:text-[15px] xl:h-[46px] xl:px-6 xl:text-[16px]">
+      <span className="inline-flex h-[44px] items-center whitespace-nowrap rounded-full bg-[#FEED01] px-5 text-[14px] font-medium text-black transition-colors duration-300 group-hover:bg-white sm:text-[15px] xl:h-[46px] xl:px-6 xl:text-[16px]">
         {children}
       </span>
     </Tag>
@@ -154,14 +159,15 @@ export default function BlogPage() {
     <main
       className={`${outfit.variable} ${rethink.variable} ${jakarta.variable} overflow-x-hidden bg-black pb-[clamp(60px,6vw,100px)] font-[family-name:var(--f-outfit)] text-white`}
     >
-      {/* HERO + FEATURED */}
-      <section className="relative">
-        <div className="absolute inset-x-0 top-0 h-[60.4vw] min-h-[560px] overflow-hidden">
-          <Image className="object-cover opacity-[.35]" src="https://placehold.co/1872x1070" alt="" fill priority sizes="100vw" />
-          <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,.2),#000_95%)]" />
-        </div>
+      {/* BANNER (grid lines background) */}
+      <section className="relative pb-[clamp(56px,7vw,134px)] pt-[clamp(128px,11vw,163px)]">
+        <div
+          aria-hidden="true"
+          style={GRID_BG}
+          className="pointer-events-none absolute bottom-0 left-1/2 top-[72px] w-[calc(100%-32px)] -translate-x-1/2 sm:w-[90.6%] lg:top-24"
+        />
 
-        <div className={`${WRAP} relative pt-[clamp(150px,13.4vw,232px)] max-[640px]:pt-32`}>
+        <div className={`${WRAP} relative`}>
           <span className="inline-flex items-center gap-[10.8px] rounded-full bg-white/[.04] px-[16.2px] py-[5.4px] text-[18px] font-semibold uppercase leading-4 tracking-[.6px] outline outline-[1.35px] -outline-offset-[1.35px] outline-white/10 max-[640px]:text-[13px]">
             <i className="h-2 w-2 rounded-full bg-[#FFE600]" />
             Branding · Design · Digital Insights
@@ -178,64 +184,66 @@ export default function BlogPage() {
           <AboutBtn href="#articles" className="mt-[27px]">
             Discover More
           </AboutBtn>
-
-          {/* Featured article = first blog (also shown in the grid below) */}
-          {FEATURED && (
-            <article className="relative mt-[clamp(60px,7.2vw,125px)] flex min-h-[720px] flex-col justify-between overflow-hidden rounded-[18px] p-[52px] max-[1100px]:min-h-[620px] max-[1100px]:p-8 max-[640px]:min-h-[560px] max-[640px]:p-5">
-              <Image className="object-cover" src={FEATURED.image} alt="" fill sizes="(max-width: 1728px) 100vw, 1568px" />
-              <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(0,0,0,.8)_0%,rgba(0,0,0,.3)_59%,rgba(0,0,0,0)_100%)]" />
-
-              <div className="relative flex flex-wrap items-start justify-between gap-4">
-                <span className="mt-2 rounded-full bg-white px-[12.62px] py-1 text-[13.5px] font-semibold uppercase leading-[16.83px] tracking-[.63px] text-black outline outline-1 -outline-offset-1 outline-[#FFE600]/30">
-                  {FEATURED.badge}
-                </span>
-                <div className="flex items-center gap-[11.22px]">
-                  <button
-                    type="button"
-                    onClick={() => setSaved((s) => !s)}
-                    aria-pressed={saved}
-                    className={`flex cursor-pointer items-center gap-2 rounded-[11.22px] bg-[#0D0D12] px-[16.83px] py-[8.42px] text-[16px] leading-[22.44px] text-white outline outline-[1.4px] -outline-offset-[1.4px] outline-[#23232F] ${FOCUS}`}
-                  >
-                    <BookmarkIcon filled={saved} />
-                    {saved ? "Saved" : "Bookmark"}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={onShare}
-                    className={`flex cursor-pointer items-center gap-2 rounded-[11.22px] bg-[#0D0D12] px-[16.83px] py-[8.42px] text-[16.83px] leading-[22.44px] text-white outline outline-[1.4px] -outline-offset-[1.4px] outline-[#23232F] ${FOCUS}`}
-                  >
-                    <ShareIcon />
-                    Share
-                  </button>
-                </div>
-              </div>
-
-              <div className="relative">
-                <h2 className="max-w-[727px] font-[family-name:var(--f-rethink)] text-[clamp(28px,2.66vw,46px)] font-normal leading-[1.13]">
-                  {FEATURED.before} <b className={`font-bold ${Y}`}>{FEATURED.highlight}</b>
-                </h2>
-
-                <div className="mt-[22px] flex flex-wrap items-center justify-between gap-6 border-t border-[#272726] pt-[22px]">
-                  <div className="flex flex-wrap items-center gap-x-[33px] gap-y-2 text-[clamp(16px,1.27vw,22px)]">
-                    <span className={`flex items-center gap-[5px] text-[clamp(15px,1.13vw,19.58px)] font-medium ${Y}`}>
-                      <BookmarkIcon size={14} />
-                      Recommended Read
-                    </span>
-                    <span className="text-[20px] leading-none">•</span>
-                    <span>{FEATURED.read}</span>
-                    <span className="text-[20px] leading-none">•</span>
-                    <span>{FEATURED.published}</span>
-                  </div>
-
-                  <AboutBtn as={Link} href={`/blogs/${FEATURED.slug}`}>
-                    Read Full Article
-                  </AboutBtn>
-                </div>
-              </div>
-            </article>
-          )}
         </div>
       </section>
+
+      {/* FEATURED = first blog (also shown in the grid below) */}
+      {FEATURED && (
+        <section className={WRAP}>
+          <article className="relative mt-6 flex min-h-[720px] flex-col justify-between overflow-hidden rounded-[18px] p-[52px] max-[1100px]:min-h-[620px] max-[1100px]:p-8 max-[640px]:min-h-[560px] max-[640px]:p-5">
+            <Image className="object-cover" src={FEATURED.image} alt="" fill sizes="(max-width: 1728px) 100vw, 1568px" />
+            <div className="absolute inset-0 bg-[linear-gradient(0deg,rgba(0,0,0,.8)_0%,rgba(0,0,0,.3)_59%,rgba(0,0,0,0)_100%)]" />
+
+            <div className="relative flex flex-wrap items-start justify-between gap-4">
+              <span className="mt-2 rounded-full bg-white px-[12.62px] py-1 text-[13.5px] font-semibold uppercase leading-[16.83px] tracking-[.63px] text-black outline outline-1 -outline-offset-1 outline-[#FFE600]/30">
+                {FEATURED.badge}
+              </span>
+              <div className="flex items-center gap-[11.22px]">
+                <button
+                  type="button"
+                  onClick={() => setSaved((s) => !s)}
+                  aria-pressed={saved}
+                  className={`flex cursor-pointer items-center gap-2 rounded-[11.22px] bg-[#0D0D12] px-[16.83px] py-[8.42px] text-[16px] leading-[22.44px] text-white outline outline-[1.4px] -outline-offset-[1.4px] outline-[#23232F] ${FOCUS}`}
+                >
+                  <BookmarkIcon filled={saved} />
+                  {saved ? "Saved" : "Bookmark"}
+                </button>
+                <button
+                  type="button"
+                  onClick={onShare}
+                  className={`flex cursor-pointer items-center gap-2 rounded-[11.22px] bg-[#0D0D12] px-[16.83px] py-[8.42px] text-[16.83px] leading-[22.44px] text-white outline outline-[1.4px] -outline-offset-[1.4px] outline-[#23232F] ${FOCUS}`}
+                >
+                  <ShareIcon />
+                  Share
+                </button>
+              </div>
+            </div>
+
+            <div className="relative">
+              <h2 className="max-w-[727px] font-[family-name:var(--f-rethink)] text-[clamp(28px,2.66vw,46px)] font-normal leading-[1.13]">
+                {FEATURED.before} <b className={`font-bold ${Y}`}>{FEATURED.highlight}</b>
+              </h2>
+
+              <div className="mt-[22px] flex flex-wrap items-center justify-between gap-6 border-t border-[#272726] pt-[22px]">
+                <div className="flex flex-wrap items-center gap-x-[33px] gap-y-2 text-[clamp(16px,1.27vw,22px)]">
+                  <span className={`flex items-center gap-[5px] text-[clamp(15px,1.13vw,19.58px)] font-medium ${Y}`}>
+                    <BookmarkIcon size={14} />
+                    Recommended Read
+                  </span>
+                  <span className="text-[20px] leading-none">•</span>
+                  <span>{FEATURED.read}</span>
+                  <span className="text-[20px] leading-none">•</span>
+                  <span>{FEATURED.published}</span>
+                </div>
+
+                <AboutBtn as={Link} href={`/blogs/${FEATURED.slug}`}>
+                  Read Full Article
+                </AboutBtn>
+              </div>
+            </div>
+          </article>
+        </section>
+      )}
 
       {/* ARTICLES */}
       <section id="articles" className={`${WRAP} scroll-mt-[120px]`}>
@@ -320,13 +328,9 @@ export default function BlogPage() {
               </div>
 
               <div className="flex justify-end px-[31px] pb-[31px]">
-                <Link
-                  href={`/blogs/${p.slug}`}
-                  className="inline-flex items-center gap-[10.32px] rounded-full px-[25.79px] py-[10.32px] text-[16px] font-medium leading-[20.63px] text-white no-underline outline outline-1 -outline-offset-1 outline-[#FEED01] transition-colors duration-200 hover:bg-[#FEED01] hover:text-black"
-                >
+                <AboutBtn as={Link} href={`/blogs/${p.slug}`}>
                   Read Article
-                  <Arrow size={14} color="currentColor" sw={2} />
-                </Link>
+                </AboutBtn>
               </div>
             </article>
           ))}
