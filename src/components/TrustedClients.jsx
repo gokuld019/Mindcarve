@@ -21,10 +21,19 @@ const css = `
 
 /* Thin lines that fade out at both ends */
 .tc-line-v, .tc-line-h { display: block; flex-shrink: 0; }
+
+/* Center dividers: bright middle with a very faint warm tint */
 .tc-line-v {
   width: 1px;
   height: 100%;
-  background: linear-gradient(to bottom, transparent, rgba(255,255,255,0.45) 50%, transparent);
+  background: linear-gradient(
+    to bottom,
+    transparent 0%,
+    rgba(255, 248, 215, 0.3) 22%,
+    rgba(255, 250, 225, 0.85) 50%,
+    rgba(255, 248, 215, 0.3) 78%,
+    transparent 100%
+  );
 }
 .tc-line-h {
   width: 48px;

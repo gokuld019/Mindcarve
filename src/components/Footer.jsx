@@ -248,15 +248,15 @@ export default function Footer() {
             </ul>
           </nav>
 
-          {/* Column 3: Businesses */}
+          {/* Column 3: Businesses (Blogs, Career) */}
           <nav aria-label="Businesses" className="flex flex-col gap-3 sm:gap-3.5">
             <h3 className={COL_TITLE}>Businesses</h3>
             <ul className="m-0 flex list-none flex-col gap-0.5 p-0 xl:gap-3">
               {FOOTER_BUSINESSES.map((item) => (
-                <li key={item}>
-                  <a href="#" className={LINK}>
-                    {item}
-                  </a>
+                <li key={item.href}>
+                  <Link href={item.href} className={`${LINK} ${FOCUS}`}>
+                    {item.label}
+                  </Link>
                 </li>
               ))}
             </ul>

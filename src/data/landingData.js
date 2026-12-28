@@ -1,6 +1,6 @@
 export const NAV_LINKS = [
   { label: "Home", href: "/", hasDropdown: false },
-  { label: "About", href: "/Aboutus", hasDropdown: false },
+  { label: "About", href: "/Aboutus/", hasDropdown: false },
   { label: "Services", href: "/Services", hasDropdown: true },
   { label: "Our Works", href: "/Portfolio", hasDropdown: false },
   { label: "Our Company", href: "#", hasDropdown: true },
@@ -29,47 +29,46 @@ export const CLIENTS = CLIENT_FILES.map((file, i) => ({
 }));
 
 export const SERVICES = [
-
-   // --- BOTTOM ROW (row: 2) ---
+  // --- TOP ROW (row: 1) ---
   {
     id: "Branding",
     number: "01",
     title: "Branding",
     description: "Crafting identities with a point of view",
-    iconSrc: "/assets/icon-media.png",
-    iconAlt: "Stone play-screen icon",
-    shardSrc: "/assets/shard-media.png",
+    iconSrc: "/assets/icon-brand.png",
+    iconAlt: "Stone diamond icon",
+    shardSrc: "/assets/shard-brand.png",
+    row: 1,
+  },
+  {
+    id: "Marketing",
+    number: "02",
+    title: "Marketing",
+    description: "Creating buzz around what brands do",
+    iconSrc: "/assets/icon-marketing.png",
+    iconAlt: "Stone megaphone icon",
+    shardSrc: "/assets/shard-marketing.png",
     row: 1,
   },
   {
     id: "SEO",
-    number: "02",
+    number: "03",
     title: "SEO",
     description: "Making every search a discovery",
+    iconSrc: "/assets/icon-seo.png",
+    iconAlt: "Stone magnifying glass icon",
+    shardSrc: "/assets/shard-seo.png",
+    row: 1,
+  },
+  // --- BOTTOM ROW (row: 2) ---
+  {
+    id: "Creative Works",
+    number: "04",
+    title: "Creative Works",
+    description: "Putting a creative spin on every idea",
     iconSrc: "/assets/icon-creative.png",
     iconAlt: "Stone light bulb icon",
     shardSrc: "/assets/shard-creative.png",
-    row: 1,
-  },
-  {
-    id: "Creative Works",
-    number: "03",
-    title: "Creative Works",
-    description: "Putting a creative spin on every idea",
-    iconSrc: "/assets/icon-content.png",
-    iconAlt: "Stone page icon",
-    shardSrc: "/assets/shard-content.png",
-    row: 1,
-  },
-  // --- TOP ROW (row: 1) ---
-  { 
-    id: "Marketing",
-    number: "04",
-    title: "Marketing",
-    description: "Creating buzz around what brands do",
-    iconSrc: "/assets/icon-brand.png",
-    iconAlt: "Stone diamond icon",
-    shardSrc: "/assets/shard-brand.png",
     row: 2,
   },
   {
@@ -77,9 +76,9 @@ export const SERVICES = [
     number: "05",
     title: "Development",
     description: "Building the digital behind the vision",
-    iconSrc: "/assets/icon-seo.png",
-    iconAlt: "Stone magnifying glass icon",
-    shardSrc: "/assets/shard-seo.png",
+    iconSrc: "/assets/icon-content.png",
+    iconAlt: "Stone page icon",
+    shardSrc: "/assets/shard-content.png",
     row: 2,
   },
   {
@@ -87,13 +86,11 @@ export const SERVICES = [
     number: "06",
     title: "Advertising",
     description: "Making every message make a mark",
-    iconSrc: "/assets/icon-marketing.png",
-    iconAlt: "Stone megaphone icon",
-    shardSrc: "/assets/shard-marketing.png",
+    iconSrc: "/assets/icon-media.png",
+    iconAlt: "Stone play-screen icon",
+    shardSrc: "/assets/shard-media.png",
     row: 2,
   },
-
- 
 ];
 
 export const SERVICE_ORDER = SERVICES.map((service) => service.id);
@@ -299,27 +296,25 @@ export const FAQ_ITEMS = [
 ];
 
 /* ---------- Section 10: Footer ---------- */
-/* Each service now has a label (shown) and an href (where it goes).
-   The href must match your route:  /Services/<slug>  */
+/* Each service has a label (shown) and an href (where it goes).
+   The href must match your route:  /<slug>/  */
 export const FOOTER_SERVICES = [
-  { label: "Branding", href: "/Services/branding" },
-  { label: "Marketing", href: "/Services/Marketing" },
-  { label: "Development", href: "/Services/Development" },
-  { label: "SEO", href: "/Services/Seo" },
-  { label: "Creative Works", href: "/Services/Creative-Works" },
-  { label: "Advertising", href: "/Services/Advertising" },
+  { label: "Branding", href: "Services/branding-agency-chennai/" },
+  { label: "Marketing", href: "Services/marketing-agency-chennai/" },
+  { label: "Development", href: "Services/web-development-chennai/" },
+  { label: "SEO", href: "Services/seo-agency-chennai/" },
+  { label: "Creative Works", href: "Services/creative-agency-chennai/" },
+  { label: "Advertising", href: "Services/advertising-agency-chennai/" },
 ];
 
 export const FOOTER_BUSINESSES = [
-  "Blogs",
-  "Career",
-  
+  { label: "Blogs", href: "/blogs" },
+  { label: "Career", href: "/Careers" },
 ];
 
 export const FOOTER_QUICK_LINKS = [
   { label: "Home", href: "/" },
-  { label: "About", href: "/Aboutus" },
-  
+  { label: "About", href: "/Aboutus/" },
   { label: "Our Works", href: "/Portfolio" },
   { label: "Contact Us", href: "/Contactus" },
 ];

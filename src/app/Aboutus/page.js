@@ -230,10 +230,10 @@ const TEAM = [
   { name: 'Sujitha', role: 'Visualizer', image: '/team/suji.png' },
 
   { name: 'Harish', role: 'Junior Developer', image: '/team/Harry.png' },
-  { name: 'Vasanth', role: 'Senior Developer', image: '/team/vasanth.png' },
+  { name: 'Vasanth', role: 'Senior Developer', image: '/team/vasanth.jpeg' },
   { name: 'Gokul', role: 'Senior Developer', image: '/team/Gokul.jpg' },
   { name: 'Naveen Raviendran', role: 'Senior Video Editor', image: '/team/Naveen.png' },
-  { name: 'Sahaya Asha', role: 'Junior Developer', image: '/team/Asha.png' },
+  // { name: 'Sahaya Asha', role: 'Junior Developer', image: '/team/Asha.png' },
   { name: 'Abarna', role: 'Junior Developer', image: '/team/Abarna.png' },
   { name: 'Asline Jenieshya', role: 'Junior UI/UX Designer', image: '/team/Asline.png' },
   { name: 'Kaviya', role: 'UI/UX Designer', image: '/team/Kavya.webp' },
@@ -287,7 +287,7 @@ export default function Page() {
 
   return (
     <main
-      className={`${outfit.className} ${rethink.variable} ${jakarta.variable} ${righteous.variable} overflow-x-hidden bg-black pt-[64px] text-white sm:pt-[72px] lg:pt-[84px] 2xl:pt-[96px]`}
+      className={`${outfit.className} ${rethink.variable} ${jakarta.variable} ${righteous.variable} overflow-x-clip bg-black pt-[64px] text-white sm:pt-[72px] lg:pt-[84px] 2xl:pt-[96px]`}
     >
       {/* marquee keyframes (only piece that can't be expressed as a utility) */}
       <style>{`@keyframes mq{to{transform:translate3d(-50%,0,0)}}@keyframes mqr{from{transform:translate3d(-50%,0,0)}to{transform:translate3d(0,0,0)}}`}</style>
@@ -452,8 +452,23 @@ export default function Page() {
         </div>
       </section> */}
 
-      {/* PROCESS */}
+           {/* PROCESS */}
       <section className={`${SEC} ${RULE}`}>
+        <style>{`
+          @keyframes pc-in{from{opacity:0;transform:translateY(60px) scale(.96);filter:blur(12px)}}
+          @keyframes pc-line{from{transform:scaleY(0)}}
+          @supports (animation-timeline:view()){
+            @media (prefers-reduced-motion:no-preference){
+              .pc-step{view-timeline:--own block;animation:pc-in cubic-bezier(.22,1,.36,1) both;animation-timeline:--own;animation-range:entry 10% cover 32%}
+              @media (min-width:1024px){
+                .pc-grid{view-timeline:--pc block}
+                .pc-step{animation-timeline:--pc;animation-range:cover var(--from) cover var(--to)}
+                .pc-line{transform-origin:bottom;animation:pc-line ease-out both;animation-timeline:--pc;animation-range:cover var(--from) cover var(--to)}
+              }
+            }
+          }
+        `}</style>
+
         <div className={W}>
           <div className="flex flex-col items-start gap-5 lg:flex-row lg:items-end lg:justify-between lg:gap-10">
             <h2 className={`${H} max-w-[805px]`}>
@@ -464,21 +479,23 @@ export default function Page() {
             </p>
           </div>
           {/* steps: 1 column phones, 2 columns tablets, staggered 4 columns from 1024px */}
-          <div className="mt-[clamp(32px,4vw,60px)] grid grid-cols-1 gap-x-[clamp(20px,2.4vw,40px)] gap-y-8 sm:grid-cols-2 lg:min-h-[420px] lg:grid-cols-4 lg:items-end">
+          <div className="pc-grid mt-[clamp(32px,4vw,60px)] grid grid-cols-1 gap-x-[clamp(20px,2.4vw,40px)] gap-y-8 sm:grid-cols-2 lg:min-h-[420px] lg:grid-cols-4 lg:items-end">
             {STEPS.map(([t, c, d, o], i) => (
               <div
                 key={t}
-                className="relative max-lg:rounded-2xl max-lg:border max-lg:border-white/[.08] max-lg:bg-white/[.02] max-lg:p-5 lg:pb-[var(--o)] lg:pr-[clamp(0px,1.6vw,36px)]"
-                style={{ '--o': o + 'px', '--po': (i > 0 ? STEPS[i - 1][3] : 0) + 'px' }}
+                className="pc-step relative max-lg:rounded-2xl max-lg:border max-lg:border-white/[.08] max-lg:bg-white/[.02] max-lg:p-5 lg:pb-[var(--o)] lg:pr-[clamp(0px,1.6vw,36px)]"
+                style={{
+                  '--o': o + 'px',
+                  '--po': (i > 0 ? STEPS[i - 1][3] : 0) + 'px',
+                  '--from': `${12 + i * 9}%`,
+                  '--to': `${30 + i * 9}%`,
+                }}
               >
-                {/* divider: same height on every step, sits in the gap just left of this column.
-                    Its bottom = previous step's offset, so the lines climb up like the steps.
-                    Same line style as the stats section: 2px, white at 80% in the middle, tapering to sharp transparent tips.
-                    The column's right padding keeps the previous column's text away from the line. */}
+                {/* divider on the left of each column, grows upward with its step */}
                 {i > 0 && (
                   <span
                     aria-hidden="true"
-                    className="pointer-events-none absolute left-[calc(clamp(20px,2.4vw,40px)*-1)] bottom-[calc(var(--po)-14px)] hidden h-[clamp(200px,15vw,290px)] w-[2px] bg-[linear-gradient(180deg,transparent,rgba(255,255,255,.8)_50%,transparent)] lg:block"
+                    className="pc-line pointer-events-none absolute left-[calc(clamp(20px,2.4vw,40px)*-1)] bottom-[calc(var(--po)-14px)] hidden h-[clamp(200px,15vw,290px)] w-[2px] bg-[linear-gradient(180deg,transparent,rgba(255,255,255,.8)_50%,transparent)] lg:block"
                   />
                 )}
                 <h3

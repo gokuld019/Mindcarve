@@ -38,27 +38,23 @@ const isSectionLink = (href) => Boolean(href && href.includes("#"));
 // "Services" stays highlighted on /Services and every /Services/<slug> page.
 // "Our Company" stays highlighted on any of its dropdown pages.
 // "About Us" stays highlighted on any /about... page, or after clicking its section link.
+// Active item gets yellow text + underline. Works with or without a trailing slash, and on sub-pages.
 function isItemActive(item, pathname, sectionLabel) {
-  const path = pathname.toLowerCase();
+  // "/Contactus/" -> "/contactus", while "/" stays "/"
+  const clean = (url) => url.toLowerCase().replace(/\/+$/, "") || "/";
+  const path = clean(pathname);
+  const isUnder = (href) => {
+    const base = clean(href);
+    return path === base || path.startsWith(`${base}/`);
+  };
 
-  // A clicked section link wins, so "Home" and "About Us" are never both active
+  // A clicked section link wins, so two items are never both active
   if (sectionLabel) return item.label === sectionLabel;
 
-  if (item.label === "Our Company") {
-    return COMPANY.some((c) => {
-      const base = c.href.toLowerCase();
-      return path === base || path.startsWith(`${base}/`);
-    });
-  }
-  if (item.label.toLowerCase().startsWith("about") && path.startsWith("/about")) {
-    return true;
-  }
-  if (item.href === "/") return pathname === "/";
-  if (item.href?.toLowerCase() === "/services") {
-    return path === "/services" || path.startsWith("/services/");
-  }
+  if (item.label === "Our Company") return COMPANY.some((c) => isUnder(c.href));
   if (!item.href || isSectionLink(item.href)) return false;
-  return path === item.href.toLowerCase().replace(/\/$/, "");
+  if (item.href === "/") return path === "/";
+  return isUnder(item.href);
 }
 
 function Chevron({ open, className = "" }) {

@@ -56,13 +56,13 @@ const PARTNERS = "Collaborating with brands to create lasting impressions";
 const FAQ_IMAGE = "https://placehold.co/340x196"; // set to null to hide the FAQ image
 
 /* ---------- Service pages ----------
-   The key is the URL slug  →  /Services/<key>
+   The key is the URL slug  →  /<key>/
    Every object must keep the same shape.
 */
 
 export const SERVICES_DATA = {
   /* ===================== 1. BRANDING ===================== */
-  branding: {
+  "branding-agency-chennai": {
     label: "Branding",
     meta: {
       title: "Branding Company in Chennai | Mind Carve",
@@ -158,7 +158,7 @@ export const SERVICES_DATA = {
   },
 
   /* ===================== 5. DEVELOPMENT ===================== */
-  development: {
+  "web-development-chennai": {
     label: "Development",
     meta: {
       title: "Software Development Company in Chennai | Mind Carve",
@@ -234,8 +234,8 @@ export const SERVICES_DATA = {
     ],
   },
 
- /* ===================== 3. SEO ===================== */
-  seo: {
+  /* ===================== 3. SEO ===================== */
+  "seo-agency-chennai": {
     label: "SEO",
     meta: {
       title: "SEO Services in Chennai | Mind Carve",
@@ -323,7 +323,7 @@ export const SERVICES_DATA = {
     ],
   },
   /* ===================== 2. MARKETING ===================== */
-  marketing: {
+  "marketing-agency-chennai": {
     label: "Marketing",
     meta: {
       title: "Marketing Agency in Chennai | Mind Carve",
@@ -403,7 +403,7 @@ export const SERVICES_DATA = {
   },
 
   /* ===================== 4. CREATIVE WORKS ===================== */
-  "creative-works": {
+  "creative-agency-chennai": {
     label: "Creative Works",
     meta: {
       title: "Creative Works & Design Agency in Chennai | Mind Carve",
@@ -478,7 +478,7 @@ export const SERVICES_DATA = {
   },
 
   /* ===================== 6. ADVERTISING ===================== */
-  advertising: {
+  "advertising-agency-chennai": {
     label: "Advertising",
     meta: {
       title: "Advertising Agency in Chennai | Mind Carve",
@@ -555,10 +555,10 @@ export const SERVICES_DATA = {
 
 /* Order used by the header dropdown, the /services page and the footer */
 export const SERVICE_SLUGS = [
-  "branding",
-  "marketing",
-  "seo",
-  "creative-works",
-  "development",
-  "advertising",
+  "branding-agency-chennai",
+  "marketing-agency-chennai",
+  "seo-agency-chennai",
+  "creative-agency-chennai",
+  "web-development-chennai",
+  "advertising-agency-chennai",
 ];

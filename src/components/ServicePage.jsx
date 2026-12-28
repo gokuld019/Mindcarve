@@ -533,39 +533,103 @@ function ValueCard({ v, idx, cols, phone }) {
   );
 }
 
-/* ---------- WhatsApp button (CTA) ---------- */
-function WhatsAppBtn({ phone }) {
+
+/* ---------- CTA start button ----------
+   Default: yellow circle with "+" and a transparent pill with a white outline.
+   Hover / focus: circle turns white and rotates 90deg, pill fills yellow. */
+function CtaStartBtn({ href, label }) {
   const [h, hp] = useHover();
+  const [focus, setFocus] = useState(false);
+  const active = h || focus;
+  const size = 50;
+  const ease = ".3s cubic-bezier(.4,0,.2,1)";
+
+  return (
+    <a
+      href={href}
+      {...hp}
+      onFocus={(e) => setFocus(e.currentTarget.matches(":focus-visible"))}
+      onBlur={() => setFocus(false)}
+      style={{
+        ...LINK,
+        display: "inline-flex",
+        alignItems: "center",
+        gap: 8,
+        outline: focus ? `2px solid ${Y}` : "none",
+        outlineOffset: 4,
+        borderRadius: 999,
+      }}
+    >
+      <span
+        style={{
+          flex: "none",
+          width: size,
+          height: size,
+          borderRadius: "50%",
+          background: active ? "#fff" : Y,
+          display: "grid",
+          placeItems: "center",
+          transform: active ? "rotate(90deg)" : "rotate(0deg)",
+          transition: `transform ${ease}, background-color ${ease}`,
+        }}
+      >
+        <PlusIcon size={20} sw={1.6} />
+      </span>
+      <span
+        style={{
+          ...BX,
+          display: "inline-flex",
+          alignItems: "center",
+          justifyContent: "center",
+          height: size,
+          borderRadius: 999,
+          padding: "0 24px",
+          border: `1px solid ${active ? Y : "#fff"}`,
+          background: active ? Y : "transparent",
+          color: active ? "#000" : "#fff",
+          fontSize: 16,
+          fontWeight: 500,
+          lineHeight: 1,
+          whiteSpace: "nowrap",
+          transition: `background-color ${ease}, border-color ${ease}, color ${ease}`,
+        }}
+      >
+        {label}
+      </span>
+    </a>
+  );
+}
+
+/* ---------- WhatsApp button (CTA): white pill, icon on the LEFT ---------- */
+function WhatsAppBtn() {
   return (
     <a
       href="https://wa.me/917305940914"
       target="_blank"
       rel="noreferrer"
-      {...hp}
       style={{
         ...LINK,
         ...BX,
-        display: phone ? "flex" : "inline-flex",
+        display: "inline-flex",
         alignItems: "center",
         justifyContent: "center",
         gap: 10,
-        height: 52,
-        background: h ? Y : "#fff",
+        height: 54,
+        background: "#fff",
         color: "#34A853",
         borderRadius: 60,
         padding: "0 30px",
         fontWeight: 600,
-        fontSize: 16,
+        fontSize: 15.5,
         lineHeight: 1,
         whiteSpace: "nowrap",
-        transition: `background-color ${BTN_MS} ease`,
       }}
     >
-      WhatsApp Us
-      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#34A853" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#34A853" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ display: "block", flex: "none" }}>
         <path d="M3 21l1.6-4.6A8.5 8.5 0 1112 20.5a8.4 8.4 0 01-4-1z" />
         <path d="M9 9c0 3 3 6 6 6l1.2-1.4-2-1-1 .6c-.8-.4-1.6-1.2-2-2l.6-1-1-2z" />
       </svg>
+      WhatsApp Us
     </a>
   );
 }
@@ -575,7 +639,7 @@ function FaqContactLink() {
   const [h, hp] = useHover();
   return (
     <a
-      href="/contact"
+      href="/Contactus"
       {...hp}
       style={{ ...LINK, display: "flex", justifyContent: "space-between", alignItems: "center", marginTop: 30, fontSize: 15, fontWeight: 600 }}
     >
@@ -744,8 +808,8 @@ export default function ServicePage({ data }) {
               marginTop: fl(22, 28),
             }}
           >
-            <LetsBtn href="/contact" label="Let’s Connect" size={BH} full={phone} plus />
-            <GhostBtn href="/portfolio" size={BG_H} full={phone} down>
+            <LetsBtn href="/Contactus" label="Let’s Connect" size={BH} full={phone} plus />
+            <GhostBtn href="/Portfolio" size={BG_H} full={phone} down>
               Explore Our Works
             </GhostBtn>
           </div>
@@ -1076,132 +1140,165 @@ export default function ServicePage({ data }) {
         </div>
       </section>
 
-      {/* ---------------- CTA (background-image panel, same as CtaBannerSection) ---------------- */}
+      {/* ---------------- CTA (updated to match reference image) ---------------- */}
       <section style={{ ...WRAP, marginTop: fl(64, 110) }}>
         <div
           style={{
             ...BX,
-            borderTop: "1.32px solid #272726",
-            paddingTop: fl(24, 60),
-            paddingBottom: fl(24, 60),
+            position: "relative",
+            isolation: "isolate",
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            justifyContent: "center",
+            textAlign: "center",
+            minHeight: ctaMinH,
+            paddingTop: fl(60, 120),
+            paddingBottom: fl(60, 120),
+            paddingLeft: phone ? 20 : 40,
+            paddingRight: phone ? 20 : 40,
+            background: "#000",
+            overflow: "hidden",
           }}
         >
-          {/* Panel with the background image */}
+          {/* Background image – dot pattern in the reference */}
+          <img
+            src={CTA_BG}
+            alt=""
+            aria-hidden="true"
+            draggable={false}
+            onError={(e) => {
+              e.currentTarget.style.display = "none";
+            }}
+            style={{
+              position: "absolute",
+              inset: 0,
+              width: "100%",
+              height: "100%",
+              objectFit: "cover",
+              objectPosition: "center",
+              display: "block",
+              zIndex: -3,
+              pointerEvents: "none",
+              userSelect: "none",
+            }}
+          />
+
+          {/* Dark overlay to keep text readable */}
+          <div
+            aria-hidden="true"
+            style={{
+              position: "absolute",
+              inset: 0,
+              zIndex: -2,
+              pointerEvents: "none",
+              background: "rgba(0, 0, 0, 0.5)",
+            }}
+          />
+
+          {/* Soft brand glow */}
+          <div
+            aria-hidden="true"
+            style={{
+              position: "absolute",
+              left: "50%",
+              top: "50%",
+              width: ctaGlow,
+              height: ctaGlow,
+              transform: "translate(-50%, -50%)",
+              borderRadius: "50%",
+              background: "rgba(254,237,1,.05)",
+              filter: "blur(120px)",
+              zIndex: -1,
+              pointerEvents: "none",
+            }}
+          />
+
+          {/* Content */}
           <div
             style={{
-              ...BX,
               position: "relative",
-              isolation: "isolate",
+              zIndex: 1,
+              width: "100%",
               display: "flex",
+              flexDirection: "column",
               alignItems: "center",
-              justifyContent: "center",
-              overflow: "hidden",
-              minHeight: ctaMinH,
-              borderRadius: fl(20, 40),
-              background: "#000",
-              outline: "1px solid rgba(255,255,255,.08)",
-              outlineOffset: -1,
-              paddingLeft: phone ? 20 : 32,
-              paddingRight: phone ? 20 : 32,
-              paddingTop: fl(48, 100),
-              paddingBottom: fl(48, 100),
+              textAlign: "center",
             }}
           >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={CTA_BG}
-              alt=""
-              aria-hidden="true"
-              draggable={false}
-              onError={(e) => {
-                e.currentTarget.style.display = "none";
-              }}
+            {/* "Change starts here!" pill */}
+            <span
               style={{
-                position: "absolute",
-                inset: 0,
-                width: "100%",
-                height: "100%",
-                objectFit: "cover",
-                objectPosition: "center",
-                display: "block",
-                zIndex: -3,
-                pointerEvents: "none",
-                userSelect: "none",
-              }}
-            />
-
-            {/* Dark overlay keeps text readable on any image and any screen */}
-            <div
-              aria-hidden="true"
-              style={{
-                position: "absolute",
-                inset: 0,
-                zIndex: -2,
-                pointerEvents: "none",
-                background: "linear-gradient(180deg, rgba(0,0,0,.55) 0%, rgba(0,0,0,.35) 50%, rgba(0,0,0,.6) 100%)",
-              }}
-            />
-
-            {/* Soft brand glow */}
-            <div
-              aria-hidden="true"
-              style={{
-                position: "absolute",
-                left: "50%",
-                top: "50%",
-                width: ctaGlow,
-                height: ctaGlow,
-                transform: "translate(-50%, -50%)",
-                borderRadius: "50%",
-                background: "rgba(254,237,1,.07)",
-                filter: "blur(100px)",
-                zIndex: -1,
-                pointerEvents: "none",
-              }}
-            />
-
-            {/* Content */}
-            <div
-              style={{
-                position: "relative",
-                zIndex: 1,
-                width: "100%",
-                display: "flex",
-                flexDirection: "column",
-                alignItems: "center",
-                textAlign: "center",
+                display: "inline-block",
+                background: Y,
+                color: "#000",
+                borderRadius: 999,
+                padding: "8px 22px",
+                fontSize: fl(14, 16),
+                fontWeight: 600,
+                lineHeight: 1,
               }}
             >
-              <span style={{ display: "inline-block", background: Y, color: "#000", borderRadius: 999, padding: "6px 17px", fontSize: fl(13, 16), fontWeight: 500 }}>
-                Change starts here!
-              </span>
-              <h2
-                style={{
-                  ...T,
-                  fontFamily: F_RETHINK,
-                  fontSize: fl(28, 61),
-                  lineHeight: 1.1,
-                  letterSpacing: "-0.01em",
-                  width: "100%",
-                  maxWidth: 748,
-                  marginTop: fl(20, 24),
-                  marginLeft: "auto",
-                  marginRight: "auto",
-                  textAlign: "center",
-                  textWrap: "balance",
-                }}
-              >
-                {cta.before}
-                <Em>{cta.highlight}</Em>
-                {cta.after}
-              </h2>
-              <p style={{ ...T, color: "#B5B5B5", fontSize: fl(15, 20), lineHeight: 1.65, width: "100%", maxWidth: 658, marginTop: fl(18, 24), marginLeft: "auto", marginRight: "auto", textAlign: "center", textWrap: "pretty" }}>
-                {cta.text}
-              </p>
-              <div style={{ display: "flex", flexDirection: phone ? "column" : "row", gap: phone ? 12 : 14, justifyContent: "center", alignItems: phone ? "stretch" : "center", flexWrap: "wrap", marginTop: fl(28, 44), width: "100%", maxWidth: phone ? 420 : "none" }}>
-                <LetsBtn href="/contact" label="Contact Us" size={52} full={phone} />
-                <WhatsAppBtn phone={phone} />
-              </div>
+              Change starts here!
+            </span>
+
+            {/* Main heading – bold sans-serif */}
+            <h2
+              style={{
+                ...T,
+                fontFamily: F_RETHINK,
+                fontSize: fl(30, 64),
+                fontWeight: 700,
+                lineHeight: 1.2,
+                letterSpacing: "-0.01em",
+                width: "100%",
+                maxWidth: 760,
+                marginTop: fl(20, 32),
+                marginLeft: "auto",
+                marginRight: "auto",
+                textAlign: "center",
+                textWrap: "balance",
+              }}
+            >
+              {cta.before}
+              <span style={{ color: Y }}>{cta.highlight}</span>
+              {cta.after}
+            </h2>
+
+            {/* Description */}
+            <p
+              style={{
+                ...T,
+                color: "#B5B5B5",
+                fontSize: fl(15, 18),
+                lineHeight: 1.7,
+                width: "100%",
+                maxWidth: 660,
+                marginTop: fl(18, 26),
+                marginLeft: "auto",
+                marginRight: "auto",
+                textAlign: "center",
+                textWrap: "pretty",
+              }}
+            >
+              {cta.text}
+            </p>
+
+            {/* Buttons row: [ + ] [ Start your Free Project ] [ WhatsApp Us ] */}
+            <div
+              style={{
+                display: "flex",
+                flexDirection: phone ? "column" : "row",
+                alignItems: "center",
+                justifyContent: "center",
+                gap: phone ? 14 : 16,
+                marginTop: fl(28, 46),
+                width: "100%",
+                flexWrap: "wrap",
+              }}
+            >
+              <CtaStartBtn href="/Contactus" label="Start your Free Project" />
+              <WhatsAppBtn />
             </div>
           </div>
         </div>
