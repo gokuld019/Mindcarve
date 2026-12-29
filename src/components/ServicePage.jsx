@@ -202,6 +202,26 @@ function Chevron({ size = 16, color = "#000", sw = 2.6, down = false }) {
   );
 }
 
+/* diagonal (up-right) arrow, used by the FAQ "Contact Us" button */
+function ArrowUpRight({ size = 20, color = "#000", sw = 2 }) {
+  return (
+    <svg
+      width={size}
+      height={size}
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke={color}
+      strokeWidth={sw}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+      style={{ display: "block", flex: "none" }}
+    >
+      <path d="M7 17L17 7M8 7h9v9" />
+    </svg>
+  );
+}
+
 function PlusIcon({ size = 20, color = "#000", sw = 2 }) {
   return (
     <svg width={size} height={size} viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth={sw} strokeLinecap="round" aria-hidden="true" style={{ display: "block", flex: "none" }}>
@@ -600,13 +620,20 @@ function CtaStartBtn({ href, label }) {
   );
 }
 
-/* ---------- WhatsApp button (CTA): white pill, icon on the LEFT ---------- */
+/* ---------- WhatsApp button (CTA): same hover as the About page ----------
+   Hover: lifts 2px and gets a soft green shadow. Keyboard focus: yellow outline. */
 function WhatsAppBtn() {
+  const [h, hp] = useHover();
+  const [focus, setFocus] = useState(false);
+
   return (
     <a
       href="https://wa.me/917305940914"
       target="_blank"
-      rel="noreferrer"
+      rel="noopener noreferrer"
+      {...hp}
+      onFocus={(e) => setFocus(e.currentTarget.matches(":focus-visible"))}
+      onBlur={() => setFocus(false)}
       style={{
         ...LINK,
         ...BX,
@@ -623,6 +650,11 @@ function WhatsAppBtn() {
         fontSize: 15.5,
         lineHeight: 1,
         whiteSpace: "nowrap",
+        transform: h ? "translateY(-2px)" : "translateY(0)",
+        boxShadow: h ? "0 10px 28px rgba(52,168,83,0.22)" : "0 0 0 rgba(52,168,83,0)",
+        transition: "transform .2s cubic-bezier(.4,0,.2,1), box-shadow .2s cubic-bezier(.4,0,.2,1)",
+        outline: focus ? `2px solid ${Y}` : "none",
+        outlineOffset: 4,
       }}
     >
       <svg width="20" height="20" viewBox="0 0 24 24" fill="#34A853" aria-hidden="true" style={{ display: "block", flex: "none" }}>
@@ -633,7 +665,8 @@ function WhatsAppBtn() {
   );
 }
 
-/* ---------- FAQ "Contact Us" link (circle rotates + fades like the About button) ---------- */
+/* ---------- FAQ "Contact Us" link (circle rotates + fades like the About button) ----------
+   Default: diagonal arrow. Hover: the circle turns white and the arrow rotates to point right-down. */
 function FaqContactLink() {
   const [h, hp] = useHover();
   return (
@@ -656,7 +689,7 @@ function FaqContactLink() {
           willChange: "transform",
         }}
       >
-        <Chevron size={16} />
+        <ArrowUpRight size={20} />
       </span>
     </a>
   );

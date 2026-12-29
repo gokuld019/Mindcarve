@@ -1,6 +1,8 @@
 "use client";
 
+import { useState } from "react";
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 
 /* "Creative Works" -> "creative-works", "SEO" -> "seo" */
 const slugify = (text = "") =>
@@ -11,8 +13,22 @@ const slugify = (text = "") =>
     .replace(/[^a-z0-9]+/g, "-")
     .replace(/^-+|-+$/g, "");
 
-/* Use service.slug if your data has one, otherwise build it from the title */
-const getSlug = (service) => service.slug || slugify(service.title);
+/* Service title -> URL slug. To change a URL, edit the value on the right.
+   It must match the key in src/data/servicesData.js (and SERVICE_SLUGS). */
+const SLUGS = {
+  branding: "branding-agency-chennai",
+  marketing: "marketing-agency-chennai",
+  seo: "seo-agency-chennai",
+  "creative-works": "creative-agency-chennai",
+  development: "web-development-chennai",
+  advertising: "advertising-agency-chennai",
+};
+
+const getSlug = (service) =>
+  SLUGS[slugify(service.title)] || service.slug || slugify(service.title);
+
+/* Remembers the clicked service while you move between pages (resets on refresh) */
+let lastClickedId = null;
 
 export default function WhatWeDo({
   services,
@@ -21,6 +37,21 @@ export default function WhatWeDo({
   onHoverEnd,
   onSelectService, // optional: still called on click, if you pass it
 }) {
+  const pathname = usePathname();
+  const [clickedId, setClickedId] = useState(() => lastClickedId);
+
+  /* Priority: the service page you are on -> the one you clicked -> the parent's value */
+  const pageService = services.find((s) =>
+    pathname?.split("/").includes(getSlug(s))
+  );
+  const currentId = pageService?.id ?? clickedId ?? activeServiceId;
+
+  const handleClick = (id) => {
+    lastClickedId = id;
+    setClickedId(id);
+    onSelectService?.(id);
+  };
+
   return (
     <aside className="pl-[clamp(10px,3.6vw,64px)] max-[1100px]:col-span-full max-[1100px]:mt-6 max-[1100px]:max-w-[640px] max-[1100px]:pl-0 sm:max-[1100px]:mt-8">
       <h2 className="flex items-center gap-3 border-b-[1.5px] border-[#555] pb-4 text-[clamp(20px,1.5vw,26px)] font-medium text-[#FEED01] sm:gap-[18px] sm:pb-[22px]">
@@ -40,7 +71,7 @@ export default function WhatWeDo({
 
       <ol id="wwd" className="m-0 mt-2 list-none p-0 sm:mt-4">
         {services.map((service) => {
-          const active = activeServiceId === service.id;
+          const active = currentId === service.id;
           return (
             <li
               key={service.id}
@@ -50,7 +81,7 @@ export default function WhatWeDo({
             >
               <Link
                 href={`/Services/${getSlug(service)}`}
-                onClick={() => onSelectService?.(service.id)}
+                onClick={() => handleClick(service.id)}
                 aria-current={active ? "true" : undefined}
                 className={`group flex min-h-[48px] items-center gap-3 py-2.5 pr-2 text-[clamp(17px,4.4vw,19px)] font-light no-underline transition-colors duration-[250ms] hover:text-[#FEED01] focus-visible:text-[#FEED01] focus-visible:outline-none sm:gap-4 sm:py-[11px] sm:pr-3 min-[1101px]:text-[clamp(18px,1.36vw,23.5px)] ${
                   active ? "text-[#FEED01]" : "text-white"

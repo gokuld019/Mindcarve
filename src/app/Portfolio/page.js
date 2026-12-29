@@ -129,7 +129,7 @@ export default function PortfolioPage() {
               <p className="col-span-full py-[60px] text-center text-[clamp(16px,1.2vw,20px)] text-[#A3A3A3]">No projects yet.</p>
             )}
             {visible.map((p) => (
-              <article key={p.id} className="group min-w-0">
+              <article key={p.id} className="group min-w-0 [container-type:inline-size]">
                 <Link
                   href={`/Portfolio/${p.id}`}
                   aria-label={`View ${p.title}`}
@@ -166,7 +166,14 @@ export default function PortfolioPage() {
                     {p.title}
                   </Link>
                 </h2>
-                <p className="mb-5 text-[clamp(15px,14px_+_.25vw,18px)] leading-[1.65] text-[#A3A3A3] [text-wrap:pretty] sm:mb-6">{p.text}</p>
+
+                {/* Description: one line from 1024px up. The font size follows the card width (cqw). */}
+                <p
+                  title={p.text}
+                  className="mb-5 text-[clamp(15px,14px_+_.25vw,18px)] leading-[1.65] text-[#A3A3A3] [text-wrap:pretty] sm:mb-6 lg:overflow-hidden lg:text-ellipsis lg:whitespace-nowrap lg:text-[length:clamp(10px,3.6cqw,18px)]"
+                >
+                  {p.text}
+                </p>
 
                 {/* Explore Our Work: yellow + circle and an outlined pill, with a gap between them.
                     Named group (group/btn) so it reacts to hovering the button itself,

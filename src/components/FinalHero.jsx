@@ -542,25 +542,26 @@ export default function FinalHero({ settled }) {
         </span>
       </h2>
 
-      {/* FIX: was <a href="#contact"> (went nowhere / 404). Now a Next.js Link to the real contact page. */}
+      {/* Bigger on laptop widths only (1024px - 1920px).
+          Hover: pill white -> yellow, + circle yellow -> white and rotates. */}
       <Link
         href="/Contactus"
         tabIndex={settled ? undefined : -1}
-        className="group mt-[clamp(36px,4.5vw,78px)] flex items-center gap-2"
+        className="group mt-[clamp(36px,4.5vw,78px)] flex items-center gap-2 min-[1024px]:max-[1921px]:gap-2.5"
       >
-        <span className="grid h-[clamp(44px,3vw,52px)] w-[clamp(44px,3vw,52px)] place-items-center rounded-full bg-[#FEED01] transition-transform duration-300 group-hover:rotate-90">
+        <span className="grid h-[clamp(44px,3vw,52px)] w-[clamp(44px,3vw,52px)] place-items-center rounded-full bg-[#FEED01] transition-[transform,rotate,background-color] duration-300 group-hover:rotate-90 group-hover:bg-white min-[1024px]:max-[1921px]:h-[64px] min-[1024px]:max-[1921px]:w-[64px]">
           <svg
             viewBox="0 0 22 22"
             fill="none"
             stroke="#000"
             strokeWidth="1.6"
             aria-hidden="true"
-            className="h-[22px] w-[22px]"
+            className="h-[22px] w-[22px] min-[1024px]:max-[1921px]:h-[26px] min-[1024px]:max-[1921px]:w-[26px]"
           >
             <path d="M11 3v16M3 11h16" />
           </svg>
         </span>
-        <span className="flex h-[clamp(34px,2.4vw,42px)] items-center rounded-full bg-white px-5 text-[clamp(14px,1vw,17px)] font-medium text-black transition-colors duration-[250ms] group-hover:bg-[#FEED01]">
+        <span className="flex h-[clamp(34px,2.4vw,42px)] items-center rounded-full bg-white px-5 text-[clamp(14px,1vw,17px)] font-medium text-black transition-colors duration-300 group-hover:bg-[#FEED01] min-[1024px]:max-[1921px]:h-[54px] min-[1024px]:max-[1921px]:px-7 min-[1024px]:max-[1921px]:text-[20px]">
           Start your Project
         </span>
       </Link>
