@@ -3,7 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import { CLIENTS } from "@/data/landingData";
 
-const PER_PAGE = 5; // logos visible at once
+const PER_PAGE = 5; // logos visible at once (640px and up)
+const PER_PAGE_MOBILE = 3; // logos visible at once on phones
+const MOBILE_QUERY = "(max-width: 639px)"; // below Tailwind's "sm" breakpoint
 const DWELL_MS = 4500; // how long each set stays on screen
 const EXIT_MS = 720; // must be >= exit animation (450ms + 4 x 60ms stagger)
 
@@ -51,12 +53,14 @@ const css = `
 
 export default function TrustedClients() {
   const total = CLIENTS.length;
-  const pages = Math.max(1, Math.ceil(total / PER_PAGE));
 
+  const [perPage, setPerPage] = useState(PER_PAGE);
   const [page, setPage] = useState(0);
   const [phase, setPhase] = useState("in"); // "in" | "out"
   const [paused, setPaused] = useState(false);
   const swapTimer = useRef(null);
+
+  const pages = Math.max(1, Math.ceil(total / perPage));
 
   // Preload every logo so sets never pop in late.
   useEffect(() => {
@@ -65,6 +69,20 @@ export default function TrustedClients() {
       img.src = c.src;
     });
     return () => clearTimeout(swapTimer.current);
+  }, []);
+
+  // 3 logos on phones, 5 on everything else. Restarts from the first set on change.
+  useEffect(() => {
+    const mq = window.matchMedia(MOBILE_QUERY);
+    const update = () => {
+      clearTimeout(swapTimer.current);
+      setPerPage(mq.matches ? PER_PAGE_MOBILE : PER_PAGE);
+      setPage(0);
+      setPhase("in");
+    };
+    update();
+    mq.addEventListener("change", update);
+    return () => mq.removeEventListener("change", update);
   }, []);
 
   // Fade the current set out, then swap in the next one.
@@ -84,9 +102,9 @@ export default function TrustedClients() {
     return () => clearTimeout(t);
   }, [page, phase, paused, pages]);
 
-  // The last set is topped up from the start of the list so it always shows 5.
-  const visible = Array.from({ length: Math.min(PER_PAGE, total) }, (_, i) => {
-    return CLIENTS[(page * PER_PAGE + i) % total];
+  // The last set is topped up from the start of the list so it is always full.
+  const visible = Array.from({ length: Math.min(perPage, total) }, (_, i) => {
+    return CLIENTS[(page * perPage + i) % total];
   });
 
   return (
@@ -137,7 +155,7 @@ export default function TrustedClients() {
         <span aria-hidden="true" className="tc-line-h" />
       </h4>
 
-      {/* Phones: 3 + 2 centered. From 640px: one row of 5 with fading dividers. */}
+      {/* Phones: one row of 3. From 640px: one row of 5 with fading dividers. */}
       <ul className="m-0 mx-auto flex max-w-[1200px] list-none flex-wrap justify-center gap-y-2 p-0 px-[clamp(16px,4.6vw,80px)] sm:gap-y-0">
         {visible.map((client, i) => (
           <li

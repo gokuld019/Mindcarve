@@ -339,8 +339,10 @@ export default function Footer() {
           </div>
         </div>
 
-        {/* Copyright bar */}
-        <div className="font-jakarta mt-[clamp(40px,5.5vw,84px)] flex flex-col items-center gap-3 border-t border-[#696969]/70 py-6 text-center text-[13px] text-white/90 sm:flex-row sm:flex-wrap sm:justify-between sm:gap-4 sm:py-7 sm:text-left sm:text-[14px] xl:text-[14.7px]">
+        {/* Copyright bar.
+            Phones (max-sm:flex-col-reverse): Terms | Privacy on top, copyright below.
+            640px and up: copyright left, links right. */}
+        <div className="font-jakarta mt-[clamp(40px,5.5vw,84px)] flex flex-col items-center gap-3 border-t border-[#696969]/70 py-6 text-center text-[13px] text-white/90 max-sm:flex-col-reverse sm:flex-row sm:flex-wrap sm:justify-between sm:gap-4 sm:py-7 sm:text-left sm:text-[14px] xl:text-[14.7px]">
           <span>© Copyright 2026 Mind Carve. All Rights Reserved.</span>
 
           <div className="flex items-center gap-3.5 font-medium">

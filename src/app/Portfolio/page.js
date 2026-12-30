@@ -289,7 +289,7 @@ export default function PortfolioPage() {
       <section className="mx-auto max-w-[1760px] px-4 sm:px-6 md:px-10 lg:px-12 min-[1440px]:px-16 min-[1700px]:px-20">
         <div className="mt-16 border-t border-[#272726] py-6 sm:mt-20 lg:mt-[100px] lg:py-[clamp(24px,3.2vw,60px)]">
           {/* Panel with the background image */}
-          <div className="relative flex min-h-[clamp(460px,42vw,720px)] items-center justify-center overflow-hidden rounded-[clamp(24px,3vw,48px)] bg-black px-5 py-[clamp(56px,6vw,100px)] sm:px-6">
+          <div className="relative flex min-h-[clamp(460px,42vw,720px)] items-center justify-center overflow-hidden rounded-[clamp(24px,3vw,48px)] bg-black px-3 py-[clamp(56px,6vw,100px)] sm:px-6">
             <Image
               src="/cta-bg.png"
               alt=""
@@ -314,8 +314,31 @@ export default function PortfolioPage() {
                 Have an idea in mind? Let&apos;s turn it into creative designs, meaningful brand experiences and work that makes your business stand out.
               </p>
 
-              {/* Action buttons: same design + transitions as the About page */}
-              <div className="mt-8 flex w-full flex-col items-center gap-3 sm:mt-10 sm:w-auto sm:flex-row sm:justify-center sm:gap-4 xl:mt-12">
+              {/* MOBILE ONLY (< 640px): yellow pill + dark WhatsApp pill, side by side */}
+              <div className="mt-8 flex w-full flex-wrap items-center justify-center gap-2 sm:hidden">
+                <Link
+                  href="/Contactus"
+                  className={`inline-flex h-[52px] items-center justify-center whitespace-nowrap rounded-full border border-[#FEED01] bg-[#FEED01] px-[clamp(18px,5.3vw,30px)] text-[13px] font-semibold leading-none text-black no-underline shadow-[0_8px_30px_rgba(254,237,1,0.28)] ${FOCUS}`}
+                >
+                  Contact Us
+                </Link>
+
+                <a
+                  href="https://wa.me/917305940914"
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className={`inline-flex h-[52px] items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[#3A3A3A] bg-[#141414] px-[clamp(18px,5.3vw,30px)] text-[13px] font-bold leading-none text-white no-underline ${FOCUS}`}
+                >
+                  <svg viewBox="0 0 24 24" fill="none" stroke="#34A853" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="h-[18px] w-[18px] shrink-0">
+                    <path d="M3 21l1.65-3.8a9 9 0 113.4 2.9L3 21" />
+                    <path d="M9 10a.5.5 0 001 0V9a.5.5 0 00-1 0v1a5 5 0 005 5h1a.5.5 0 000-1h-1a.5.5 0 000 1" />
+                  </svg>
+                  <span>WhatsApp Us</span>
+                </a>
+              </div>
+
+              {/* TABLET + DESKTOP: same design + transitions as the About page */}
+              <div className="hidden sm:mt-10 sm:flex sm:w-auto sm:flex-row sm:items-center sm:justify-center sm:gap-4 xl:mt-12">
                 <Link
                   href="/Contactus"
                   className={`group inline-flex w-full max-w-[340px] items-center justify-center gap-2 no-underline sm:w-auto sm:max-w-none ${FOCUS}`}

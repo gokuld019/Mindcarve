@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useState } from "react";
+import { useRouter } from "next/navigation";
 import { SERVICES } from "@/data/landingData";
 import ServiceCard from "@/components/ServiceCard";
 import ServicesIntro from "@/components/ServicesIntro";
@@ -8,6 +9,19 @@ import WhatWeDo from "@/components/WhatWeDo";
 
 const ROW1_SERVICES = SERVICES.filter((service) => service.row === 1);
 const ROW2_SERVICES = SERVICES.filter((service) => service.row === 2);
+
+/* Page link for each service (key = service id in landingData) */
+const SERVICE_LINKS = {
+  "Branding": "/Services/branding-agency-chennai/",
+  "Marketing": "/Services/marketing-agency-chennai/",
+  "SEO": "/Services/seo-agency-chennai/",
+  "Creative Works": "/Services/creative-agency-chennai/",
+  "Development": "/Services/web-development-chennai/",
+  "Advertising": "/Services/advertising-agency-chennai/",
+};
+
+/* Same breakpoint as the 2-column phone layout below */
+const PHONE_QUERY = "(max-width: 720px)";
 
 export default function ServicesSection({
   fxEnabled,
@@ -18,6 +32,7 @@ export default function ServicesSection({
   onRegisterCard,
   onRegisterSlot,
 }) {
+  const router = useRouter();
   const [hoveredServiceId, setHoveredServiceId] = useState(null);
 
   const handleHoverEnd = useCallback(() => setHoveredServiceId(null), []);
@@ -35,17 +50,32 @@ export default function ServicesSection({
     [cardRefs]
   );
 
+  /* Phones only: tapping a card opens its page. Larger screens do nothing here. */
+  const handleCardTap = useCallback(
+    (id) => {
+      const href = SERVICE_LINKS[id];
+      if (href && window.matchMedia(PHONE_QUERY).matches) router.push(href);
+    },
+    [router]
+  );
+
+  /* The wrapper uses `contents`, so it adds no box and the grid layout is unchanged */
   const renderCard = (service) => (
-    <ServiceCard
+    <div
       key={service.id}
-      service={service}
-      fxEnabled={fxEnabled}
-      isLanded={Boolean(landedMap[service.id])}
-      isFlashing={Boolean(flashingMap[service.id])}
-      isHighlighted={hoveredServiceId === service.id}
-      onRegisterCard={onRegisterCard}
-      onRegisterSlot={onRegisterSlot}
-    />
+      className="contents max-[720px]:cursor-pointer"
+      onClick={() => handleCardTap(service.id)}
+    >
+      <ServiceCard
+        service={service}
+        fxEnabled={fxEnabled}
+        isLanded={Boolean(landedMap[service.id])}
+        isFlashing={Boolean(flashingMap[service.id])}
+        isHighlighted={hoveredServiceId === service.id}
+        onRegisterCard={onRegisterCard}
+        onRegisterSlot={onRegisterSlot}
+      />
+    </div>
   );
 
   return (

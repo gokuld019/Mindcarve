@@ -224,7 +224,7 @@ export default function CareersPage() {
       className={`${outfit.variable} ${rethink.variable} ${jakarta.variable} ${grotesk.variable} overflow-x-hidden bg-black font-[family-name:var(--f-outfit)] text-white antialiased [-webkit-text-size-adjust:100%]`}
     >
       {/* BANNER (grid lines background) */}
-      <section className="relative pb-[clamp(56px,7vw,134px)] pt-[clamp(128px,11vw,163px)]">
+      <section className="relative pb-[clamp(56px,7vw,134px)] pt-[clamp(128px,11vw,163px)] max-sm:pb-8 max-sm:pt-[104px]">
         <div
           aria-hidden="true"
           style={GRID_BG}
@@ -235,13 +235,33 @@ export default function CareersPage() {
           <span className="inline-flex items-center gap-[10px] rounded-full bg-white/[.04] px-4 py-[5px] text-[clamp(12px,11px_+_.3vw,16px)] font-semibold uppercase leading-[1.5] tracking-[.08em] outline outline-1 -outline-offset-1 outline-white/10 backdrop-blur">
             <i className="h-2 w-2 rounded-full bg-[#FFE600]" />Careers
           </span>
-          <h1 className={`${RT} mt-5 max-w-[900px] text-[clamp(2.1rem,1.2rem_+_3.4vw,4.4rem)] font-normal leading-[1.12] tracking-[-0.02em] [text-wrap:balance] sm:mt-6`}>
+          <h1 className={`${RT} mt-5 max-w-[900px] text-[clamp(2.1rem,1.2rem_+_3.4vw,4.4rem)] font-normal leading-[1.12] tracking-[-0.02em] [text-wrap:balance] sm:mt-6 max-sm:mt-4`}>
             Build Your Career Create <b className={`font-bold ${Y}`}>Something Amazing!</b>
           </h1>
-          <p className="mb-8 mt-5 max-w-[830px] text-[clamp(16px,14px_+_.6vw,22px)] leading-[1.65] text-[#B3B3B3] [text-wrap:pretty] sm:mt-6">
+          <p className="mb-8 mt-5 max-w-[830px] text-[clamp(16px,14px_+_.6vw,22px)] leading-[1.65] text-[#B3B3B3] [text-wrap:pretty] sm:mt-6 max-sm:mb-5 max-sm:mt-3">
             Bring your ideas to life at Mind Carve, where creative minds think beyond the obvious. Explore possibilities and create impactful brands, campaigns and experiences.
           </p>
-          <div className="flex flex-wrap items-center gap-x-6 gap-y-4">
+          {/* MOBILE ONLY (< 640px): compact side-by-side buttons, wraps on very narrow screens */}
+          <div className="flex flex-wrap items-center justify-center gap-2 sm:hidden">
+            <a
+              href="#apply"
+              className={`inline-flex h-[46px] items-center justify-center whitespace-nowrap rounded-full bg-[#FEED01] px-4 text-[13px] font-semibold leading-none text-black no-underline shadow-[0_8px_26px_rgba(254,237,1,0.28)] transition-transform duration-200 active:scale-95 ${FOCUS}`}
+            >
+              Join Our Team
+            </a>
+            <a
+              href="#roles"
+              className={`inline-flex h-[46px] items-center justify-center gap-2 whitespace-nowrap rounded-full border border-white/15 bg-white/[.06] pl-4 pr-[6px] text-[13px] font-semibold leading-none text-white no-underline backdrop-blur-md transition-transform duration-200 active:scale-95 ${FOCUS}`}
+            >
+              Explore Culture &amp; Roles
+              <span className="grid h-8 w-8 shrink-0 place-items-center rounded-full bg-white/10">
+                <Chevron className="h-4 w-4 text-[#FEED01]" />
+              </span>
+            </a>
+          </div>
+
+          {/* TABLET + DESKTOP: original buttons */}
+          <div className="hidden flex-wrap items-center gap-x-6 gap-y-4 sm:flex">
             <PlusButton href="#apply">Join Our Team</PlusButton>
             {/* Explore button with yellow down arrow */}
             <a href="#roles" className={`${BTN} h-[52px] w-full border-[#242634] bg-[#111217] px-[34px] font-semibold text-[#D1D5DB] hover:border-[#FEED01] hover:text-white sm:h-[56px] sm:w-auto`}>
@@ -258,7 +278,7 @@ export default function CareersPage() {
           {/* Browser-style showcase.
               From 1024px every size is in cqw (% of the window width), so it keeps the
               design proportions on any screen. Below 1024px the cards stack under the photo. */}
-          <div className="relative mt-12 sm:mt-14 lg:mt-[60px] before:absolute before:-inset-2 before:rounded-[37px] before:bg-[#FEED01]/10 before:blur-[37px] before:content-['']">
+          <div className="relative mt-12 sm:mt-14 lg:mt-[60px] max-sm:mt-2 before:absolute before:-inset-2 before:rounded-[37px] before:bg-[#FEED01]/10 before:blur-[37px] before:content-['']">
             <div className="relative overflow-hidden rounded-[clamp(20px,2.1vw,35px)] bg-[#121218] shadow-[0_38px_77px_-18px_rgba(0,0,0,.25)] outline outline-1 -outline-offset-1 outline-[#1F1F27] [container-type:inline-size]">
               {/* title bar */}
               <div className="flex flex-col items-start gap-2 bg-[#121218] px-4 py-3 text-[13px] text-white sm:flex-row sm:items-center sm:justify-between sm:px-6 sm:py-4 lg:h-[4.97cqw] lg:py-0 lg:pl-[2.36cqw] lg:pr-[2.4cqw] lg:text-[1.11cqw]">
@@ -303,13 +323,13 @@ export default function CareersPage() {
         </div>
       </section>
 
-      <div className={`${WRAP} mt-12 sm:mt-14`}><hr className={DIVIDER} /></div>
+      <div className={`${WRAP} mt-12 sm:mt-14 max-sm:mt-7`}><hr className={DIVIDER} /></div>
 
       {/* CULTURE + STATS */}
-      <section className="py-12 sm:py-14" id="roles">
+      <section className="py-12 max-sm:py-7 sm:py-14" id="roles">
         <div className={WRAP}>
           <h2
-            className={`${RT} mx-auto mb-10 mt-8 max-w-[946px] text-center text-[clamp(1.75rem,1.1rem_+_2.4vw,3.75rem)] font-bold leading-[1.2] tracking-[-0.01em] [text-wrap:balance] sm:mb-12 sm:mt-10 lg:mb-14 lg:max-w-[70%]`}
+            className={`${RT} mx-auto mb-10 mt-8 max-w-[946px] max-sm:mb-6 max-sm:mt-0 text-center text-[clamp(1.75rem,1.1rem_+_2.4vw,3.75rem)] font-bold leading-[1.2] tracking-[-0.01em] [text-wrap:balance] sm:mb-12 sm:mt-10 lg:mb-14 lg:max-w-[70%]`}
           >
             <span className={Y}>Great ideas</span> <span className="font-normal text-white">begin with minds that think</span>{" "}
             <span className={Y}>differently and create</span> <span className="font-normal text-white">what matters.</span>
@@ -330,17 +350,17 @@ export default function CareersPage() {
               </div>
             </div>
 
-            {/* stats: 1 col phone, 2 col tablet+ */}
-            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 lg:gap-[clamp(14px,1.8vw,31px)]">
+            {/* stats: 2 x 2 on all screens (centred cards on phones) */}
+            <div className="grid grid-cols-2 gap-3 sm:gap-5 lg:gap-[clamp(14px,1.8vw,31px)]">
               {STATS.map((s) => (
                 <div
                   key={s.label}
-                  className="rounded-[clamp(16px,1.4vw,21px)] bg-[#0E0F14] p-5 outline outline-1 -outline-offset-1 outline-[#1F1F27] transition-colors duration-300 hover:outline-[#FEED01]/40 sm:p-6 lg:p-[clamp(20px,2.2vw,41px)]"
+                  className="rounded-[clamp(16px,1.4vw,21px)] bg-[#0E0F14] p-5 outline outline-1 -outline-offset-1 outline-[#1F1F27] transition-colors duration-300 hover:outline-[#FEED01]/40 sm:p-6 lg:p-[clamp(20px,2.2vw,41px)] max-sm:min-w-0 max-sm:rounded-[14px] max-sm:px-2 max-sm:py-5 max-sm:text-center"
                 >
                   <div className={`${GR} text-[clamp(44px,3.2vw_+_20px,77px)] font-bold leading-none`}>
                     {s.value}<span className={Y}>+</span>
                   </div>
-                  <h4 className="mb-[5px] mt-[10px] text-[clamp(15px,13px_+_.5vw,20px)] font-medium leading-[1.5] text-[#D1D5DB]">{s.label}</h4>
+                  <h4 className="mb-[5px] mt-[10px] text-[clamp(15px,13px_+_.5vw,20px)] font-medium leading-[1.5] text-[#D1D5DB] max-sm:mb-0 max-sm:text-[clamp(13px,3.9vw,15px)]">{s.label}</h4>
                   {s.text && <p className="text-[clamp(13px,12px_+_.15vw,14.5px)] leading-[1.55] text-[#9CA3AF]">{s.text}</p>}
                 </div>
               ))}
@@ -352,7 +372,7 @@ export default function CareersPage() {
       <div className={WRAP}><hr className={DIVIDER} /></div>
 
       {/* IMPACT BANNER */}
-      <section className="py-12 sm:py-14">
+      <section className="py-12 max-sm:py-7 sm:py-14">
         <div className={WRAP}>
           {/* background = same dark-to-grey gradient as before, image removed */}
           <div className="relative overflow-hidden rounded-[clamp(22px,2.4vw,31px)] shadow-[0_32px_64px_-15px_rgba(0,0,0,.25)] outline outline-1 -outline-offset-1 outline-[#1F1F27] [background:linear-gradient(90deg,#07070A,rgba(7,7,10,.9)_50%,rgba(7,7,10,0)),#4B4C53]">
@@ -385,7 +405,7 @@ export default function CareersPage() {
       {/* CAREERS + FORM */}
       <section id="apply" className="scroll-mt-20">
         <div className={WRAP}>
-          <div className="grid grid-cols-1 items-start gap-12 pb-14 pt-12 sm:pb-16 sm:pt-14 xl:grid-cols-[minmax(0,605px)_minmax(0,1fr)] xl:gap-[clamp(48px,5vw,81px)]">
+          <div className="grid grid-cols-1 items-start gap-12 pb-14 pt-12 sm:pb-16 sm:pt-14 max-sm:gap-9 max-sm:pb-9 max-sm:pt-8 xl:grid-cols-[minmax(0,605px)_minmax(0,1fr)] xl:gap-[clamp(48px,5vw,81px)]">
             <div className="min-w-0">
               <div className="text-[14px] font-semibold uppercase leading-[1.4] tracking-[.1em] text-[#FFE600] sm:text-[18px]">Careers At Our Company</div>
               <h2 className={`${RT} mt-3 text-[clamp(2rem,1.2rem_+_2.8vw,3.8rem)] font-medium leading-[1.1] tracking-[-0.02em] [text-wrap:balance]`}>
@@ -395,7 +415,7 @@ export default function CareersPage() {
                 Have a question or want to explore career opportunities with us? Drop us a message, we’d love to hear from you!
               </p>
 
-              <div className="mt-8 flex flex-col gap-3 sm:mt-10 sm:gap-5">
+              <div className="mt-8 flex flex-col gap-3 sm:mt-10 sm:gap-5 max-sm:mt-6">
                 {PERKS.map((p) => (
                   <div key={p.title} className={`flex gap-4 rounded-[18px] bg-[#101117] p-4 transition-colors duration-300 hover:outline-[#FEED01]/40 sm:gap-[21px] sm:rounded-[21px] sm:p-[26px] ${OUT13} outline-[rgba(31,31,39,.8)]`}>
                     <span className={`${ICO_YELLOW} h-14 w-14 rounded-[14px] sm:h-[62px] sm:w-[62px] sm:rounded-[15px] ${OUT13} outline-[#FFE600]/30`}>
@@ -407,7 +427,7 @@ export default function CareersPage() {
                     </div>
                   </div>
                 ))}
-                <div className={`mt-[310px] flex gap-4 rounded-[18px] bg-[#FFFDDD] p-5 text-black sm:gap-[21px] sm:rounded-[21px] sm:p-[31px] ${OUT13} outline-[#FFE600]/30`}>
+                <div className={`mt-[310px] max-sm:mt-0 flex gap-4 rounded-[18px] bg-[#FFFDDD] p-5 text-black sm:gap-[21px] sm:rounded-[21px] sm:p-[31px] ${OUT13} outline-[#FFE600]/30`}>
                   <span className={`${CIRCLE} h-[30px] w-[30px] bg-[#FFE600]`}><Icon name="plus" size={16} /></span>
                   <div className="min-w-0">
                     <h3 className="mb-[5px] text-[clamp(17px,16px_+_.4vw,20.6px)] font-semibold leading-[1.4]">Don&apos;t see the right role?</h3>

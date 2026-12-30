@@ -378,7 +378,6 @@ export const SERVICES_DATA = {
         ["Creative Advertising", "Every great campaign starts with an idea. We combine fresh thinking, striking visuals and compelling words with social media marketing in Chennai to create advertising that stays remembered."],
         ["Digital Marketing", "The online world is crowded. We help your brand stand out through meaningful content, search visibility, social media marketing and digital campaigns that connect with the right audience. Our approach to digital marketing Chennai brings strategy and creativity together."],
         ["Brand Communication", "Every word shapes how people see your brand. From a headline to a campaign, we create communication that reflects your personality and builds recognition wherever people find you."],
-        ["Integrated Marketing", "Print, digital, advertising, social media or creative campaigns, we bring every channel together to give your brand a consistent voice and a connected presence wherever it meets its audience."],
       ],
       [
         "Strategic Creative Integration",

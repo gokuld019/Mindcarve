@@ -665,6 +665,90 @@ function WhatsAppBtn() {
   );
 }
 
+/* ---------- MOBILE-ONLY CTA buttons (< 640px) ----------
+   Shared pill shape. Hover lifts 2px; keyboard focus shows a white/yellow outline. */
+function MobilePill({ href, children, base, hover, focusColor = Y, ...rest }) {
+  const [h, hp] = useHover();
+  const [focus, setFocus] = useState(false);
+  const ease = ".25s cubic-bezier(.4,0,.2,1)";
+
+  return (
+    <a
+      href={href}
+      {...rest}
+      {...hp}
+      onFocus={(e) => setFocus(e.currentTarget.matches(":focus-visible"))}
+      onBlur={() => setFocus(false)}
+      style={{
+        ...LINK,
+        ...BX,
+        display: "inline-flex",
+        alignItems: "center",
+        justifyContent: "center",
+        gap: 8,
+        height: 52,
+        padding: "0 clamp(18px, 5.3vw, 30px)",
+        borderRadius: 999,
+        fontSize: 13,
+        lineHeight: 1,
+        whiteSpace: "nowrap",
+        transform: h ? "translateY(-2px)" : "translateY(0)",
+        transition: `transform ${ease}, box-shadow ${ease}, background-color ${ease}, border-color ${ease}`,
+        outline: focus ? `2px solid ${focusColor}` : "none",
+        outlineOffset: 4,
+        ...base,
+        ...(h ? hover : null),
+      }}
+    >
+      {children}
+    </a>
+  );
+}
+
+/* Solid yellow pill with a soft yellow glow */
+function MobileStartBtn({ href, label }) {
+  return (
+    <MobilePill
+      href={href}
+      focusColor="#fff"
+      base={{
+        background: Y,
+        color: "#000",
+        border: `1px solid ${Y}`,
+        fontWeight: 600,
+        boxShadow: "0 8px 30px rgba(254,237,1,.28)",
+      }}
+      hover={{ boxShadow: "0 12px 38px rgba(254,237,1,.45)" }}
+    >
+      {label}
+    </MobilePill>
+  );
+}
+
+/* Dark pill with a thin grey border and green outline WhatsApp icon */
+function MobileWhatsAppBtn() {
+  return (
+    <MobilePill
+      href="https://wa.me/917305940914"
+      target="_blank"
+      rel="noopener noreferrer"
+      base={{
+        background: "#141414",
+        color: "#fff",
+        border: "1px solid #3A3A3A",
+        fontWeight: 700,
+      }}
+      hover={{ background: "#1C1C1C", border: "1px solid #5A5A5A" }}
+    >
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#34A853" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ display: "block", flex: "none" }}>
+        <path d="M3 21l1.65-3.8a9 9 0 113.4 2.9L3 21" />
+        <path d="M9 10a.5.5 0 001 0V9a.5.5 0 00-1 0v1a5 5 0 005 5h1a.5.5 0 000-1h-1a.5.5 0 000 1" />
+      </svg>
+      WhatsApp Us
+    </MobilePill>
+  );
+}
+
 /* ---------- FAQ "Contact Us" link (circle rotates + fades like the About button) ----------
    Default: diagonal arrow. Hover: the circle turns white and the arrow rotates to point right-down. */
 function FaqContactLink() {
@@ -1187,8 +1271,8 @@ export default function ServicePage({ data }) {
             minHeight: ctaMinH,
             paddingTop: fl(60, 120),
             paddingBottom: fl(60, 120),
-            paddingLeft: phone ? 20 : 40,
-            paddingRight: phone ? 20 : 40,
+            paddingLeft: phone ? 12 : 40,
+            paddingRight: phone ? 12 : 40,
             background: "#000",
             overflow: "hidden",
           }}
@@ -1320,17 +1404,25 @@ export default function ServicePage({ data }) {
             <div
               style={{
                 display: "flex",
-                flexDirection: phone ? "column" : "row",
                 alignItems: "center",
                 justifyContent: "center",
-                gap: phone ? 14 : 16,
+                gap: phone ? 8 : 16,
                 marginTop: fl(28, 46),
                 width: "100%",
                 flexWrap: "wrap",
               }}
             >
-              <CtaStartBtn href="/Contactus" label="Start your Free Project" />
-              <WhatsAppBtn />
+              {phone ? (
+                <>
+                  <MobileStartBtn href="/Contactus" label="Start your Project" />
+                  <MobileWhatsAppBtn />
+                </>
+              ) : (
+                <>
+                  <CtaStartBtn href="/Contactus" label="Start your Free Project" />
+                  <WhatsAppBtn />
+                </>
+              )}
             </div>
           </div>
         </div>
@@ -1412,7 +1504,16 @@ export default function ServicePage({ data }) {
                     lineHeight: 1.4,
                   }}
                 >
-                  <span style={{ minWidth: 0 }}>{f.q}</span>
+                  {/* number (01, 02 …) + question */}
+                  <span style={{ display: "flex", alignItems: "baseline", gap: 12, minWidth: 0 }}>
+                    <span
+                      aria-hidden="true"
+                      style={{ flex: "none", fontSize: "0.85em", fontWeight: 600, color: "#000", fontVariantNumeric: "tabular-nums" }}
+                    >
+                      {String(i + 1).padStart(2, "0")}
+                    </span>
+                    <span>{f.q}</span>
+                  </span>
                   <i
                     style={{
                       flex: "none",

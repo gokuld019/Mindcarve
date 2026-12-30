@@ -138,7 +138,7 @@ export default function FaqSection() {
                     <span className="flex min-w-0 items-baseline gap-3 text-[clamp(15px,4.2vw,17px)] font-medium leading-[1.45] text-black sm:text-[clamp(15px,2.1vw,17px)] lg:text-[clamp(15px,1.15vw,18px)]">
                       <span
                         aria-hidden="true"
-                        className="shrink-0 text-[0.85em] font-semibold tabular-nums text-black/40"
+                        className="shrink-0 text-[0.85em] font-semibold tabular-nums text-black"
                       >
                         {String(index + 1).padStart(2, "0")}
                       </span>

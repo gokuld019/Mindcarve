@@ -664,13 +664,14 @@ export default function Page() {
                 let&apos;s create work that gives people something worth noticing.
               </p>
 
-              {/* Action Buttons: stacked on phones, side by side from 640px */}
-              <div className="mt-8 flex w-full flex-col items-center gap-3 sm:mt-10 sm:w-auto sm:flex-row sm:justify-center sm:gap-4 xl:mt-12">
+              {/* Action Buttons: one line on every screen. "max-sm:" classes style phones only. */}
+              <div className="mt-8 flex w-full flex-col items-center gap-3 max-sm:max-w-[400px] max-sm:flex-row max-sm:gap-2 sm:mt-10 sm:w-auto sm:flex-row sm:justify-center sm:gap-4 xl:mt-12">
+                {/* Phones: solid yellow pill (+ circle hidden to save space) */}
                 <Link
                   href="/Contactus"
-                  className={`gap-2 group inline-flex w-full max-w-[340px] items-center justify-center gap-1 no-underline sm:w-auto sm:max-w-none ${FOCUS}`}
+                  className={`gap-2 group inline-flex w-full max-w-[340px] items-center justify-center gap-1 no-underline max-sm:h-[52px] max-sm:min-w-0 max-sm:max-w-none max-sm:flex-1 max-sm:rounded-full max-sm:bg-[#FEED01] max-sm:shadow-[0_10px_30px_rgba(254,237,1,0.18)] max-sm:transition-transform max-sm:active:scale-[0.98] sm:w-auto sm:max-w-none ${FOCUS}`}
                 >
-                  <span className="grid h-[48px] w-[48px] shrink-0 place-items-center rounded-full bg-[#FEED01] transition-transform duration-300 will-change-transform group-hover:rotate-90 xl:h-[50px] xl:w-[50px]">
+                  <span className="grid h-[48px] w-[48px] shrink-0 place-items-center rounded-full bg-[#FEED01] transition-transform duration-300 will-change-transform group-hover:rotate-90 max-sm:hidden xl:h-[50px] xl:w-[50px]">
                     <svg
                       viewBox="0 0 22 22"
                       fill="none"
@@ -682,22 +683,23 @@ export default function Page() {
                       <path d="M11 3v16M3 11h16" />
                     </svg>
                   </span>
-                  <span className="inline-flex h-[48px] flex-1 items-center justify-center whitespace-nowrap rounded-full border border-white bg-black px-6 text-[15px] font-medium text-white transition-colors duration-200 group-hover:bg-white group-hover:text-black sm:flex-none xl:h-[50px] xl:text-[16px]">
-                    Start your Free Project
+                  <span className="inline-flex h-[48px] flex-1 items-center justify-center whitespace-nowrap rounded-full border border-white bg-black px-6 text-[15px] font-medium text-white transition-colors duration-200 group-hover:bg-white group-hover:text-black max-sm:h-full max-sm:border-0 max-sm:bg-transparent max-sm:px-1 max-sm:text-[13px] max-sm:font-semibold max-sm:text-black max-sm:group-hover:bg-transparent max-[359px]:text-[11px] sm:flex-none xl:h-[50px] xl:text-[16px]">
+                    Start your Project
                   </span>
                 </Link>
 
+                {/* Phones: frosted glass pill with a green WhatsApp icon */}
                 <a
                   href="https://wa.me/917305940914"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className={`inline-flex h-[52px] w-full max-w-[340px] items-center justify-center gap-2.5 whitespace-nowrap rounded-full bg-white px-[30px] text-[15px] font-semibold text-[#34A853] no-underline transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(52,168,83,0.22)] sm:w-auto sm:max-w-none xl:h-[54px] xl:text-[15.5px] ${FOCUS}`}
+                  className={`inline-flex h-[52px] w-full max-w-[340px] items-center justify-center gap-2.5 whitespace-nowrap rounded-full bg-white px-[30px] text-[15px] font-semibold text-[#34A853] no-underline transition-[transform,box-shadow] duration-200 hover:-translate-y-0.5 hover:shadow-[0_10px_28px_rgba(52,168,83,0.22)] max-sm:min-w-0 max-sm:max-w-none max-sm:flex-1 max-sm:gap-1.5 max-sm:border max-sm:border-white/20 max-sm:bg-white/[.08] max-sm:px-1 max-sm:text-[13px] max-sm:text-white max-sm:backdrop-blur-md max-sm:active:scale-[0.98] max-[359px]:text-[11px] sm:w-auto sm:max-w-none xl:h-[54px] xl:text-[15.5px] ${FOCUS}`}
                 >
                   <svg
                     viewBox="0 0 24 24"
                     fill="#34A853"
                     aria-hidden="true"
-                    className="h-5 w-5"
+                    className="h-5 w-5 shrink-0 max-sm:h-4 max-sm:w-4"
                   >
                     <path d="M20.52 3.48A11.86 11.86 0 0012.06 0C5.49 0 .14 5.35.14 11.92c0 2.1.55 4.15 1.59 5.96L0 24l6.29-1.65a11.88 11.88 0 005.77 1.47h.01c6.57 0 11.92-5.35 11.92-11.92a11.86 11.86 0 00-3.47-8.42zm-8.46 18.33h-.01a9.89 9.89 0 01-5.04-1.38l-.36-.21-3.73.98 1-3.64-.24-.37a9.85 9.85 0 01-1.52-5.27c0-5.45 4.44-9.89 9.9-9.89 2.64 0 5.13 1.03 7 2.9a9.83 9.83 0 012.89 7c0 5.45-4.44 9.88-9.89 9.88zm5.42-7.41c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.07-.3-.15-1.26-.46-2.4-1.48-.89-.79-1.49-1.77-1.66-2.07-.17-.3-.02-.46.13-.61.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.67-1.61-.92-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.08.15.2 2.1 3.2 5.08 4.49.71.31 1.26.49 1.69.63.71.23 1.36.2 1.87.12.57-.09 1.76-.72 2.01-1.41.25-.7.25-1.29.17-1.41-.07-.12-.27-.2-.57-.35z" />
                   </svg>
@@ -785,7 +787,7 @@ export default function Page() {
                       className={`flex min-h-[64px] w-full cursor-pointer items-center justify-between gap-4 border-0 bg-transparent px-4 py-4 text-left sm:gap-5 sm:px-6 sm:py-5 lg:px-[clamp(20px,2.4vw,42px)] lg:py-[clamp(18px,1.9vw,30px)] ${FOCUS} focus-visible:-outline-offset-4`}
                     >
                       <span className="flex min-w-0 items-baseline gap-3 text-[clamp(15px,4.2vw,17px)] font-medium leading-[1.45] sm:text-[clamp(15px,2.1vw,18px)] lg:text-[clamp(15px,1.3vw,21px)]">
-                        <span aria-hidden="true" className="shrink-0 text-[0.85em] font-semibold tabular-nums text-black/40">
+                        <span aria-hidden="true" className="shrink-0 text-[0.85em] font-semibold tabular-nums text-black">
                           {String(i + 1).padStart(2, '0')}
                         </span>
                         <span>{q}</span>

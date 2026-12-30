@@ -111,6 +111,20 @@ function InfoIcon({ type }) {
   );
 }
 
+/* Dropdown with our own arrow, so every select lines up the same way in every browser */
+function Select({ children, ...props }) {
+  return (
+    <div className="relative">
+      <select {...props} className={`${INPUT} h-[56px] cursor-pointer appearance-none truncate !py-0 !pr-12 sm:h-[60px] sm:!pr-14`}>
+        {children}
+      </select>
+      <svg viewBox="0 0 24 24" fill="none" stroke="#000" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="pointer-events-none absolute right-4 top-1/2 h-5 w-5 -translate-y-1/2 sm:right-5">
+        <path d="M6 9l6 6 6-6" />
+      </svg>
+    </div>
+  );
+}
+
 function Img({ src, alt = "", className = "" }) {
   return (
     // eslint-disable-next-line @next/next/no-img-element
@@ -173,7 +187,6 @@ export default function PortfolioDetail({ id }) {
   // Athma / Chettinad / ICP / Staar Homes / Madura Inners / Kundapuram use the images from /public; every other project keeps its own gallery from portfolioData
   const gallery = getLocalGallery(project) || (Array.isArray(detail.gallery) ? detail.gallery : []);
   const [first, ...rest] = project.title.split(" ");
-  const isAthma = /athma/i.test(`${project.id} ${project.title}`);
 
   const idx = PROJECTS.findIndex((p) => p.id === project.id);
   const nextProjects = PROJECTS.length > 1
@@ -330,7 +343,7 @@ export default function PortfolioDetail({ id }) {
 
       {/* WHAT NEXT */}
       {nextProjects.length > 0 && (
-        <section className="pt-[clamp(72px,9vw,150px)]">
+        <section className="pt-[clamp(32px,3vw,48px)]">
           <div className={WRAP_LOGO}>
             <div className="border-t border-[#272726] pt-10 sm:pt-12">
               <div className="flex items-center gap-2 text-[14px] font-semibold uppercase tracking-[.06em] text-[#A1A1AA] sm:text-[18px]">
@@ -367,7 +380,7 @@ export default function PortfolioDetail({ id }) {
       )}
 
       {/* CONTACT */}
-      <section id="contact" className="scroll-mt-24 pt-[clamp(72px,9vw,150px)]">
+      <section id="contact" className="scroll-mt-24 pt-[clamp(40px,4vw,70px)]">
         <div className={WRAP_LOGO}>
           <div className="border-t border-[#272726] pt-12 sm:pt-16 lg:pt-20" />
           <div className="grid grid-cols-1 items-start gap-10 sm:gap-12 xl:grid-cols-[minmax(0,548px)_minmax(0,1fr)] xl:gap-[clamp(32px,5vw,84px)]">
@@ -457,16 +470,16 @@ export default function PortfolioDetail({ id }) {
                   </div>
                   <div>
                     <label className={FLABEL} htmlFor="heard">How Did you hear About Us</label>
-                    <select id="heard" value={form.heard} onChange={set("heard")} className={INPUT}>
+                    <Select id="heard" value={form.heard} onChange={set("heard")}>
                       {HEARD_FROM.map((h) => <option key={h}>{h}</option>)}
-                    </select>
+                    </Select>
                   </div>
                   <div className="sm:col-span-2">
                     <label className={FLABEL} htmlFor="service">Select Services <span className="text-[#ED2224]">*</span></label>
-                    <select id="service" required value={form.service} onChange={set("service")} className={INPUT}>
+                    <Select id="service" required value={form.service} onChange={set("service")}>
                       <option value="" disabled>Select a service you need...</option>
                       {SERVICES.map((s) => <option key={s}>{s}</option>)}
-                    </select>
+                    </Select>
                   </div>
                   <div className="sm:col-span-2">
                     <label className={FLABEL} htmlFor="message">Your Query / Project Scope</label>
@@ -505,7 +518,7 @@ export default function PortfolioDetail({ id }) {
       <section className="pt-[clamp(56px,6vw,100px)] text-center">
         <div className={WRAP_LOGO}>
           <div className="border-t border-[#272726] pb-[clamp(24px,3.2vw,60px)] pt-[clamp(24px,3.2vw,60px)]">
-            <div className="relative isolate flex min-h-[clamp(420px,110vw,520px)] items-center justify-center overflow-hidden rounded-[clamp(20px,2.4vw,40px)] bg-black px-5 py-[clamp(48px,6vw,100px)] outline outline-1 -outline-offset-1 outline-white/[.08] sm:min-h-[clamp(440px,56vw,540px)] sm:px-8 lg:min-h-[clamp(460px,42vw,640px)] 2xl:min-h-[clamp(560px,38vw,720px)]">
+            <div className="relative isolate flex min-h-[clamp(420px,110vw,520px)] items-center justify-center overflow-hidden rounded-[clamp(20px,2.4vw,40px)] bg-black px-3 py-[clamp(48px,6vw,100px)] outline outline-1 -outline-offset-1 outline-white/[.08] sm:min-h-[clamp(440px,56vw,540px)] sm:px-8 lg:min-h-[clamp(460px,42vw,640px)] 2xl:min-h-[clamp(560px,38vw,720px)]">
               <Image
                 src="/cta-bg.png"
                 alt=""
@@ -532,8 +545,31 @@ export default function PortfolioDetail({ id }) {
                 <p className="mx-auto mb-8 mt-5 max-w-[658px] text-[clamp(16px,14px_+_.4vw,20px)] leading-[1.7] text-[#989898] [text-wrap:pretty] sm:mb-10 sm:mt-7">
                   From the way your brand speaks to the way people experience it, let&apos;s create work that gives people something worth noticing.
                 </p>
-                {/* Buttons: same design + transitions as the About page. Stacked on phones, side by side from 640px */}
-                <div className="flex w-full flex-col items-center gap-3 sm:w-auto sm:flex-row sm:justify-center sm:gap-4">
+                {/* MOBILE ONLY (< 640px): yellow pill + dark WhatsApp pill, side by side */}
+                <div className="flex w-full flex-wrap items-center justify-center gap-2 sm:hidden">
+                  <Link
+                    href="/Contactus"
+                    className={`inline-flex h-[52px] items-center justify-center whitespace-nowrap rounded-full border border-[#FEED01] bg-[#FEED01] px-[clamp(18px,5.3vw,30px)] text-[13px] font-semibold leading-none text-black no-underline shadow-[0_8px_30px_rgba(254,237,1,0.28)] ${FOCUS}`}
+                  >
+                    Start your Project
+                  </Link>
+
+                  <a
+                    href="https://wa.me/917305940914"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className={`inline-flex h-[52px] items-center justify-center gap-2 whitespace-nowrap rounded-full border border-[#3A3A3A] bg-[#141414] px-[clamp(18px,5.3vw,30px)] text-[13px] font-bold leading-none text-white no-underline ${FOCUS}`}
+                  >
+                    <svg viewBox="0 0 24 24" fill="none" stroke="#34A853" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" className="h-[18px] w-[18px] shrink-0">
+                      <path d="M3 21l1.65-3.8a9 9 0 113.4 2.9L3 21" />
+                      <path d="M9 10a.5.5 0 001 0V9a.5.5 0 00-1 0v1a5 5 0 005 5h1a.5.5 0 000-1h-1a.5.5 0 000 1" />
+                    </svg>
+                    <span>WhatsApp Us</span>
+                  </a>
+                </div>
+
+                {/* TABLET + DESKTOP: same design + transitions as the About page */}
+                <div className="hidden sm:flex sm:w-auto sm:flex-row sm:items-center sm:justify-center sm:gap-4">
                   <Link
                     href="/Contactus"
                     className={`group inline-flex w-full max-w-[340px] items-center justify-center gap-2 no-underline sm:w-auto sm:max-w-none ${FOCUS}`}

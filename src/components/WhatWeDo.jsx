@@ -53,7 +53,8 @@ export default function WhatWeDo({
   };
 
   return (
-    <aside className="pl-[clamp(10px,3.6vw,64px)] max-[1100px]:col-span-full max-[1100px]:mt-6 max-[1100px]:max-w-[640px] max-[1100px]:pl-0 sm:max-[1100px]:mt-8">
+    /* max-sm:hidden -> hidden on phones (below 640px) only */
+    <aside className="pl-[clamp(10px,3.6vw,64px)] max-sm:hidden max-[1100px]:col-span-full max-[1100px]:mt-6 max-[1100px]:max-w-[640px] max-[1100px]:pl-0 sm:max-[1100px]:mt-8">
       <h2 className="flex items-center gap-3 border-b-[1.5px] border-[#555] pb-4 text-[clamp(20px,1.5vw,26px)] font-medium text-[#FEED01] sm:gap-[18px] sm:pb-[22px]">
         What We Do
         <svg

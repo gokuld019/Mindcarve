@@ -8,7 +8,9 @@ const AUTOPLAY_MS = 1500; // time between card changes
 const TRANSITION_MS = 800; // main move duration
 const STAGGER_MS = 45; // extra delay per card behind the front one
 const SWIPE_THRESHOLD = 60; // px of drag needed to change card
-const MARQUEE_SPEED = 240; // px per second
+const MARQUEE_SPEED = 240; // px per second (tablet and up)
+const MARQUEE_SPEED_MOBILE = 90; // px per second (phones)
+const MOBILE_QUERY = "(max-width: 639px)"; // below Tailwind's "sm" breakpoint
 
 const EASE = "cubic-bezier(0.65, 0, 0.35, 1)"; // smooth in-out
 const SPRING = "cubic-bezier(0.34, 1.36, 0.64, 1)"; // soft overshoot, settles like a spring
@@ -105,13 +107,16 @@ export default function ProcessSection() {
     return () => clearTimeout(id);
   }, [activeIndex, autoplayRunning, nextCard]);
 
-  /* Marquee: constant pixel speed regardless of word count */
+  /* Marquee: constant pixel speed regardless of word count (slower on phones) */
   useEffect(() => {
     const el = marqueeRef.current;
     if (!el) return undefined;
     const update = () => {
       const half = el.scrollWidth / 2;
-      if (half > 0) setMarqueeDuration(half / MARQUEE_SPEED);
+      const speed = window.matchMedia(MOBILE_QUERY).matches
+        ? MARQUEE_SPEED_MOBILE
+        : MARQUEE_SPEED;
+      if (half > 0) setMarqueeDuration(half / speed);
     };
     update();
     window.addEventListener("resize", update);
@@ -281,8 +286,8 @@ export default function ProcessSection() {
                 if (!dragRef.current.id) resetTilt();
               }}
               /* Same 384:534 ratio as the artwork on every screen.
-                 Phones 250-330px, tablets 300-360px, laptops 340-400px, big desktops up to 460px */
-              className={`relative aspect-[384/534] w-[clamp(250px,70vw,330px)] touch-pan-y select-none rounded-[18px] outline-none focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-[#FEED01] sm:w-[clamp(300px,40vw,360px)] lg:w-[clamp(340px,27vw,400px)] 2xl:w-[clamp(400px,23vw,460px)] ${
+                 Phones 210-270px, tablets 300-360px, laptops 340-400px, big desktops up to 460px */
+              className={`relative aspect-[384/534] w-[clamp(210px,60vw,270px)] touch-pan-y select-none rounded-[18px] outline-none focus-visible:outline-2 focus-visible:outline-offset-8 focus-visible:outline-[#FEED01] sm:w-[clamp(300px,40vw,360px)] lg:w-[clamp(340px,27vw,400px)] 2xl:w-[clamp(400px,23vw,460px)] ${
                 dragging ? "cursor-grabbing" : "cursor-grab"
               }`}
             >
@@ -401,10 +406,10 @@ export default function ProcessSection() {
                                 }ms`,
                           }}
                         >
-                          <h3 className="text-[clamp(18px,5.2vw,22px)] font-semibold uppercase tracking-[0.02em] text-white sm:text-[clamp(18px,2.4vw,22px)] lg:text-[clamp(20px,1.6vw,25px)] 2xl:text-[clamp(24px,1.5vw,28px)]">
+                          <h3 className="text-[clamp(16px,4.6vw,19px)] font-semibold uppercase tracking-[0.02em] text-white sm:text-[clamp(18px,2.4vw,22px)] lg:text-[clamp(20px,1.6vw,25px)] 2xl:text-[clamp(24px,1.5vw,28px)]">
                             {card.title}
                           </h3>
-                          <p className="mt-2 text-[clamp(13px,3.7vw,15px)] font-normal leading-[1.45] text-white/90 sm:mt-3 sm:text-[clamp(13px,1.7vw,15px)] lg:text-[clamp(13px,1.05vw,16px)] 2xl:text-[clamp(15px,0.95vw,17px)]">
+                          <p className="mt-2 text-[clamp(12px,3.3vw,13.5px)] font-normal leading-[1.45] text-white/90 sm:mt-3 sm:text-[clamp(13px,1.7vw,15px)] lg:text-[clamp(13px,1.05vw,16px)] 2xl:text-[clamp(15px,0.95vw,17px)]">
                             {card.description}
                           </p>
                         </div>
