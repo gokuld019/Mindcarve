@@ -1,5 +1,5 @@
 :HL["/_next/static/chunks/000ztgdm0huqb.css","style"]
-:HL["/_next/static/chunks/0sudl4yqaug4p.css","style"]
+:HL["/_next/static/chunks/28v_ybzkwxxzb.css","style"]
 :HL["/_next/static/media/5f7025a340c0f0da-s.p.27fa3ydrbgk29.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/c0680f1bdb3a2e90-s.p.1gsd1jahc5dg_.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
 :HL["/_next/static/media/d8aeca813a9ab546-s.p.18rizl4rsrl42.woff2","font",{"crossOrigin":"","type":"font/woff2"}]
@@ -9,4 +9,4 @@
 3:[["children",{"s":"__PAGE__","h":160}]]
 2:[["children",{"s":{"n":"slug","t":"d","k":"branding-agency-chennai","s":[]},"h":96,"c":"$Q3"}]]
 1:[["children",{"s":"Services","h":64,"c":"$Q2"}]]
-0:{"b":"eBMlzp2DatG3lTBXVOT8G","t":{"t":{"s":"","h":16,"c":"$Q1"}}}
+0:{"b":"2fQx6ofLZQ5wwLTSI5Xgs","t":{"t":{"s":"","h":16,"c":"$Q1"}}}

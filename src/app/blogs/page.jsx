@@ -22,6 +22,7 @@ const GRID_LINE = "rgba(255,255,255,0.07)";
 const GRID_BG = {
   backgroundImage: `linear-gradient(to right, ${GRID_LINE} 2px, transparent 2px), linear-gradient(to bottom, ${GRID_LINE} 2px, transparent 2px)`,
   backgroundSize: "65px 67px",
+  backgroundPosition: "center top",
 };
 
 /* ---------- Build listing from ARTICLES so new articles appear automatically ---------- */
@@ -182,10 +183,10 @@ export default function BlogPage() {
     >
       {/* BANNER (grid lines background) */}
       <section className="relative pb-[clamp(56px,7vw,134px)] pt-[clamp(128px,11vw,163px)] max-[640px]:pb-7 max-[640px]:pt-[104px]">
-        <div
+                <div
           aria-hidden="true"
           style={GRID_BG}
-          className="pointer-events-none absolute bottom-0 left-1/2 top-[72px] w-[calc(100%-32px)] -translate-x-1/2 sm:w-[90.6%] lg:top-24"
+          className="pointer-events-none absolute inset-x-0 bottom-0 top-[72px] lg:top-24"
         />
 
         <div className={`${WRAP} relative`}>

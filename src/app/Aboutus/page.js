@@ -294,10 +294,10 @@ export default function Page() {
 
       {/* HERO */}
       <section className="relative isolate overflow-hidden pb-[clamp(48px,6vw,80px)] pt-[clamp(36px,4.6vw,67px)] after:absolute after:inset-0 after:z-0 after:bg-[linear-gradient(180deg,rgba(0,0,0,.2),#000_95%)] after:content-['']">
-        {/* GRID BACKGROUND: faint lines, smaller cells on phones */}
+        {/* GRID BACKGROUND: full width, smaller cells on phones */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-y-0 left-1/2 z-[1] w-full max-w-[1728px] -translate-x-1/2 bg-[linear-gradient(rgba(255,255,255,.07)_2px,transparent_2px),linear-gradient(90deg,rgba(255,255,255,.07)_2px,transparent_2px)] bg-[size:44px_46px] sm:bg-[size:56px_58px] lg:bg-[size:65px_67px]"
+          className="pointer-events-none absolute inset-0 z-[1] bg-[linear-gradient(rgba(255,255,255,.07)_2px,transparent_2px),linear-gradient(90deg,rgba(255,255,255,.07)_2px,transparent_2px)] bg-[position:center_top] bg-[size:44px_46px] sm:bg-[size:56px_58px] lg:bg-[size:65px_67px]"
         />
 
         <div className={`${W} relative z-[2]`}>
